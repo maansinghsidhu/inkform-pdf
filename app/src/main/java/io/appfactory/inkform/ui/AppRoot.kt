@@ -128,7 +128,6 @@ fun AppRoot(
 
     val context = LocalContext.current
     val appContext = context.applicationContext
-    val lifecycleOwner = LocalLifecycleOwner.current
     val snackbarHostState = remember { SnackbarHostState() }
     val uiScope = rememberCoroutineScope()
     val pdfPicker =
@@ -142,7 +141,7 @@ fun AppRoot(
             if (uri != null) vms.deskVm.onAction(DeskAction.ProcessImageUri(appContext, uri))
         }
 
-    VaultAutoLockEffect(lifecycleOwner, vms.vaultVm)
+    VaultAutoLockEffect(vms.vaultVm)
     WidgetRefreshEffect(appContext, deskState)
     HandleLaunchDirective(launchDirective, appContext, vms.deskVm, vms.editorVm)
     ObserveStatusMessages(snackbarHostState, deskState, editorState, vaultState, settingsState, vms)
@@ -191,10 +190,8 @@ fun AppRoot(
 }
 
 @Composable
-private fun VaultAutoLockEffect(
-    lifecycleOwner: LifecycleOwner,
-    vaultVm: VaultViewModel,
-) {
+private fun VaultAutoLockEffect(vaultVm: VaultViewModel) {
+    val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner, vaultVm) {
         val observer =
             LifecycleEventObserver { _, event ->
