@@ -50,6 +50,8 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.core.content.FileProvider
 import androidx.fragment.app.FragmentActivity
@@ -178,7 +180,7 @@ fun AppRoot(
             vms = vms,
             onPickPdf = { pdfPicker.launch(arrayOf("application/pdf")) },
             onPickImage = { imagePicker.launch("image/*") },
-            modifier = modifier,
+            modifier = modifier.semantics { testTagsAsResourceId = true },
         )
 
         InkFormModalDialogs(deskState, editorState, vaultState, settingsState, vms) { info ->

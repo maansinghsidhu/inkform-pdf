@@ -750,7 +750,7 @@ private fun PreferenceSwitchRow(
     val haptics = LocalHapticFeedback.current
     Row(
         modifier =
-        Modifier
+        switchModifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)
             .toggleable(
@@ -776,7 +776,6 @@ private fun PreferenceSwitchRow(
         Switch(
             checked = checked,
             onCheckedChange = null,
-            modifier = switchModifier,
         )
     }
 }
