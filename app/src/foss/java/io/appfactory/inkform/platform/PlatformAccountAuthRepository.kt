@@ -67,28 +67,20 @@ class PlatformAccountAuthRepository(
             }
         }
 
-    override suspend fun signIn(activity: Activity?): Result<AccountState.SignedIn> {
-        return Result.failure(UnsupportedOperationException("Cloud sign-in is disabled in the offline FOSS edition."))
-    }
+    override suspend fun signIn(activity: Activity?): Result<AccountState.SignedIn> = fossCloudDisabled()
 
     override suspend fun signInWithEmail(
         email: String,
         password: String,
-    ): Result<AccountState.SignedIn> {
-        return Result.failure(UnsupportedOperationException("Cloud sign-in is disabled in the offline FOSS edition."))
-    }
+    ): Result<AccountState.SignedIn> = fossCloudDisabled()
 
     override suspend fun signUpWithEmail(
         displayName: String,
         email: String,
         password: String,
-    ): Result<AccountState.SignedIn> {
-        return Result.failure(UnsupportedOperationException("Cloud sign-up is disabled in the offline FOSS edition."))
-    }
+    ): Result<AccountState.SignedIn> = fossCloudDisabled()
 
-    override suspend fun sendPasswordReset(email: String): Result<String> {
-        return Result.failure(UnsupportedOperationException("Cloud accounts are disabled in the offline FOSS edition."))
-    }
+    override suspend fun sendPasswordReset(email: String): Result<String> = fossCloudDisabled()
 
     override suspend fun signInPreview(
         displayName: String,
@@ -145,3 +137,7 @@ class PlatformAccountAuthRepository(
         return Result.success(DeleteAccountOutcome.Deleted)
     }
 }
+
+private fun <T> fossCloudDisabled(): Result<T> = Result.failure(
+    UnsupportedOperationException("Cloud accounts are disabled in the offline FOSS edition."),
+)

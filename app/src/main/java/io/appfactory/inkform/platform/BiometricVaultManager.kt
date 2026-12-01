@@ -19,20 +19,18 @@ class BiometricVaultManager(
     private val modernAuthenticators =
         BiometricManager.Authenticators.BIOMETRIC_WEAK or BiometricManager.Authenticators.DEVICE_CREDENTIAL
 
-    fun canAuthenticateStrongOrCredential(): Boolean {
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            BiometricManager.from(context).canAuthenticate(modernAuthenticators) == BiometricManager.BIOMETRIC_SUCCESS
-        } else {
-            runCatching {
-                val biometricReady =
-                    BiometricManager
-                        .from(context)
-                        .canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_WEAK) ==
-                        BiometricManager.BIOMETRIC_SUCCESS
-                val keyguardSecure = context.getSystemService(KeyguardManager::class.java)?.isDeviceSecure == true
-                biometricReady || keyguardSecure
-            }.getOrDefault(false)
-        }
+    fun canAuthenticateStrongOrCredential(): Boolean = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        BiometricManager.from(context).canAuthenticate(modernAuthenticators) == BiometricManager.BIOMETRIC_SUCCESS
+    } else {
+        runCatching {
+            val biometricReady =
+                BiometricManager
+                    .from(context)
+                    .canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_WEAK) ==
+                    BiometricManager.BIOMETRIC_SUCCESS
+            val keyguardSecure = context.getSystemService(KeyguardManager::class.java)?.isDeviceSecure == true
+            biometricReady || keyguardSecure
+        }.getOrDefault(false)
     }
 
     fun authenticateVault(

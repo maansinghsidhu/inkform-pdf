@@ -765,7 +765,8 @@ private fun FieldAnnotationType.displayLabel(): String = when (this) {
     FieldAnnotationType.STAMP -> "Company stamp"
 }
 
-private fun annotationSemanticLabel(annotation: FormAnnotation): String {
-    return annotation.text.trim().takeIf { it.isNotEmpty() }?.let { "${annotation.type.displayLabel()}: $it" }
-        ?: annotation.type.displayLabel()
-}
+private fun annotationSemanticLabel(annotation: FormAnnotation): String = annotation.text
+    .trim()
+    .takeIf { it.isNotEmpty() }
+    ?.let { "${annotation.type.displayLabel()}: $it" }
+    ?: annotation.type.displayLabel()

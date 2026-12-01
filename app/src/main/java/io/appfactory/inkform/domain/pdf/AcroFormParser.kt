@@ -76,13 +76,11 @@ object AcroFormParser {
         obj: PdfObject,
         pageMap: PageMapping,
         sequentialPageIndex: Int,
-    ): Int {
-        return pageMap.pageIndexByWidgetObj[obj.num]
-            ?: parentPageRefRegex.find(obj.body)?.groupValues?.get(1)?.toIntOrNull()?.let {
-                pageMap.pageIndexByPageObj[it]
-            }
-            ?: sequentialPageIndex.coerceAtLeast(0)
-    }
+    ): Int = pageMap.pageIndexByWidgetObj[obj.num]
+        ?: parentPageRefRegex.find(obj.body)?.groupValues?.get(1)?.toIntOrNull()?.let {
+            pageMap.pageIndexByPageObj[it]
+        }
+        ?: sequentialPageIndex.coerceAtLeast(0)
 
     private fun parseObjects(text: String): List<PdfObject> {
         val objects = mutableListOf<PdfObject>()

@@ -181,19 +181,12 @@ fun ScannerScreen(
 private fun rememberCameraPermissionState(): Pair<Boolean, () -> Unit> {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
-    var hasCameraPermission by remember {
-        mutableStateOf(
-            ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
-                PackageManager.PERMISSION_GRANTED,
-        )
-    }
+    var hasCameraPermission by remember { mutableStateOf(hasCameraGrant(context)) }
     DisposableEffect(lifecycleOwner, context) {
         val observer =
             LifecycleEventObserver { _, event ->
                 if (event == Lifecycle.Event.ON_RESUME) {
-                    hasCameraPermission =
-                        ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
-                            PackageManager.PERMISSION_GRANTED
+                    hasCameraPermission = hasCameraGrant(context)
                 }
             }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -205,6 +198,11 @@ private fun rememberCameraPermissionState(): Pair<Boolean, () -> Unit> {
         }
     return hasCameraPermission to { permissionLauncher.launch(Manifest.permission.CAMERA) }
 }
+
+private fun hasCameraGrant(context: Context): Boolean = ContextCompat.checkSelfPermission(
+    context,
+    Manifest.permission.CAMERA,
+) == PackageManager.PERMISSION_GRANTED
 
 @Composable
 private fun ScannerStageContent(
