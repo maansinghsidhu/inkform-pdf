@@ -187,6 +187,7 @@ dependencies {
     "playImplementation"(libs.firebase.firestore)
     "playImplementation"(libs.firebase.config)
     "playImplementation"(libs.firebase.crashlytics)
+    "playImplementation"(libs.guava)
     "playImplementation"(libs.kotlinx.coroutines.play.services)
 
     debugImplementation(libs.androidx.compose.ui.tooling)

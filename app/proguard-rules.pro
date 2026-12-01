@@ -2,6 +2,7 @@
 -dontwarn kotlin.annotations.jvm.**
 -dontwarn javax.annotation.**
 -dontwarn com.google.errorprone.annotations.**
+-dontwarn com.google.j2objc.annotations.**
 -dontwarn org.codehaus.mojo.animal_sniffer.**
 
 -keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod

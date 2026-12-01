@@ -285,13 +285,13 @@ private suspend fun persistAccountSession(
     account: AccountState.SignedIn,
 ) {
     dataStore.edit { prefs ->
-        prefs[AccountPrefAccountPrefKeys.signedIn] = true
-        prefs[AccountPrefAccountPrefKeys.uid] = account.uid
-        prefs[AccountPrefAccountPrefKeys.displayName] = account.displayName
-        prefs[AccountPrefAccountPrefKeys.email] = account.email
-        prefs[AccountPrefAccountPrefKeys.provider] = account.provider
-        prefs[AccountPrefAccountPrefKeys.providerId] = account.providerId
-        prefs[AccountPrefAccountPrefKeys.isPreview] = account.isPreviewSession
+        prefs[AccountPrefKeys.signedIn] = true
+        prefs[AccountPrefKeys.uid] = account.uid
+        prefs[AccountPrefKeys.displayName] = account.displayName
+        prefs[AccountPrefKeys.email] = account.email
+        prefs[AccountPrefKeys.provider] = account.provider
+        prefs[AccountPrefKeys.providerId] = account.providerId
+        prefs[AccountPrefKeys.isPreview] = account.isPreviewSession
     }
 }
 
