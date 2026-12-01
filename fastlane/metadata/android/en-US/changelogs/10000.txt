@@ -1,0 +1,8 @@
+InkForm v1.0.0 — Initial Release
+
+• Offline PDF & paper-form fill studio with zero watermarks and zero login wall
+• Fountain-pen Bézier signature pad (Prussian Ink, Archival Black, Crimson Seal)
+• CameraX paper scanner with Vellum Clean & High-Contrast B&W cleanup
+• AES-256 encrypted Identity Profiles & Biometric Signature/Stamp Vault
+• Pro On-Device AI Auto-Field detection, batch packets & SHA-256 audit seals
+• Home-screen Glance widget, app shortcuts & PDF share target

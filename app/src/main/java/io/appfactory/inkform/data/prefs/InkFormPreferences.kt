@@ -1,0 +1,125 @@
+package io.appfactory.inkform.data.prefs
+
+import android.content.Context
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.core.longPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import io.appfactory.inkform.domain.model.InkColorPreset
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.map
+import java.io.IOException
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+
+private val Context.inkFormPrefsDataStore by preferencesDataStore(
+    name = "inkform_settings",
+    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
+)
+
+enum class ThemeMode(
+    val displayLabel: String,
+) {
+    SYSTEM("System"),
+    LIGHT("Warm Vellum"),
+    DARK("Drafting Slate"),
+}
+
+enum class DateFormatPreset(
+    val pattern: String,
+    val sampleLabel: String,
+) {
+    ISO("yyyy-MM-dd", "2026-11-29"),
+    US("MM/dd/yyyy", "11/29/2026"),
+    EDITORIAL("MMM d, yyyy", "Nov 29, 2026"),
+    ;
+
+    fun formatToday(): String = LocalDate.now().format(DateTimeFormatter.ofPattern(pattern))
+}
+
+data class InkFormSettings(
+    val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    val useDynamicColor: Boolean = false,
+    val defaultInkColorHex: Long = InkColorPreset.PRUSSIAN_BLUE.argbHex,
+    val dateFormatPreset: DateFormatPreset = DateFormatPreset.ISO,
+    val biometricVaultLockEnabled: Boolean = false,
+    val embedAuditChecksumOnExport: Boolean = true,
+    val lastOpenedDocumentId: String? = null,
+)
+
+class InkFormPreferences(
+    private val context: Context,
+) {
+    private object Keys {
+        val themeMode = stringPreferencesKey("theme_mode")
+        val dynamicColor = booleanPreferencesKey("use_dynamic_color")
+        val defaultInkHex = longPreferencesKey("default_ink_hex")
+        val dateFormat = stringPreferencesKey("date_format_preset")
+        val biometricLock = booleanPreferencesKey("biometric_vault_lock")
+        val embedAuditChecksum = booleanPreferencesKey("embed_audit_checksum")
+        val lastDocId = stringPreferencesKey("last_opened_doc_id")
+    }
+
+    val settingsFlow: Flow<InkFormSettings> =
+        context.inkFormPrefsDataStore.data
+            .catch { err ->
+                if (err is IOException) emit(emptyPreferences()) else throw err
+            }.map { prefs ->
+                val theme =
+                    runCatching {
+                        ThemeMode.valueOf(prefs[Keys.themeMode] ?: ThemeMode.SYSTEM.name)
+                    }.getOrDefault(ThemeMode.SYSTEM)
+                val dateFormat =
+                    runCatching {
+                        DateFormatPreset.valueOf(prefs[Keys.dateFormat] ?: DateFormatPreset.ISO.name)
+                    }.getOrDefault(DateFormatPreset.ISO)
+
+                InkFormSettings(
+                    themeMode = theme,
+                    useDynamicColor = prefs[Keys.dynamicColor] ?: false,
+                    defaultInkColorHex = prefs[Keys.defaultInkHex] ?: InkColorPreset.PRUSSIAN_BLUE.argbHex,
+                    dateFormatPreset = dateFormat,
+                    biometricVaultLockEnabled = prefs[Keys.biometricLock] ?: false,
+                    embedAuditChecksumOnExport = prefs[Keys.embedAuditChecksum] ?: true,
+                    lastOpenedDocumentId = prefs[Keys.lastDocId],
+                )
+            }
+
+    suspend fun setThemeMode(mode: ThemeMode) {
+        context.inkFormPrefsDataStore.edit { it[Keys.themeMode] = mode.name }
+    }
+
+    suspend fun setUseDynamicColor(enabled: Boolean) {
+        context.inkFormPrefsDataStore.edit { it[Keys.dynamicColor] = enabled }
+    }
+
+    suspend fun setDefaultInkColor(argbHex: Long) {
+        context.inkFormPrefsDataStore.edit { it[Keys.defaultInkHex] = argbHex }
+    }
+
+    suspend fun setDateFormat(preset: DateFormatPreset) {
+        context.inkFormPrefsDataStore.edit { it[Keys.dateFormat] = preset.name }
+    }
+
+    suspend fun setBiometricVaultLock(enabled: Boolean) {
+        context.inkFormPrefsDataStore.edit { it[Keys.biometricLock] = enabled }
+    }
+
+    suspend fun setEmbedAuditChecksum(enabled: Boolean) {
+        context.inkFormPrefsDataStore.edit { it[Keys.embedAuditChecksum] = enabled }
+    }
+
+    suspend fun setLastOpenedDocumentId(docId: String?) {
+        context.inkFormPrefsDataStore.edit { prefs ->
+            if (docId == null) {
+                prefs.remove(Keys.lastDocId)
+            } else {
+                prefs[Keys.lastDocId] = docId
+            }
+        }
+    }
+}

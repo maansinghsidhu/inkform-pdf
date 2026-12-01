@@ -1,0 +1,31 @@
+Replace bloated subscription form fillers with a calm, 100% offline PDF and paper-form studio.
+Fill PDFs, snap paper paperwork with your camera, and sign with a natural fountain-pen stroke—all on your device.
+No account wall, no watermarks, no page limits, and zero data leaves your phone.
+
+Designed like an architect's Drafting Desk with Warm Vellum light mode and Drafting Slate dark mode, InkForm opens straight into your documents so you can finish paperwork in seconds.
+
+CORE FEATURES (FREE FOREVER)
+• Tap-to-Fill PDF & Form Studio: Place typed text, checkmarks (✓), crosses (✕), dates, and initials anywhere on PDFs or scanned paper forms.
+• Fountain-Pen Signature Pad: Velocity-sensitive Bézier ink strokes with selectable nib weights and Prussian Ink, Archival Black, or Crimson Seal colors.
+• Paper Form Scanner: Capture physical forms with CameraX and apply Vellum Clean or High-Contrast B&W ink cleanup.
+• AES-256 Encrypted Identity Profile: Store your primary personal details locally using Android Keystore encryption for quick reuse.
+• Built-In Demo Form Bench: Practice immediately on included Lease Renewal, Medical Release, and Contractor W-9 templates.
+• Clean Exports: Export and share crisp, watermark-free PDFs with zero page caps.
+
+PRO ON-DEVICE AI VISION & AUTOMATION
+• On-Device AI Auto-Field Detection: Automatically spots blank underlines, boxes, checkboxes, signature lines, and PDF AcroForm widgets, labels each field semantically, and fills them from your profile in one tap—100% offline.
+• Unlimited Identity Profiles: Switch cleanly between Personal, Business, and Family Member profiles.
+• Biometric Signature & Stamp Vault: Protect saved signatures and official seals (Approved & Signed, Company Seal, Confidential, Verified Checksum) behind fingerprint or device unlock.
+• Batch Packet Fill & SHA-256 Audit Seal: Apply a profile across multi-document packets and embed tamper-evident SHA-256 verification digests on export.
+
+BUILT FOR ANDROID
+• Default PDF Handler & Share Target: Open PDFs and form photos directly from email, messaging, or file managers.
+• Jetpack Glance Home Widget: Launch the paper scanner or jump back into your latest PDF from your home screen.
+• Pinned App Shortcuts: Long-press the app icon for instant Snap & Sign, Sign Last PDF, or Profiles access.
+• Adaptive Layout & Accessibility: Bottom bar on phones, two-pane rail on tablets, Material You palette option, and high-contrast typography up to 1.5x font scale.
+
+PRIVACY & OPEN SOURCE GUARANTEE
+• 100% Offline Core: Everything runs locally on your device—no cloud upload required to scan, fill, or sign.
+• Zero Ads, Zero Trackers, Zero Watermarks: Your paperwork is never monetized or stamped with promotional logos.
+• Verifiable FOSS Build: The open-source F-Droid / GitHub build strips Google Play Services and Firebase completely and requests zero internet permission.
+• Optional Sync Only in Play Build: Google OAuth & local portable JSON snapshot backup remain strictly opt-in in Settings.

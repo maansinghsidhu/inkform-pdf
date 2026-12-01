@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="snap_sign_form"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_snap"
+        android:shortcutShortLabel="@string/shortcut_snap_short"
+        android:shortcutLongLabel="@string/shortcut_snap_long">
+        <intent
+            android:action="io.appfactory.inkform.action.SNAP_FORM"
+            android:targetPackage="io.appfactory.inkform"
+            android:targetClass="io.appfactory.inkform.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="sign_last_pdf"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_sign"
+        android:shortcutShortLabel="@string/shortcut_sign_last_short"
+        android:shortcutLongLabel="@string/shortcut_sign_last_long">
+        <intent
+            android:action="io.appfactory.inkform.action.SIGN_LAST"
+            android:targetPackage="io.appfactory.inkform"
+            android:targetClass="io.appfactory.inkform.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="identity_profiles"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_profiles"
+        android:shortcutShortLabel="@string/shortcut_profiles_short"
+        android:shortcutLongLabel="@string/shortcut_profiles_long">
+        <intent
+            android:action="io.appfactory.inkform.action.PROFILES"
+            android:targetPackage="io.appfactory.inkform"
+            android:targetClass="io.appfactory.inkform.MainActivity" />
+    </shortcut>
+</shortcuts>

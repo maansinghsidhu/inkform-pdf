@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">InkForm</string>
+    <string name="widget_name">InkForm Drafting Desk</string>
+    <string name="widget_description">Quick launch paper form scanner or resume your latest PDF</string>
+    <string name="shortcut_snap_short">Snap &amp; Sign</string>
+    <string name="shortcut_snap_long">Snap &amp; Sign Paper Form</string>
+    <string name="shortcut_sign_last_short">Sign Last PDF</string>
+    <string name="shortcut_sign_last_long">Resume Last PDF Form</string>
+    <string name="shortcut_profiles_short">Profiles</string>
+    <string name="shortcut_profiles_long">Open Identity Profiles</string>
+</resources>

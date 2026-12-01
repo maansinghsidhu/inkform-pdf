@@ -1,0 +1,611 @@
+package io.appfactory.inkform.ui
+
+import android.content.Intent
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.CameraAlt
+import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationRail
+import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.FileProvider
+import androidx.fragment.app.FragmentActivity
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.createSavedStateHandle
+import androidx.lifecycle.viewmodel.CreationExtras
+import androidx.lifecycle.viewmodel.compose.viewModel
+import io.appfactory.inkform.AppContainer
+import io.appfactory.inkform.domain.model.FieldAnnotationType
+import io.appfactory.inkform.platform.ACTION_PROFILES
+import io.appfactory.inkform.platform.ACTION_SIGN_LAST
+import io.appfactory.inkform.platform.ACTION_SNAP_FORM
+import io.appfactory.inkform.platform.AppTier
+import io.appfactory.inkform.ui.components.DetectedFieldsReviewSheet
+import io.appfactory.inkform.ui.components.ExportedPdfDialog
+import io.appfactory.inkform.ui.components.ProFeaturePreviewSheet
+import io.appfactory.inkform.ui.components.ProfileEditorDialog
+import io.appfactory.inkform.ui.components.SignaturePadDialog
+import io.appfactory.inkform.ui.components.StampEditorDialog
+import io.appfactory.inkform.ui.components.TextPlacementDialog
+import io.appfactory.inkform.ui.screens.DeskScreen
+import io.appfactory.inkform.ui.screens.EditorScreen
+import io.appfactory.inkform.ui.screens.ScannerScreen
+import io.appfactory.inkform.ui.screens.SettingsScreen
+import io.appfactory.inkform.ui.screens.VaultScreen
+import kotlinx.coroutines.launch
+import java.io.File
+
+private data class AppViewModels(
+    val deskVm: DeskAndScannerViewModel,
+    val editorVm: EditorViewModel,
+    val vaultVm: VaultViewModel,
+    val settingsVm: SettingsViewModel,
+)
+
+@Composable
+fun AppRoot(
+    appContainer: AppContainer,
+    launchDirective: LaunchDirective = LaunchDirective(),
+    modifier: Modifier = Modifier,
+) {
+    val factory = remember(appContainer) { InkFormViewModelFactory(appContainer) }
+    val vms =
+        AppViewModels(
+            deskVm = viewModel(factory = factory),
+            editorVm = viewModel(factory = factory),
+            vaultVm = viewModel(factory = factory),
+            settingsVm = viewModel(factory = factory),
+        )
+    val deskState by vms.deskVm.uiState.collectAsState()
+    val editorState by vms.editorVm.uiState.collectAsState()
+    val vaultState by vms.vaultVm.uiState.collectAsState()
+    val settingsState by vms.settingsVm.uiState.collectAsState()
+
+    val context = LocalContext.current
+    val appContext = context.applicationContext
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val snackbarHostState = remember { SnackbarHostState() }
+    val uiScope = rememberCoroutineScope()
+    val pdfPicker =
+        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri != null) {
+                vms.deskVm.onAction(DeskAction.ImportPdf(appContext, uri, vms.editorVm::openDocument))
+            }
+        }
+    val imagePicker =
+        rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+            if (uri != null) vms.deskVm.onAction(DeskAction.ProcessImageUri(appContext, uri))
+        }
+
+    DisposableEffect(lifecycleOwner) {
+        val observer =
+            LifecycleEventObserver { _, event ->
+                if (event == Lifecycle.Event.ON_STOP) {
+                    vms.vaultVm.lockOnBackground()
+                }
+            }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    HandleLaunchDirective(launchDirective, appContext, vms.deskVm, vms.editorVm)
+    ObserveStatusMessages(snackbarHostState, deskState, editorState, vaultState, settingsState, vms)
+    BackHandler(enabled = editorState.activeDocument != null) { vms.editorVm.closeDocument() }
+
+    AnimatedContent(
+        targetState = editorState.activeDocument != null,
+        transitionSpec = { (fadeIn() + slideInVertically { it / 16 }) togetherWith fadeOut() },
+        label = "rootEditorTransition",
+    ) { inEditor ->
+        if (inEditor) {
+            EditorHost(editorState, vaultState, settingsState, vms, modifier)
+        } else {
+            MainTabScaffold(
+                isExpandedWidth = LocalConfiguration.current.screenWidthDp >= 600,
+                deskState = deskState,
+                vaultState = vaultState,
+                settingsState = settingsState,
+                ocrEngineDisplayName = appContainer.ocrEngine.engineDisplayName,
+                snackbarHostState = snackbarHostState,
+                vms = vms,
+                onPickPdf = { pdfPicker.launch(arrayOf("application/pdf")) },
+                onPickImage = { imagePicker.launch("image/*") },
+                modifier = modifier,
+            )
+        }
+    }
+
+    InkFormModalDialogs(deskState, editorState, vaultState, settingsState, vms) { info ->
+        sharePdfFile(context, info) { errorMsg ->
+            uiScope.launch { snackbarHostState.showSnackbar(errorMsg) }
+        }
+    }
+}
+
+@Composable
+private fun EditorHost(
+    editorState: EditorUiState,
+    vaultState: VaultUiState,
+    settingsState: SettingsUiState,
+    vms: AppViewModels,
+    modifier: Modifier = Modifier,
+) {
+    EditorScreen(
+        editorState = editorState,
+        vaultState = vaultState,
+        tier = settingsState.tier,
+        onBack = vms.editorVm::closeDocument,
+        onChangePage = { vms.editorVm.onAction(EditorAction.ChangePage(it)) },
+        onCycleZoom = { vms.editorVm.onAction(EditorAction.CycleZoom) },
+        onSelectTool = { tool ->
+            if (tool.requiresPro && settingsState.tier != AppTier.PRO) {
+                vms.settingsVm.setShowProUpgradeSheet(true)
+            } else {
+                vms.editorVm.onAction(EditorAction.SelectTool(tool))
+            }
+        },
+        onCanvasTap = { x, y ->
+            vms.editorVm.onAction(EditorAction.CanvasTapped(x, y, vaultState, settingsState))
+        },
+        onTapAnnotation = { ann ->
+            if (ann.text.isNotBlank() &&
+                (ann.type == FieldAnnotationType.TEXT || ann.type == FieldAnnotationType.DATE)
+            ) {
+                vms.editorVm.onAction(EditorAction.EditTextAnnotation(ann))
+            }
+        },
+        onMoveAnnotation = { ann, dx, dy ->
+            vms.editorVm.onAction(EditorAction.MoveAnnotation(ann, dx, dy))
+        },
+        onDeleteAnnotation = { vms.editorVm.onAction(EditorAction.DeleteAnnotation(it)) },
+        onRestoreDeletedAnnotation = { vms.editorVm.onAction(EditorAction.RestoreDeletedAnnotation) },
+        onDismissDeletedUndo = { vms.editorVm.onAction(EditorAction.DismissDeletedUndo) },
+        onRunAutoFillVision = {
+            if (settingsState.tier == AppTier.PRO) {
+                vaultState.activeProfile?.let { profile ->
+                    vms.editorVm.onAction(
+                        EditorAction.RunAutoFieldDetect(profile, settingsState.dateFormatPreset.formatToday()),
+                    )
+                }
+            } else {
+                vms.settingsVm.setShowProUpgradeSheet(true)
+            }
+        },
+        onOpenSignaturePad = { vms.vaultVm.onAction(VaultAction.SetSignaturePad(show = true)) },
+        onExportPdf = {
+            val audit = settingsState.tier == AppTier.PRO && settingsState.settings.embedAuditChecksumOnExport
+            vms.editorVm.onAction(EditorAction.ExportFlattenedPdf(audit))
+        },
+        modifier = modifier,
+    )
+}
+
+@Composable
+private fun MainTabScaffold(
+    isExpandedWidth: Boolean,
+    deskState: DeskUiState,
+    vaultState: VaultUiState,
+    settingsState: SettingsUiState,
+    ocrEngineDisplayName: String,
+    snackbarHostState: SnackbarHostState,
+    vms: AppViewModels,
+    onPickPdf: () -> Unit,
+    onPickImage: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Scaffold(
+        modifier = modifier.fillMaxSize(),
+        contentWindowInsets = WindowInsets.safeDrawing,
+        snackbarHost = { SnackbarHost(snackbarHostState) },
+        bottomBar = {
+            if (!isExpandedWidth) {
+                NavigationBar {
+                    AppTab.entries.forEach { tab ->
+                        NavigationBarItem(
+                            selected = deskState.currentTab == tab,
+                            onClick = { vms.deskVm.onAction(DeskAction.SelectTab(tab)) },
+                            icon = { Icon(tabIcon(tab), contentDescription = tab.label) },
+                            label = { Text(tab.label) },
+                        )
+                    }
+                }
+            }
+        },
+    ) { innerPadding ->
+        Row(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
+            if (isExpandedWidth) {
+                NavigationRail {
+                    AppTab.entries.forEach { tab ->
+                        NavigationRailItem(
+                            selected = deskState.currentTab == tab,
+                            onClick = { vms.deskVm.onAction(DeskAction.SelectTab(tab)) },
+                            icon = { Icon(tabIcon(tab), contentDescription = tab.label) },
+                            label = { Text(tab.label) },
+                        )
+                    }
+                }
+            }
+            Box(modifier = Modifier.weight(1f).fillMaxSize()) {
+                TabContentHost(
+                    deskState = deskState,
+                    vaultState = vaultState,
+                    settingsState = settingsState,
+                    ocrEngineDisplayName = ocrEngineDisplayName,
+                    vms = vms,
+                    onPickPdf = onPickPdf,
+                    onPickImage = onPickImage,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun TabContentHost(
+    deskState: DeskUiState,
+    vaultState: VaultUiState,
+    settingsState: SettingsUiState,
+    ocrEngineDisplayName: String,
+    vms: AppViewModels,
+    onPickPdf: () -> Unit,
+    onPickImage: () -> Unit,
+) {
+    Crossfade(targetState = deskState.currentTab, label = "tabCrossfade") { tab ->
+        when (tab) {
+            AppTab.DESK,
+            AppTab.SCANNER,
+            -> DeskAndScannerHost(tab, deskState, vaultState, settingsState, vms, onPickPdf, onPickImage)
+            AppTab.VAULT,
+            AppTab.SETTINGS,
+            -> VaultAndSettingsHost(tab, deskState, vaultState, settingsState, ocrEngineDisplayName, vms)
+        }
+    }
+}
+
+@Composable
+private fun DeskAndScannerHost(
+    tab: AppTab,
+    deskState: DeskUiState,
+    vaultState: VaultUiState,
+    settingsState: SettingsUiState,
+    vms: AppViewModels,
+    onPickPdf: () -> Unit,
+    onPickImage: () -> Unit,
+) {
+    if (tab == AppTab.DESK) {
+        DeskScreen(
+            deskState = deskState,
+            tier = settingsState.tier,
+            profiles = vaultState.profiles,
+            activeProfile = vaultState.activeProfile,
+            onSelectProfile = { vms.vaultVm.onAction(VaultAction.SelectProfile(it)) },
+            onOpenPdfPicker = onPickPdf,
+            onOpenScanner = { vms.deskVm.onAction(DeskAction.SelectTab(AppTab.SCANNER)) },
+            onOpenDemoForm = { tpl ->
+                vms.deskVm.onAction(DeskAction.OpenDemoForm(tpl, vms.editorVm::openDocument))
+            },
+            onOpenDocument = vms.editorVm::openDocument,
+            onExportDocument = { doc ->
+                val audit = settingsState.tier == AppTier.PRO && settingsState.settings.embedAuditChecksumOnExport
+                vms.deskVm.onAction(DeskAction.ExportDocument(doc, audit))
+            },
+            onDeleteDocument = { vms.deskVm.onAction(DeskAction.DeleteDocument(it)) },
+            onRunBatchPacket = {
+                val profile = vaultState.activeProfile ?: return@DeskScreen
+                vms.deskVm.onAction(
+                    DeskAction.RunBatchPacket(
+                        profile = profile,
+                        todayFormatted = settingsState.dateFormatPreset.formatToday(),
+                        defaultInkHex = settingsState.settings.defaultInkColorHex,
+                        activeSignatureId = vaultState.activeSignature?.id,
+                    ),
+                )
+            },
+            onOpenProSheet = { vms.settingsVm.setShowProUpgradeSheet(true) },
+            onDismissBatchResult = { vms.deskVm.onAction(DeskAction.DismissBatchResult) },
+        )
+    } else {
+        ScannerScreen(
+            deskState = deskState,
+            onPickPhoto = onPickImage,
+            onCapturedBitmap = { vms.deskVm.onAction(DeskAction.SetCapturedBitmap(it)) },
+            onSetCleanupMode = { vms.deskVm.onAction(DeskAction.SetCleanupMode(it)) },
+            onConfirmScan = { title ->
+                vms.deskVm.onAction(DeskAction.ConfirmScan(title, vms.editorVm::openDocument))
+            },
+            onDiscardScan = { vms.deskVm.onAction(DeskAction.DiscardScan) },
+            onOpenDemoForm = { tpl ->
+                vms.deskVm.onAction(DeskAction.OpenDemoForm(tpl, vms.editorVm::openDocument))
+            },
+            onCaptureError = { msg -> vms.deskVm.onAction(DeskAction.ReportStatus(msg)) },
+        )
+    }
+}
+
+@Composable
+private fun VaultAndSettingsHost(
+    tab: AppTab,
+    deskState: DeskUiState,
+    vaultState: VaultUiState,
+    settingsState: SettingsUiState,
+    ocrEngineDisplayName: String,
+    vms: AppViewModels,
+) {
+    val activity = LocalContext.current as? FragmentActivity
+    if (tab == AppTab.VAULT) {
+        VaultScreen(
+            vaultState = vaultState,
+            tier = settingsState.tier,
+            onSelectProfile = { vms.vaultVm.onAction(VaultAction.SelectProfile(it)) },
+            onAddProfile = { vms.vaultVm.onAction(VaultAction.SetProfileDialog(true)) },
+            onEditProfile = { vms.vaultVm.onAction(VaultAction.SetProfileDialog(true, it)) },
+            onDeleteProfile = { vms.vaultVm.onAction(VaultAction.DeleteProfile(it)) },
+            onDrawSignature = { vms.vaultVm.onAction(VaultAction.SetSignaturePad(true, it)) },
+            onSelectSignature = { vms.vaultVm.onAction(VaultAction.SelectSignature(it)) },
+            onDeleteSignature = { vms.vaultVm.onAction(VaultAction.DeleteSignature(it)) },
+            onAddStamp = { vms.vaultVm.onAction(VaultAction.SetStampDialog(true)) },
+            onSelectStamp = { vms.vaultVm.onAction(VaultAction.SelectStamp(it)) },
+            onDeleteStamp = { vms.vaultVm.onAction(VaultAction.DeleteStamp(it)) },
+            onUnlockVault = { vms.vaultVm.onAction(VaultAction.UnlockVault(activity)) },
+            onOpenProSheet = { vms.settingsVm.setShowProUpgradeSheet(true) },
+        )
+    } else {
+        SettingsScreen(
+            settingsState = settingsState,
+            ocrEngineDisplayName = ocrEngineDisplayName,
+            onToggleProPreview = { enabled ->
+                vms.settingsVm.setPreviewTier(if (enabled) AppTier.PRO else AppTier.FREE)
+            },
+            onOpenProSheet = { vms.settingsVm.setShowProUpgradeSheet(true) },
+            onPreferenceAction = vms.settingsVm::updatePreference,
+            onSignIn = vms.settingsVm::signInAccount,
+            onSignOut = vms.settingsVm::signOutAccount,
+            onExportBackup = {
+                vms.settingsVm.exportBackupSnapshot(vaultState.profiles.size, deskState.documents.size)
+            },
+            onDismissBackupPreview = vms.settingsVm::dismissBackupPreview,
+        )
+    }
+}
+
+@Composable
+private fun InkFormModalDialogs(
+    deskState: DeskUiState,
+    editorState: EditorUiState,
+    vaultState: VaultUiState,
+    settingsState: SettingsUiState,
+    vms: AppViewModels,
+    onShareExported: (ExportedPdfInfo) -> Unit,
+) {
+    editorState.pendingTextPlacement?.let { placement ->
+        TextPlacementDialog(
+            placement = placement,
+            activeProfile = vaultState.activeProfile,
+            todayFormatted = settingsState.dateFormatPreset.formatToday(),
+            defaultInkHex = settingsState.settings.defaultInkColorHex,
+            onDismiss = { vms.editorVm.onAction(EditorAction.DismissTextDialog) },
+            onDeleteExisting = { annId ->
+                vms.editorVm.onAction(EditorAction.DeleteAnnotation(annId))
+                vms.editorVm.onAction(EditorAction.DismissTextDialog)
+            },
+            onCommit = { text, ink ->
+                vms.editorVm.onAction(EditorAction.CommitTextAnnotation(text, ink))
+            },
+        )
+    }
+    if (editorState.showDetectedFieldsSheet) {
+        DetectedFieldsReviewSheet(
+            engineName = editorState.lastOcrEngineName,
+            profileLabel = vaultState.activeProfile?.label ?: "Default",
+            fields = editorState.detectedFields,
+            onToggleField = { vms.editorVm.onAction(EditorAction.ToggleDetectedField(it)) },
+            onUpdateValue = { id, value -> vms.editorVm.onAction(EditorAction.UpdateDetectedFieldValue(id, value)) },
+            onApply = {
+                vms.editorVm.onAction(
+                    EditorAction.ApplyDetectedFields(
+                        settingsState.settings.defaultInkColorHex,
+                        vaultState.activeSignature?.id,
+                    ),
+                )
+            },
+            onDismiss = { vms.editorVm.onAction(EditorAction.DismissDetectedSheet) },
+        )
+    }
+    (editorState.lastExportInfo ?: deskState.lastExportInfo)?.let { exportInfo ->
+        ExportedPdfDialog(
+            info = exportInfo,
+            onShare = onShareExported,
+            onDismiss = {
+                vms.editorVm.onAction(EditorAction.DismissExportDialog)
+                vms.deskVm.onAction(DeskAction.DismissExportInfo)
+            },
+        )
+    }
+    if (vaultState.showSignaturePad) {
+        SignaturePadDialog(
+            initialsMode = vaultState.signaturePadInitialsMode,
+            defaultInkColorHex = settingsState.settings.defaultInkColorHex,
+            onDismiss = { vms.vaultVm.onAction(VaultAction.SetSignaturePad(false)) },
+            onSave = { vms.vaultVm.onAction(VaultAction.SaveSignature(it)) },
+        )
+    }
+    if (vaultState.showProfileDialog) {
+        ProfileEditorDialog(
+            existing = vaultState.editingProfile,
+            onDismiss = { vms.vaultVm.onAction(VaultAction.SetProfileDialog(false)) },
+            onSave = { vms.vaultVm.onAction(VaultAction.SaveProfile(it)) },
+        )
+    }
+    if (vaultState.showStampDialog) {
+        StampEditorDialog(
+            onDismiss = { vms.vaultVm.onAction(VaultAction.SetStampDialog(false)) },
+            onSave = { vms.vaultVm.onAction(VaultAction.SaveStamp(it)) },
+        )
+    }
+    if (settingsState.showProUpgradeSheet) {
+        ProFeaturePreviewSheet(
+            isPro = settingsState.tier == AppTier.PRO,
+            isBillingLive = settingsState.isBillingLive,
+            onTogglePro = { vms.settingsVm.setPreviewTier(if (it) AppTier.PRO else AppTier.FREE) },
+            onDismiss = { vms.settingsVm.setShowProUpgradeSheet(false) },
+        )
+    }
+}
+
+@Composable
+private fun HandleLaunchDirective(
+    launchDirective: LaunchDirective,
+    appContext: android.content.Context,
+    deskVm: DeskAndScannerViewModel,
+    editorVm: EditorViewModel,
+) {
+    var lastHandledNonce by rememberSaveable { mutableLongStateOf(0L) }
+    LaunchedEffect(launchDirective.nonce) {
+        if (launchDirective.nonce == 0L || launchDirective.nonce == lastHandledNonce) return@LaunchedEffect
+        lastHandledNonce = launchDirective.nonce
+        when {
+            launchDirective.pdfUri != null ->
+                deskVm.onAction(DeskAction.ImportPdf(appContext, launchDirective.pdfUri, editorVm::openDocument))
+            launchDirective.imageUri != null ->
+                deskVm.onAction(DeskAction.ProcessImageUri(appContext, launchDirective.imageUri))
+            launchDirective.action == ACTION_SNAP_FORM ->
+                deskVm.onAction(DeskAction.SelectTab(AppTab.SCANNER))
+            launchDirective.action == ACTION_SIGN_LAST ->
+                deskVm.onAction(DeskAction.OpenMostRecentOrDefault(editorVm::openDocument))
+            launchDirective.action == ACTION_PROFILES ->
+                deskVm.onAction(DeskAction.SelectTab(AppTab.VAULT))
+        }
+    }
+}
+
+@Composable
+private fun ObserveStatusMessages(
+    snackbarHostState: SnackbarHostState,
+    deskState: DeskUiState,
+    editorState: EditorUiState,
+    vaultState: VaultUiState,
+    settingsState: SettingsUiState,
+    vms: AppViewModels,
+) {
+    val active =
+        editorState.statusMessage
+            ?: deskState.statusMessage
+            ?: vaultState.statusMessage
+            ?: settingsState.statusMessage
+    LaunchedEffect(active) {
+        if (active != null) {
+            snackbarHostState.showSnackbar(active)
+            if (editorState.statusMessage == active) vms.editorVm.onAction(EditorAction.ClearStatus)
+            if (deskState.statusMessage == active) vms.deskVm.onAction(DeskAction.ClearStatus)
+            if (vaultState.statusMessage == active) vms.vaultVm.onAction(VaultAction.ClearStatus)
+            if (settingsState.statusMessage == active) vms.settingsVm.clearStatusMessage()
+        }
+    }
+}
+
+private fun tabIcon(tab: AppTab) = when (tab) {
+    AppTab.DESK -> Icons.Outlined.Description
+    AppTab.SCANNER -> Icons.Outlined.CameraAlt
+    AppTab.VAULT -> Icons.Outlined.Lock
+    AppTab.SETTINGS -> Icons.Outlined.Settings
+}
+
+private fun sharePdfFile(
+    context: android.content.Context,
+    info: ExportedPdfInfo,
+    onError: (String) -> Unit,
+) {
+    runCatching {
+        val file = File(info.filePath)
+        require(file.exists() && file.length() > 0L) { "Exported PDF file is no longer available." }
+        val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+        val intent =
+            Intent(Intent.ACTION_SEND).apply {
+                type = "application/pdf"
+                putExtra(Intent.EXTRA_STREAM, uri)
+                putExtra(Intent.EXTRA_SUBJECT, info.documentTitle)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+        context.startActivity(Intent.createChooser(intent, "Share Signed PDF"))
+    }.onFailure { err ->
+        onError(err.message ?: "No PDF viewer or share app found on device.")
+    }
+}
+
+private class InkFormViewModelFactory(
+    private val container: AppContainer,
+) : ViewModelProvider.Factory {
+    @Suppress("UNCHECKED_CAST")
+    override fun <T : ViewModel> create(
+        modelClass: Class<T>,
+        extras: CreationExtras,
+    ): T {
+        val savedState = extras.createSavedStateHandle()
+        return when {
+            modelClass.isAssignableFrom(DeskAndScannerViewModel::class.java) ->
+                DeskAndScannerViewModel(
+                    container.repository,
+                    container.packetService,
+                    container.tempScanCache,
+                    savedState,
+                ) as T
+            modelClass.isAssignableFrom(EditorViewModel::class.java) ->
+                EditorViewModel(container.repository, container.packetService, container.preferences, savedState) as T
+            modelClass.isAssignableFrom(VaultViewModel::class.java) ->
+                VaultViewModel(
+                    container.vaultRepository,
+                    container.preferences,
+                    container.entitlementRepository,
+                    container.biometricVaultManager,
+                ) as T
+            modelClass.isAssignableFrom(SettingsViewModel::class.java) ->
+                SettingsViewModel(
+                    container.vaultRepository,
+                    container.preferences,
+                    container.entitlementRepository,
+                    container.accountAuthRepository,
+                    container.cloudBackupRepository,
+                ) as T
+            else -> error("Unknown ViewModel class: ${modelClass.name}")
+        }
+    }
+}

@@ -1,0 +1,13 @@
+{
+  "auth": {
+    "providers": {
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "InkForm",
+        "supportEmail": "maanindersinghsidhu@gmail.com",
+        "authorizedRedirectUris": [
+          "https://app4-inkform.firebaseapp.com/__/auth/handler"
+        ]
+      }
+    }
+  }
+}
