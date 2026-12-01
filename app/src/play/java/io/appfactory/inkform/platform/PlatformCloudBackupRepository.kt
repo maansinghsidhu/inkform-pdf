@@ -136,49 +136,50 @@ class PlatformCloudBackupRepository internal constructor(
     override val supportsCloudSync: Boolean
         get() = true
 
-    override suspend fun exportBackupSnapshot(request: CloudBackupSnapshotRequest): Result<SyncSnapshotResult> =
-        withContext(Dispatchers.IO) {
-            runCatching {
-                val now = clockMs()
-                val signedIn = request.authState as? AccountState.SignedIn
-                val totalItems = (request.profileCount + request.documentCount).coerceAtLeast(0)
-                val localFile = writeLocalBackupFile(signedIn?.uid, request.payloadJson)
+    override suspend fun exportBackupSnapshot(
+        request: CloudBackupSnapshotRequest,
+    ): Result<SyncSnapshotResult> = withContext(Dispatchers.IO) {
+        runCatching {
+            val now = clockMs()
+            val signedIn = request.authState as? AccountState.SignedIn
+            val totalItems = (request.profileCount + request.documentCount).coerceAtLeast(0)
+            val localFile = writeLocalBackupFile(signedIn?.uid, request.payloadJson)
 
-                if (signedIn != null && !signedIn.isPreviewSession && client.isLiveConfigured) {
-                    client
-                        .writeBackup(
-                            uid = signedIn.uid,
-                            updatedAtMs = now,
-                            payloadJson = request.compactPayloadJson,
-                            itemCount = totalItems,
-                            preferenceMap = request.preferenceMap,
-                        ).getOrElse { err ->
-                            throw IllegalStateException(
-                                err.message?.takeIf { it.contains("512 KB") }
-                                    ?: "Cloud sync unavailable right now. A local backup was saved on this device.",
-                                err,
-                            )
-                        }
-                    SyncSnapshotResult(
-                        syncedAtMs = now,
-                        summary = "Synced ${request.profileCount} profile(s) & ${request.documentCount} form(s)",
-                        destinationLabel = "InkForm Cloud (${signedIn.email})",
-                    )
-                } else {
-                    val dest =
-                        if (signedIn != null) {
-                            "Cloud Sync Preview (${signedIn.email})"
-                        } else {
-                            "Device storage (${localFile.name})"
-                        }
-                    SyncSnapshotResult(
-                        syncedAtMs = now,
-                        summary = "Backed up ${request.profileCount} profile(s) & ${request.documentCount} form(s)",
-                        destinationLabel = dest,
-                    )
-                }
+            if (signedIn != null && !signedIn.isPreviewSession && client.isLiveConfigured) {
+                client
+                    .writeBackup(
+                        uid = signedIn.uid,
+                        updatedAtMs = now,
+                        payloadJson = request.compactPayloadJson,
+                        itemCount = totalItems,
+                        preferenceMap = request.preferenceMap,
+                    ).getOrElse { err ->
+                        throw IllegalStateException(
+                            err.message?.takeIf { it.contains("512 KB") }
+                                ?: "Cloud sync unavailable right now. A local backup was saved on this device.",
+                            err,
+                        )
+                    }
+                SyncSnapshotResult(
+                    syncedAtMs = now,
+                    summary = "Synced ${request.profileCount} profile(s) & ${request.documentCount} form(s)",
+                    destinationLabel = "InkForm Cloud (${signedIn.email})",
+                )
+            } else {
+                val dest =
+                    if (signedIn != null) {
+                        "Cloud Sync Preview (${signedIn.email})"
+                    } else {
+                        "Device storage (${localFile.name})"
+                    }
+                SyncSnapshotResult(
+                    syncedAtMs = now,
+                    summary = "Backed up ${request.profileCount} profile(s) & ${request.documentCount} form(s)",
+                    destinationLabel = dest,
+                )
             }
         }
+    }
 
     override suspend fun deleteUserCloudData(uid: String): Result<Unit> = withContext(Dispatchers.IO) {
         val suffix = uid.take(12).ifBlank { "local" }

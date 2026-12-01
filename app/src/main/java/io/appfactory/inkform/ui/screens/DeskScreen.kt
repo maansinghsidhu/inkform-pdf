@@ -536,9 +536,8 @@ private fun BatchPacketResultDialog(
     )
 }
 
-private fun FormSourceType.displayLabel(): String =
-    when (this) {
-        FormSourceType.PDF -> "PDF Document"
-        FormSourceType.CAMERA_SCAN -> "Scanned Paper"
-        FormSourceType.DEMO_FORM -> "Sample Form"
-    }
+private fun FormSourceType.displayLabel(): String = when (this) {
+    FormSourceType.PDF -> "PDF Document"
+    FormSourceType.CAMERA_SCAN -> "Scanned Paper"
+    FormSourceType.DEMO_FORM -> "Sample Form"
+}

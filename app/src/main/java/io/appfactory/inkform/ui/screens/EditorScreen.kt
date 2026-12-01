@@ -755,17 +755,17 @@ private fun EditorToolDock(
 private val Icons.Outlined.EditNoteCompat
     get() = Icons.Outlined.Draw
 
-private fun FieldAnnotationType.displayLabel(): String =
-    when (this) {
-        FieldAnnotationType.TEXT -> "Text field"
-        FieldAnnotationType.CHECKMARK -> "Checkmark"
-        FieldAnnotationType.CROSS -> "Cross mark"
-        FieldAnnotationType.DATE -> "Date field"
-        FieldAnnotationType.SIGNATURE -> "Signature"
-        FieldAnnotationType.INITIALS -> "Initials"
-        FieldAnnotationType.STAMP -> "Company stamp"
-    }
+private fun FieldAnnotationType.displayLabel(): String = when (this) {
+    FieldAnnotationType.TEXT -> "Text field"
+    FieldAnnotationType.CHECKMARK -> "Checkmark"
+    FieldAnnotationType.CROSS -> "Cross mark"
+    FieldAnnotationType.DATE -> "Date field"
+    FieldAnnotationType.SIGNATURE -> "Signature"
+    FieldAnnotationType.INITIALS -> "Initials"
+    FieldAnnotationType.STAMP -> "Company stamp"
+}
 
-private fun annotationSemanticLabel(annotation: FormAnnotation): String =
-    annotation.text.trim().takeIf { it.isNotEmpty() }?.let { "${annotation.type.displayLabel()}: $it" }
+private fun annotationSemanticLabel(annotation: FormAnnotation): String {
+    return annotation.text.trim().takeIf { it.isNotEmpty() }?.let { "${annotation.type.displayLabel()}: $it" }
         ?: annotation.type.displayLabel()
+}

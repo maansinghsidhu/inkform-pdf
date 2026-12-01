@@ -50,9 +50,10 @@ internal interface PlayAuthBackend {
 }
 
 internal object PlayAuthErrorMapper {
-    fun isRecentLoginRequired(error: Throwable): Boolean =
-        error is FirebaseAuthRecentLoginRequiredException ||
+    fun isRecentLoginRequired(error: Throwable): Boolean {
+        return error is FirebaseAuthRecentLoginRequiredException ||
             error.message?.contains("requires-recent-login", ignoreCase = true) == true
+    }
 
     fun friendlyMessage(error: Throwable): String = when (error) {
         is FirebaseAuthRecentLoginRequiredException ->

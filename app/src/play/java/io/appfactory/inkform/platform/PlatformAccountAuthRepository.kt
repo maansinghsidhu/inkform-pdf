@@ -379,25 +379,24 @@ private suspend fun ensureFreshSession(
     provider: ReauthProvider,
     activity: Activity?,
     passwordForReauth: String?,
-): Result<DeleteAccountOutcome>? =
-    when {
-        passwordForReauth != null ->
-            authBackend.reauthenticateWithPassword(passwordForReauth).exceptionOrNull()?.let { err ->
-                Result.failure(IllegalStateException(PlayAuthErrorMapper.friendlyMessage(err), err))
-            }
-        provider == ReauthProvider.GOOGLE && activity != null && isLoginStale(user, clockMs) ->
-            authBackend.reauthenticateWithGoogle(activity).exceptionOrNull()?.let { err ->
-                Result.failure(IllegalStateException(PlayAuthErrorMapper.friendlyMessage(err), err))
-            }
-        isLoginStale(user, clockMs) ->
-            Result.success(
-                DeleteAccountOutcome.RequiresReauth(
-                    provider = provider,
-                    message = "For your security, please verify your sign-in before deleting your account.",
-                ),
-            )
-        else -> null
-    }
+): Result<DeleteAccountOutcome>? = when {
+    passwordForReauth != null ->
+        authBackend.reauthenticateWithPassword(passwordForReauth).exceptionOrNull()?.let { err ->
+            Result.failure(IllegalStateException(PlayAuthErrorMapper.friendlyMessage(err), err))
+        }
+    provider == ReauthProvider.GOOGLE && activity != null && isLoginStale(user, clockMs) ->
+        authBackend.reauthenticateWithGoogle(activity).exceptionOrNull()?.let { err ->
+            Result.failure(IllegalStateException(PlayAuthErrorMapper.friendlyMessage(err), err))
+        }
+    isLoginStale(user, clockMs) ->
+        Result.success(
+            DeleteAccountOutcome.RequiresReauth(
+                provider = provider,
+                message = "For your security, please verify your sign-in before deleting your account.",
+            ),
+        )
+    else -> null
+}
 
 private fun isLoginStale(
     user: AuthIdentity,

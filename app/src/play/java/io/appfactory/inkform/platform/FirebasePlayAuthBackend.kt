@@ -34,12 +34,13 @@ internal class FirebasePlayAuthBackend(
     override val isGoogleSignInConfigured: Boolean
         get() = isConfigured && resolveWebClientId(context).isNotBlank()
 
-    override fun currentUser(): AuthIdentity? =
-        if (isConfigured) {
+    override fun currentUser(): AuthIdentity? {
+        return if (isConfigured) {
             runCatching { tenantAuth().currentUser }.getOrNull()?.toIdentity()
         } else {
             null
         }
+    }
 
     override suspend fun signInWithGoogle(activity: Activity): Result<AuthIdentity> = runCatching {
         val googleCred = fetchGoogleIdToken(activity, resolveWebClientId(context))
@@ -117,8 +118,9 @@ internal class FirebasePlayAuthBackend(
     }
 }
 
-private fun hasFirebaseApp(context: Context): Boolean =
-    runCatching { FirebaseApp.getApps(context).isNotEmpty() }.getOrDefault(false)
+private fun hasFirebaseApp(context: Context): Boolean {
+    return runCatching { FirebaseApp.getApps(context).isNotEmpty() }.getOrDefault(false)
+}
 
 @SuppressLint("DiscouragedApi")
 private fun resolveWebClientId(context: Context): String {

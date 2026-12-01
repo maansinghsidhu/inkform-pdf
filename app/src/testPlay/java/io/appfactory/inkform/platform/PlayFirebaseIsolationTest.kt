@@ -255,8 +255,9 @@ class PlayFirebaseIsolationTest {
 
         override fun currentUser(): AuthIdentity? = activeIdentity
 
-        override suspend fun signInWithGoogle(activity: Activity): Result<AuthIdentity> =
-            Result.failure(UnsupportedOperationException("Not used in unit test"))
+        override suspend fun signInWithGoogle(activity: Activity): Result<AuthIdentity> {
+            return Result.failure(UnsupportedOperationException("Not used in unit test"))
+        }
 
         override suspend fun signInWithEmail(
             email: String,
@@ -327,8 +328,9 @@ class PlayFirebaseIsolationTest {
         val deletedUids = mutableListOf<String>()
         var deleteResult: Result<Unit> = Result.success(Unit)
 
-        override suspend fun exportBackupSnapshot(request: CloudBackupSnapshotRequest): Result<SyncSnapshotResult> =
-            Result.success(SyncSnapshotResult(0L, "ok", "fake"))
+        override suspend fun exportBackupSnapshot(request: CloudBackupSnapshotRequest): Result<SyncSnapshotResult> {
+            return Result.success(SyncSnapshotResult(0L, "ok", "fake"))
+        }
 
         override suspend fun deleteUserCloudData(uid: String): Result<Unit> {
             deletedUids += uid

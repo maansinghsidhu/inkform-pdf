@@ -76,12 +76,13 @@ object AcroFormParser {
         obj: PdfObject,
         pageMap: PageMapping,
         sequentialPageIndex: Int,
-    ): Int =
-        pageMap.pageIndexByWidgetObj[obj.num]
+    ): Int {
+        return pageMap.pageIndexByWidgetObj[obj.num]
             ?: parentPageRefRegex.find(obj.body)?.groupValues?.get(1)?.toIntOrNull()?.let {
                 pageMap.pageIndexByPageObj[it]
             }
             ?: sequentialPageIndex.coerceAtLeast(0)
+    }
 
     private fun parseObjects(text: String): List<PdfObject> {
         val objects = mutableListOf<PdfObject>()
@@ -187,25 +188,24 @@ object AcroFormParser {
 private fun resolveNormalizedWidgetBox(
     body: String,
     bounds: PageBounds,
-): FloatArray? =
-    RectRegex.find(body)?.let { match ->
-        val coords = listOf(1, 2, 3, 4).mapNotNull { idx -> match.groupValues[idx].toFloatOrNull() }
-        if (coords.size < 4) {
-            null
-        } else {
-            val minX = minOf(coords[0], coords[2])
-            val maxX = maxOf(coords[0], coords[2])
-            val minY = minOf(coords[1], coords[3])
-            val maxY = maxOf(coords[1], coords[3])
-            val leftNorm = ((minX - bounds.originX) / bounds.width).coerceIn(0f, 1f)
-            val rightNorm = ((maxX - bounds.originX) / bounds.width).coerceIn(0f, 1f)
-            val topNorm = (1f - ((maxY - bounds.originY) / bounds.height)).coerceIn(0f, 1f)
-            val bottomNorm = (1f - ((minY - bounds.originY) / bounds.height)).coerceIn(0f, 1f)
-            val valid =
-                maxX > minX && maxY > minY && rightNorm - leftNorm >= 0.01f && bottomNorm - topNorm >= 0.008f
-            if (valid) floatArrayOf(leftNorm, topNorm, rightNorm, bottomNorm) else null
-        }
+): FloatArray? = RectRegex.find(body)?.let { match ->
+    val coords = listOf(1, 2, 3, 4).mapNotNull { idx -> match.groupValues[idx].toFloatOrNull() }
+    if (coords.size < 4) {
+        null
+    } else {
+        val minX = minOf(coords[0], coords[2])
+        val maxX = maxOf(coords[0], coords[2])
+        val minY = minOf(coords[1], coords[3])
+        val maxY = maxOf(coords[1], coords[3])
+        val leftNorm = ((minX - bounds.originX) / bounds.width).coerceIn(0f, 1f)
+        val rightNorm = ((maxX - bounds.originX) / bounds.width).coerceIn(0f, 1f)
+        val topNorm = (1f - ((maxY - bounds.originY) / bounds.height)).coerceIn(0f, 1f)
+        val bottomNorm = (1f - ((minY - bounds.originY) / bounds.height)).coerceIn(0f, 1f)
+        val valid =
+            maxX > minX && maxY > minY && rightNorm - leftNorm >= 0.01f && bottomNorm - topNorm >= 0.008f
+        if (valid) floatArrayOf(leftNorm, topNorm, rightNorm, bottomNorm) else null
     }
+}
 
 private fun resolveWidgetLabel(
     body: String,
