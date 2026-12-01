@@ -56,14 +56,14 @@ internal object PlayAuthErrorMapper {
     fun friendlyMessage(error: Throwable): String = when (error) {
         is FirebaseAuthRecentLoginRequiredException ->
             "For your security, please verify your sign-in before continuing."
+        is FirebaseAuthWeakPasswordException ->
+            "Choose a stronger password with at least 8 characters."
         is FirebaseAuthInvalidCredentialsException ->
             "Incorrect email or password. Please check your details and try again."
         is FirebaseAuthInvalidUserException ->
             "No account was found for that email address."
         is FirebaseAuthUserCollisionException ->
             "An account with this email already exists. Try signing in instead."
-        is FirebaseAuthWeakPasswordException ->
-            "Choose a stronger password with at least 8 characters."
         is FirebaseNetworkException ->
             "Unable to connect right now. Your forms remain available offline."
         is GetCredentialCancellationException ->
