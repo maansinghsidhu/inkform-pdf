@@ -131,6 +131,35 @@ class AcroFormAndSignatureTest {
     }
 
     @Test
+    fun parseWidgets_inheritsParentNameAndType_andOffsetsNonZeroMediaBoxOrigin() {
+        val pdfText =
+            """
+            %PDF-1.4
+            1 0 obj
+            << /Type /Page /MediaBox [20 30 612 792] /Annots [6 0 R] >>
+            endobj
+            5 0 obj
+            << /FT /Tx /T (Tenant Email) /Kids [6 0 R] >>
+            endobj
+            6 0 obj
+            << /Type /Annot /Subtype /Widget /Parent 5 0 R /Rect [79.2 106.2 316 182.4] >>
+            endobj
+            """.trimIndent()
+
+        val widgets = AcroFormParser.parseWidgets(pdfText.toByteArray(StandardCharsets.ISO_8859_1))
+        assertEquals(1, widgets.size)
+
+        val inherited = widgets.first()
+        assertEquals(0, inherited.pageIndex)
+        assertEquals("Tenant Email", inherited.fieldName)
+        assertEquals("Tx", inherited.fieldType)
+        assertEquals(0.1f, inherited.leftNorm, 0.0001f)
+        assertEquals(0.5f, inherited.rightNorm, 0.0001f)
+        assertEquals(0.8f, inherited.topNorm, 0.0001f)
+        assertEquals(0.9f, inherited.bottomNorm, 0.0001f)
+    }
+
+    @Test
     fun bezierSignatureSmoother_handlesEmptySingleAndMultiPointStrokesWithVelocityTaper() {
         val emptySegments =
             BezierSignatureSmoother.buildSegments(

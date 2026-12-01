@@ -13,6 +13,7 @@ sealed interface AccountState {
         val displayName: String,
         val email: String,
         val provider: String,
+        val providerId: String = "preview",
         val isPreviewSession: Boolean = false,
         val lastBackupAtMs: Long? = null,
         val lastBackupSummary: String? = null,
@@ -20,16 +21,32 @@ sealed interface AccountState {
 }
 
 data class AccountAuthCapabilities(
+    val supportsCloudAuth: Boolean,
     val supportsGoogleSignIn: Boolean,
+    val supportsEmailPasswordAuth: Boolean,
     val isLiveGoogleFirebaseConfigured: Boolean,
     val modeTitle: String,
     val modeDescription: String,
 )
 
+enum class ReauthProvider {
+    GOOGLE,
+    PASSWORD,
+}
+
+sealed interface DeleteAccountOutcome {
+    data object Deleted : DeleteAccountOutcome
+
+    data class RequiresReauth(
+        val provider: ReauthProvider,
+        val message: String,
+    ) : DeleteAccountOutcome
+}
+
 /**
- * Optional Google OAuth + Firebase Auth abstraction.
- * Never blocks offline-first launch; `foss` uses local-only profile storage and
- * `play` uses Credential Manager + Firebase Auth (with preview fallback when unprovisioned or in Robolectric).
+ * Optional Google OAuth + Email/Password Firebase Auth abstraction.
+ * Never blocks offline-first launch; `foss` uses 100% offline local storage and
+ * `play` uses isolated tenant Auth + Credential Manager (with preview fallback in CI/Robolectric).
  */
 interface AccountAuthRepository {
     val accountState: StateFlow<AccountState>
@@ -37,6 +54,19 @@ interface AccountAuthRepository {
     val isFirebaseConfigured: Boolean
 
     suspend fun signIn(activity: Activity? = null): Result<AccountState.SignedIn>
+
+    suspend fun signInWithEmail(
+        email: String,
+        password: String,
+    ): Result<AccountState.SignedIn>
+
+    suspend fun signUpWithEmail(
+        displayName: String,
+        email: String,
+        password: String,
+    ): Result<AccountState.SignedIn>
+
+    suspend fun sendPasswordReset(email: String): Result<String>
 
     suspend fun signInPreview(
         displayName: String = "Elena Vance",
@@ -46,4 +76,10 @@ interface AccountAuthRepository {
     suspend fun recordBackupSync(summary: String)
 
     suspend fun signOut()
+
+    suspend fun deleteAccount(
+        activity: Activity? = null,
+        passwordForReauth: String? = null,
+        wipeCloudData: suspend (uid: String) -> Result<Unit>,
+    ): Result<DeleteAccountOutcome>
 }

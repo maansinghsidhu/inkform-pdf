@@ -107,15 +107,16 @@ class VaultRepository(
         }
     }
 
-    suspend fun buildBackupJson(): String = withContext(Dispatchers.IO) {
-        val payload =
-            InkFormBackupPayload(
-                exportedAtMs = System.currentTimeMillis(),
-                profiles = profilesFlow.first(),
-                signatures = signaturesFlow.first(),
-                stamps = stampsFlow.first(),
-                documents = documentDao.observeAll().first().map { it.toDomain() },
-            )
-        InkFormMappers.json.encodeToString(payload)
+    suspend fun buildBackupJson(pretty: Boolean = true): String = withContext(Dispatchers.IO) {
+        val encoder = if (pretty) InkFormMappers.json else InkFormMappers.compactJson
+        encoder.encodeToString(createBackupPayload())
     }
+
+    private suspend fun createBackupPayload(): InkFormBackupPayload = InkFormBackupPayload(
+        exportedAtMs = System.currentTimeMillis(),
+        profiles = profilesFlow.first(),
+        signatures = signaturesFlow.first(),
+        stamps = stampsFlow.first(),
+        documents = documentDao.observeAll().first().map { it.toDomain() },
+    )
 }

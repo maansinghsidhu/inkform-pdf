@@ -10,14 +10,13 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -51,6 +50,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.inkform.domain.model.CompanyStamp
 import io.appfactory.inkform.domain.model.DetectedFormField
@@ -87,7 +88,10 @@ fun TextPlacementDialog(
             )
         },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
                 OutlinedTextField(
                     value = text,
                     onValueChange = { if (it.length <= 240) text = it },
@@ -215,8 +219,6 @@ fun DetectedFieldsReviewSheet(
             modifier =
             Modifier
                 .fillMaxWidth()
-                .navigationBarsPadding()
-                .imePadding()
                 .padding(horizontal = 18.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
@@ -270,15 +272,26 @@ private fun DetectedFieldReviewCard(
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(10.dp),
+            modifier =
+            Modifier
+                .fillMaxWidth()
+                .toggleable(
+                    value = field.selectedForApply,
+                    role = Role.Checkbox,
+                    onValueChange = { onToggleField(field.id) },
+                )
+                .padding(10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Checkbox(checked = field.selectedForApply, onCheckedChange = { onToggleField(field.id) })
+            Checkbox(checked = field.selectedForApply, onCheckedChange = null)
+            Spacer(modifier = Modifier.width(10.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     Text(
                         text = field.labelText,
                         style = MaterialTheme.typography.titleSmall,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f),
                     )
                     Spacer(modifier = Modifier.width(8.dp))
@@ -478,37 +491,35 @@ private fun ProfileEditorFields(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ProfileCityAndEmploymentFields(
     draft: IdentityProfile,
     onUpdate: (IdentityProfile) -> Unit,
 ) {
-    FlowRow(
+    OutlinedTextField(
+        value = draft.city,
+        onValueChange = { if (it.length <= 80) onUpdate(draft.copy(city = it)) },
+        label = { Text("City") },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
+    )
+    Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        OutlinedTextField(
-            value = draft.city,
-            onValueChange = { if (it.length <= 80) onUpdate(draft.copy(city = it)) },
-            label = { Text("City") },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth(0.55f),
-        )
         OutlinedTextField(
             value = draft.stateRegion,
             onValueChange = { if (it.length <= 40) onUpdate(draft.copy(stateRegion = it)) },
             label = { Text("State") },
             singleLine = true,
-            modifier = Modifier.fillMaxWidth(0.38f),
+            modifier = Modifier.weight(1f),
         )
         OutlinedTextField(
             value = draft.postalCode,
             onValueChange = { if (it.length <= 24) onUpdate(draft.copy(postalCode = it)) },
             label = { Text("ZIP") },
             singleLine = true,
-            modifier = Modifier.fillMaxWidth(0.45f),
+            modifier = Modifier.weight(1f),
         )
     }
     OutlinedTextField(
@@ -516,18 +527,21 @@ private fun ProfileCityAndEmploymentFields(
         onValueChange = { if (it.length <= 120) onUpdate(draft.copy(company = it)) },
         label = { Text("Company / Org") },
         singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
     )
     OutlinedTextField(
         value = draft.jobTitle,
         onValueChange = { if (it.length <= 100) onUpdate(draft.copy(jobTitle = it)) },
         label = { Text("Job Title") },
         singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
     )
     OutlinedTextField(
         value = draft.taxOrIdRef,
         onValueChange = { if (it.length <= 64) onUpdate(draft.copy(taxOrIdRef = it)) },
         label = { Text("ID / Tax Ref") },
         singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
     )
 }
 
@@ -546,7 +560,10 @@ fun StampEditorDialog(
         onDismissRequest = onDismiss,
         title = { Text("New Official Stamp", style = MaterialTheme.typography.headlineSmall) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 OutlinedTextField(
                     value = title,
                     onValueChange = { if (it.length <= 40) title = it },

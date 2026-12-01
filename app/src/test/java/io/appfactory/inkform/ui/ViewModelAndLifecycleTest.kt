@@ -4,6 +4,9 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelStore
 import androidx.test.core.app.ApplicationProvider
 import io.appfactory.inkform.AppContainer
 import io.appfactory.inkform.data.db.FormDocumentEntity
@@ -16,6 +19,7 @@ import io.appfactory.inkform.domain.model.FormStatus
 import io.appfactory.inkform.domain.model.IdentityProfile
 import io.appfactory.inkform.domain.model.PaperCleanupMode
 import io.appfactory.inkform.domain.model.ProfileCategory
+import io.appfactory.inkform.platform.AccountState
 import io.appfactory.inkform.platform.AppTier
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -35,16 +39,19 @@ import java.io.File
 class ViewModelAndLifecycleTest {
     private lateinit var context: Context
     private lateinit var container: AppContainer
+    private lateinit var viewModelStore: ViewModelStore
 
     @Before
     fun setUp() {
         context = ApplicationProvider.getApplicationContext()
         container = AppContainer(context, inMemoryDb = true)
+        viewModelStore = ViewModelStore()
         resetSharedState(container)
     }
 
     @After
     fun tearDown() {
+        viewModelStore.clear()
         resetSharedState(container)
         container.close()
     }
@@ -65,12 +72,14 @@ class ViewModelAndLifecycleTest {
         runBlocking { container.database.formDocumentDao().upsert(zeroDoc) }
 
         val vm =
-            EditorViewModel(
-                repository = container.repository,
-                packetService = container.packetService,
-                preferences = container.preferences,
-                savedStateHandle = SavedStateHandle(),
-            )
+            attachViewModel("editor_bounds") {
+                EditorViewModel(
+                    repository = container.repository,
+                    packetService = container.packetService,
+                    preferences = container.preferences,
+                    savedStateHandle = SavedStateHandle(),
+                )
+            }
         vm.openDocument("doc_zero_pages")
         waitUntilState { vm.uiState.value.activeDocument?.id == "doc_zero_pages" }
         assertEquals(0, vm.uiState.value.currentPageIndex)
@@ -104,12 +113,14 @@ class ViewModelAndLifecycleTest {
         val twoPageDoc = runBlocking { container.repository.openOrCreateDemoForm(DemoFormCatalog.allTemplates.first()) }
         val savedState = SavedStateHandle()
         val vm1 =
-            EditorViewModel(
-                repository = container.repository,
-                packetService = container.packetService,
-                preferences = container.preferences,
-                savedStateHandle = savedState,
-            )
+            attachViewModel("editor_restore_1") {
+                EditorViewModel(
+                    repository = container.repository,
+                    packetService = container.packetService,
+                    preferences = container.preferences,
+                    savedStateHandle = savedState,
+                )
+            }
         vm1.openDocument(twoPageDoc.id)
         waitUntilState { vm1.uiState.value.activeDocument?.id == twoPageDoc.id }
 
@@ -133,12 +144,14 @@ class ViewModelAndLifecycleTest {
         assertEquals(EditorTool.SIGNATURE.name, savedState.get<String>("editor_selected_tool"))
 
         val vm2 =
-            EditorViewModel(
-                repository = container.repository,
-                packetService = container.packetService,
-                preferences = container.preferences,
-                savedStateHandle = savedState,
-            )
+            attachViewModel("editor_restore_2") {
+                EditorViewModel(
+                    repository = container.repository,
+                    packetService = container.packetService,
+                    preferences = container.preferences,
+                    savedStateHandle = savedState,
+                )
+            }
         waitUntilState { vm2.uiState.value.activeDocument?.id == twoPageDoc.id }
         assertEquals(1, vm2.uiState.value.currentPageIndex)
         assertEquals(1.45f, vm2.uiState.value.zoomScale, 0.001f)
@@ -155,12 +168,14 @@ class ViewModelAndLifecycleTest {
     fun editorViewModel_canvasTappedNonFinite_textCommit_move_andDeleteAnnotation() {
         val doc = runBlocking { container.repository.openOrCreateDemoForm(DemoFormCatalog.allTemplates.first()) }
         val vm =
-            EditorViewModel(
-                repository = container.repository,
-                packetService = container.packetService,
-                preferences = container.preferences,
-                savedStateHandle = SavedStateHandle(),
-            )
+            attachViewModel("editor_canvas") {
+                EditorViewModel(
+                    repository = container.repository,
+                    packetService = container.packetService,
+                    preferences = container.preferences,
+                    savedStateHandle = SavedStateHandle(),
+                )
+            }
         vm.openDocument(doc.id)
         waitUntilState { vm.uiState.value.activeDocument?.id == doc.id }
 
@@ -224,23 +239,27 @@ class ViewModelAndLifecycleTest {
     fun deskAndScannerViewModel_tabPersistence_importError_andScanLifecycle() {
         val savedState = SavedStateHandle()
         val vm1 =
-            DeskAndScannerViewModel(
-                repository = container.repository,
-                packetService = container.packetService,
-                tempScanCache = container.tempScanCache,
-                savedStateHandle = savedState,
-            )
+            attachViewModel("desk_1") {
+                DeskAndScannerViewModel(
+                    repository = container.repository,
+                    packetService = container.packetService,
+                    tempScanCache = container.tempScanCache,
+                    savedStateHandle = savedState,
+                )
+            }
         vm1.onAction(DeskAction.SelectTab(AppTab.SCANNER))
         assertEquals(AppTab.SCANNER, vm1.uiState.value.currentTab)
         assertEquals(AppTab.SCANNER.name, savedState.get<String>("desk_current_tab"))
 
         val vm2 =
-            DeskAndScannerViewModel(
-                repository = container.repository,
-                packetService = container.packetService,
-                tempScanCache = container.tempScanCache,
-                savedStateHandle = savedState,
-            )
+            attachViewModel("desk_2") {
+                DeskAndScannerViewModel(
+                    repository = container.repository,
+                    packetService = container.packetService,
+                    tempScanCache = container.tempScanCache,
+                    savedStateHandle = savedState,
+                )
+            }
         assertEquals(AppTab.SCANNER, vm2.uiState.value.currentTab)
 
         val badFile = File(context.cacheDir, "non_pdf_test.txt").apply { writeText("plain text content") }
@@ -287,12 +306,14 @@ class ViewModelAndLifecycleTest {
     @Test
     fun vaultViewModel_biometricLockEnforcement_andProfileMutations() {
         val vm =
-            VaultViewModel(
-                vaultRepository = container.vaultRepository,
-                preferences = container.preferences,
-                entitlementRepository = container.entitlementRepository,
-                biometricVaultManager = container.biometricVaultManager,
-            )
+            attachViewModel("vault") {
+                VaultViewModel(
+                    vaultRepository = container.vaultRepository,
+                    preferences = container.preferences,
+                    entitlementRepository = container.entitlementRepository,
+                    biometricVaultManager = container.biometricVaultManager,
+                )
+            }
         waitUntilState { vm.uiState.value.profiles.isNotEmpty() }
         assertTrue(vm.uiState.value.isVaultUnlocked)
 
@@ -334,13 +355,15 @@ class ViewModelAndLifecycleTest {
     fun settingsViewModel_preferenceUpdates_andBackupSnapshotExport() {
         runBlocking { container.vaultRepository.ensureStarterVaultSeeded() }
         val vm =
-            SettingsViewModel(
-                vaultRepository = container.vaultRepository,
-                preferences = container.preferences,
-                entitlementRepository = container.entitlementRepository,
-                accountAuthRepository = container.accountAuthRepository,
-                cloudBackupRepository = container.cloudBackupRepository,
-            )
+            attachViewModel("settings_backup") {
+                SettingsViewModel(
+                    vaultRepository = container.vaultRepository,
+                    preferences = container.preferences,
+                    entitlementRepository = container.entitlementRepository,
+                    accountAuthRepository = container.accountAuthRepository,
+                    cloudBackupRepository = container.cloudBackupRepository,
+                )
+            }
 
         vm.updatePreference(SettingsPreferenceAction.SetThemeMode(ThemeMode.DARK))
         vm.updatePreference(SettingsPreferenceAction.SetDateFormat(DateFormatPreset.US))
@@ -353,13 +376,112 @@ class ViewModelAndLifecycleTest {
         }
 
         vm.exportBackupSnapshot(profileCount = 3, documentCount = 0)
-        waitUntilState { vm.uiState.value.backupJsonPreview != null }
-        val jsonPreview = vm.uiState.value.backupJsonPreview.orEmpty()
-        assertTrue(jsonPreview.contains("\"profiles\""))
+        waitUntilState { vm.uiState.value.backupSummaryDialog != null }
+        val summaryDialog = vm.uiState.value.backupSummaryDialog
+        assertNotNull(summaryDialog)
+        assertEquals(3, summaryDialog?.profileCount)
+        assertEquals(0, summaryDialog?.documentCount)
+        assertTrue(summaryDialog?.summary?.contains("3 profile(s)") == true)
+        assertTrue(summaryDialog?.destinationLabel?.isNotBlank() == true)
         assertNotNull(vm.uiState.value.statusMessage)
 
         vm.dismissBackupPreview()
-        assertNull(vm.uiState.value.backupJsonPreview)
+        assertNull(vm.uiState.value.backupSummaryDialog)
+    }
+
+    @Test
+    fun settingsViewModel_clearCacheFlow_updatesDialogAndStatusMessage() {
+        var clearCalls = 0
+        var clearedItems = 3
+        val vm =
+            attachViewModel("settings_cache") {
+                SettingsViewModel(
+                    vaultRepository = container.vaultRepository,
+                    preferences = container.preferences,
+                    entitlementRepository = container.entitlementRepository,
+                    accountAuthRepository = container.accountAuthRepository,
+                    cloudBackupRepository = container.cloudBackupRepository,
+                    onClearCache = {
+                        clearCalls++
+                        clearedItems
+                    },
+                )
+            }
+
+        vm.requestClearCacheConfirm(true)
+        assertTrue(vm.uiState.value.showClearCacheConfirm)
+
+        vm.confirmClearCache()
+        waitUntilState { !vm.uiState.value.showClearCacheConfirm && vm.uiState.value.statusMessage != null }
+        assertEquals(1, clearCalls)
+        assertTrue(vm.uiState.value.statusMessage?.contains("3 item(s)") == true)
+
+        vm.clearStatusMessage()
+        assertNull(vm.uiState.value.statusMessage)
+
+        clearedItems = 0
+        vm.requestClearCacheConfirm(true)
+        vm.confirmClearCache()
+        waitUntilState { !vm.uiState.value.showClearCacheConfirm && vm.uiState.value.statusMessage != null }
+        assertEquals(2, clearCalls)
+        assertEquals("Temporary cache is already clean", vm.uiState.value.statusMessage)
+    }
+
+    @Test
+    fun settingsViewModel_legalDialogs_navigationFlags_andSignOutWorkCleanly() {
+        val vm =
+            attachViewModel("settings_nav_signout") {
+                SettingsViewModel(
+                    vaultRepository = container.vaultRepository,
+                    preferences = container.preferences,
+                    entitlementRepository = container.entitlementRepository,
+                    accountAuthRepository = container.accountAuthRepository,
+                    cloudBackupRepository = container.cloudBackupRepository,
+                )
+            }
+
+        vm.openLegalDocument(SettingsLegalDocument.PRIVACY_POLICY)
+        assertEquals(SettingsLegalDocument.PRIVACY_POLICY, vm.uiState.value.activeLegalDocument)
+        vm.openLegalDocument(SettingsLegalDocument.TERMS_OF_SERVICE)
+        assertEquals(SettingsLegalDocument.TERMS_OF_SERVICE, vm.uiState.value.activeLegalDocument)
+        vm.openLegalDocument(null)
+        assertNull(vm.uiState.value.activeLegalDocument)
+
+        vm.setShowProUpgradeSheet(true)
+        assertTrue(vm.uiState.value.showProUpgradeSheet)
+        vm.setShowSubscriptionScreen(true)
+        assertTrue(vm.uiState.value.showSubscriptionScreen)
+        assertFalse(vm.uiState.value.showProUpgradeSheet)
+        vm.setShowSubscriptionScreen(false)
+        assertFalse(vm.uiState.value.showSubscriptionScreen)
+
+        vm.setShowAuthScreen(true)
+        assertTrue(vm.uiState.value.showAuthScreen)
+        vm.setShowAuthScreen(false)
+        assertFalse(vm.uiState.value.showAuthScreen)
+
+        runBlocking { container.accountAuthRepository.signInPreview("Elena Vance", "elena@example.com") }
+        waitUntilState { vm.uiState.value.accountState is AccountState.SignedIn }
+
+        vm.requestLogoutConfirm(true)
+        assertTrue(vm.uiState.value.showLogoutConfirm)
+        vm.signOutAccount()
+        waitUntilState {
+            vm.uiState.value.accountState == AccountState.SignedOut && !vm.uiState.value.showLogoutConfirm
+        }
+        assertTrue(vm.uiState.value.statusMessage?.contains("Signed out") == true)
+    }
+
+    private inline fun <reified T : ViewModel> attachViewModel(
+        key: String = T::class.java.name,
+        crossinline creator: () -> T,
+    ): T {
+        val factory =
+            object : ViewModelProvider.Factory {
+                @Suppress("UNCHECKED_CAST")
+                override fun <VM : ViewModel> create(modelClass: Class<VM>): VM = creator() as VM
+            }
+        return ViewModelProvider(viewModelStore, factory)[key, T::class.java]
     }
 
     private fun resetSharedState(targetContainer: AppContainer) {

@@ -19,6 +19,7 @@ tesseract4android = "4.9.0"
 mlkitTextRecognition = "16.0.1"
 credentials = "1.3.0"
 googleid = "1.1.1"
+guavaAndroid = "33.3.1-android"
 firebaseBom = "33.10.0"
 googleServices = "4.4.2"
 detekt = "1.23.7"
@@ -68,8 +69,10 @@ androidx-credentials-play-services-auth = { group = "androidx.credentials", name
 google-identity-googleid = { group = "com.google.android.libraries.identity.googleid", name = "googleid", version.ref = "googleid" }
 firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
 firebase-auth = { group = "com.google.firebase", name = "firebase-auth" }
+firebase-firestore = { group = "com.google.firebase", name = "firebase-firestore" }
 firebase-config = { group = "com.google.firebase", name = "firebase-config" }
 firebase-crashlytics = { group = "com.google.firebase", name = "firebase-crashlytics" }
+guava = { group = "com.google.guava", name = "guava", version.ref = "guavaAndroid" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
 turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine" }

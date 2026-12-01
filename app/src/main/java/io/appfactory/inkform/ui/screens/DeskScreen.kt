@@ -5,9 +5,11 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -41,6 +43,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -52,6 +58,7 @@ import io.appfactory.inkform.domain.demo.DemoFormCatalog
 import io.appfactory.inkform.domain.demo.DemoFormTemplate
 import io.appfactory.inkform.domain.model.BatchPacketResult
 import io.appfactory.inkform.domain.model.FormDocument
+import io.appfactory.inkform.domain.model.FormSourceType
 import io.appfactory.inkform.domain.model.IdentityProfile
 import io.appfactory.inkform.platform.AppTier
 import io.appfactory.inkform.ui.DeskUiState
@@ -79,6 +86,7 @@ fun DeskScreen(
     modifier: Modifier = Modifier,
 ) {
     val haptics = LocalHapticFeedback.current
+    var pendingDeleteDoc by remember { mutableStateOf<FormDocument?>(null) }
     LazyColumn(
         modifier = modifier.fillMaxSize().testTag("desk_list"),
         contentPadding = PaddingValues(horizontal = 18.dp, vertical = 14.dp),
@@ -129,7 +137,7 @@ fun DeskScreen(
                     doc = doc,
                     onOpen = { onOpenDocument(doc.id) },
                     onExport = { onExportDocument(doc) },
-                    onDelete = { onDeleteDocument(doc.id) },
+                    onDelete = { pendingDeleteDoc = doc },
                 )
             }
         }
@@ -139,6 +147,40 @@ fun DeskScreen(
     deskState.lastBatchResult?.let { result ->
         BatchPacketResultDialog(result = result, onDismiss = onDismissBatchResult)
     }
+
+    pendingDeleteDoc?.let { doc ->
+        DeleteDocumentDialog(
+            doc = doc,
+            onConfirm = {
+                onDeleteDocument(doc.id)
+                pendingDeleteDoc = null
+            },
+            onDismiss = { pendingDeleteDoc = null },
+        )
+    }
+}
+
+@Composable
+private fun DeleteDocumentDialog(
+    doc: FormDocument,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Delete Document?") },
+        text = { Text("Remove \"${doc.title}\" and all annotations from your device? This cannot be undone.") },
+        confirmButton = {
+            TextButton(onClick = onConfirm) {
+                Text("Delete", color = MaterialTheme.colorScheme.error)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Cancel")
+            }
+        },
+    )
 }
 
 @Composable
@@ -199,7 +241,7 @@ private fun DeskActionFolio(
                 ) {
                     Icon(Icons.Outlined.FileOpen, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Open PDF")
+                    Text("Open PDF", maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 OutlinedButton(
                     onClick = onOpenScanner,
@@ -208,7 +250,7 @@ private fun DeskActionFolio(
                 ) {
                     Icon(Icons.Outlined.CameraAlt, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Snap Paper")
+                    Text("Snap Paper", maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
             BatchPacketBanner(
@@ -320,12 +362,15 @@ private fun DemoFormsStarterSection(onOpenDemoForm: (DemoFormTemplate) -> Unit) 
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Row(
-            modifier = Modifier.horizontalScroll(rememberScrollState()),
+            modifier =
+            Modifier
+                .horizontalScroll(rememberScrollState())
+                .height(IntrinsicSize.Max),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             DemoFormCatalog.allTemplates.forEach { template ->
                 Surface(
-                    modifier = Modifier.width(220.dp).clickable { onOpenDemoForm(template) },
+                    modifier = Modifier.width(220.dp).fillMaxHeight().clickable { onOpenDemoForm(template) },
                     shape = RoundedCornerShape(14.dp),
                     color = MaterialTheme.colorScheme.surfaceContainer,
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
@@ -419,7 +464,7 @@ private fun DocumentFolioCard(
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        text = "${doc.sourceType.name.replace('_', ' ')} • ${doc.pageCount} page(s)",
+                        text = "${doc.sourceType.displayLabel()} • ${doc.pageCount} page(s)",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -442,7 +487,7 @@ private fun DocumentFolioCard(
                 ) {
                     Icon(Icons.Outlined.EditNote, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Fill & Sign")
+                    Text("Fill & Sign", maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = onExport) {
@@ -489,4 +534,10 @@ private fun BatchPacketResultDialog(
             TextButton(onClick = onDismiss) { Text("Done") }
         },
     )
+}
+
+private fun FormSourceType.displayLabel(): String = when (this) {
+    FormSourceType.PDF -> "PDF Document"
+    FormSourceType.CAMERA_SCAN -> "Scanned Paper"
+    FormSourceType.DEMO_FORM -> "Sample Form"
 }

@@ -21,12 +21,16 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import java.io.File
+import java.util.UUID
 
 class AppContainer(
     context: Context,
-    inMemoryDb: Boolean = false,
+    private val inMemoryDb: Boolean = false,
 ) {
     private val appContext = context.applicationContext
+    private val testPrefsDir: File? =
+        if (inMemoryDb) File(appContext.cacheDir, "test_prefs_${UUID.randomUUID()}").apply { mkdirs() } else null
     private val appScope =
         CoroutineScope(
             SupervisorJob() +
@@ -35,7 +39,7 @@ class AppContainer(
         )
 
     val database: InkFormDatabase = InkFormDatabase.create(appContext, inMemory = inMemoryDb)
-    val preferences: InkFormPreferences = InkFormPreferences(appContext)
+    val preferences: InkFormPreferences = InkFormPreferences(appContext, appScope, testPrefsDir)
     val cryptoEngine: ProfileCryptoEngine = ProfileCryptoEngine(appContext)
     val pdfManager: PdfDocumentManager = PdfDocumentManager(appContext)
     val tempScanCache: TempScanCache = TempScanCache(appContext.cacheDir)
@@ -62,15 +66,30 @@ class AppContainer(
             pdfManager = pdfManager,
         )
 
-    val entitlementRepository: EntitlementRepository = LocalPreviewEntitlementRepository(appContext, appScope)
+    val entitlementRepository: EntitlementRepository =
+        LocalPreviewEntitlementRepository(appContext, appScope, testPrefsDir)
     val accountAuthRepository: AccountAuthRepository =
-        PlatformProviders.createAccountAuthRepository(appContext, appScope)
+        PlatformProviders.createAccountAuthRepository(appContext, appScope, testPrefsDir)
     val cloudBackupRepository: CloudBackupRepository = PlatformProviders.createCloudBackupRepository(appContext)
     val biometricVaultManager: BiometricVaultManager = BiometricVaultManager(appContext)
+
+    fun clearTemporaryCache(): Int {
+        var removed = 0
+        appContext.cacheDir.listFiles()?.forEach { entry ->
+            if (!entry.name.startsWith("test_prefs_")) {
+                val deleted = entry.deleteRecursively()
+                if (deleted) removed++
+            }
+        }
+        return removed
+    }
 
     fun close() {
         appScope.cancel()
         runCatching { ocrEngine.close() }
         runCatching { database.close() }
+        if (inMemoryDb) {
+            runCatching { testPrefsDir?.deleteRecursively() }
+        }
     }
 }

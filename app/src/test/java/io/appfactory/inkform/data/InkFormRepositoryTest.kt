@@ -36,8 +36,7 @@ class InkFormRepositoryTest {
 
     @After
     fun tearDown() {
-        container.ocrEngine.close()
-        container.database.close()
+        container.close()
     }
 
     @Test

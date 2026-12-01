@@ -98,7 +98,6 @@ object FormFieldDetectionEngine {
                 when {
                     hint.fieldType == "Sig" -> ProfileFieldKey.SIGNATURE
                     matched != null -> matched.first
-                    hint.fieldType == "Btn" -> ProfileFieldKey.CHECK_YES
                     else -> null
                 }
             val confidence = matched?.second ?: 0.90f
@@ -173,10 +172,15 @@ object FormFieldDetectionEngine {
             val key = matched.first
             val value = FieldLabelCatalog.resolveProfileValue(key, request.profile, request.todayDateFormatted)
             val fieldLeft =
-                if (box.text.contains("_") || box.rightNorm - box.leftNorm > 0.32f) {
-                    box.leftNorm
-                } else {
-                    (box.rightNorm + 0.015f).coerceAtMost(0.70f)
+                when {
+                    box.text.contains("_") -> {
+                        val prefixRatio =
+                            (box.text.indexOf('_').toFloat() / box.text.length.coerceAtLeast(1)).coerceIn(0f, 0.65f)
+                        val boxW = (box.rightNorm - box.leftNorm).coerceAtLeast(0f)
+                        (box.leftNorm + boxW * prefixRatio).coerceAtMost(0.75f)
+                    }
+                    box.rightNorm - box.leftNorm > 0.32f -> box.leftNorm
+                    else -> (box.rightNorm + 0.015f).coerceAtMost(0.72f)
                 }
             val fieldRight = max(fieldLeft + 0.24f, min(0.92f, box.rightNorm + 0.25f))
             DetectedFormField(
@@ -207,18 +211,9 @@ object FormFieldDetectionEngine {
 
         for (box in ocrBoxes) {
             val matched = FieldLabelCatalog.matchLabel(box.text) ?: continue
-            val boxCenterY = (box.topNorm + box.bottomNorm) * 0.5f
-            val dy = abs(blankCenterY - boxCenterY)
-            val isSameRow = dy <= 0.045f
-            val isJustAbove = blank.topNorm >= box.topNorm - 0.01f && (blank.topNorm - box.bottomNorm) in -0.02f..0.05f
-            val horizontalGap =
-                when {
-                    blank.kind == GeometryKind.CHECKBOX && box.leftNorm >= blank.leftNorm ->
-                        abs(box.leftNorm - blank.rightNorm)
-                    box.rightNorm <= blank.leftNorm + 0.08f -> abs(blank.leftNorm - box.rightNorm)
-                    else -> abs(box.leftNorm - blank.leftNorm)
-                }
-            if ((isSameRow || isJustAbove) && horizontalGap <= 0.35f) {
+            val dy = abs(blankCenterY - (box.topNorm + box.bottomNorm) * 0.5f)
+            val horizontalGap = computeLabelHorizontalGap(blank, box)
+            if (isVerticallyNearLabel(blank, box, dy) && horizontalGap <= 0.35f) {
                 val distScore = dy * 3.0f + horizontalGap
                 if (distScore < bestScore) {
                     bestScore = distScore
@@ -227,6 +222,26 @@ object FormFieldDetectionEngine {
             }
         }
         return bestMatch
+    }
+
+    private fun isVerticallyNearLabel(
+        blank: GeometricBlankCandidate,
+        box: OcrTextBox,
+        dy: Float,
+    ): Boolean {
+        val isJustAbove = blank.topNorm >= box.topNorm - 0.01f && (blank.topNorm - box.bottomNorm) in -0.02f..0.05f
+        val isJustBelow = box.topNorm >= blank.bottomNorm - 0.01f && (box.topNorm - blank.bottomNorm) <= 0.045f
+        return dy <= 0.045f || isJustAbove || isJustBelow
+    }
+
+    private fun computeLabelHorizontalGap(
+        blank: GeometricBlankCandidate,
+        box: OcrTextBox,
+    ): Float = when {
+        blank.kind == GeometryKind.CHECKBOX && box.leftNorm >= blank.leftNorm ->
+            abs(box.leftNorm - blank.rightNorm)
+        box.rightNorm <= blank.leftNorm + 0.08f -> abs(blank.leftNorm - box.rightNorm)
+        else -> abs(box.leftNorm - blank.leftNorm)
     }
 }
 
@@ -241,7 +256,8 @@ private object DetectedFieldDeduplicator {
                             fieldIou(existing, candidate) > 0.32f ||
                                 (
                                     existing.semanticKey == candidate.semanticKey &&
-                                        abs(existing.topNorm - candidate.topNorm) < 0.045f
+                                        abs(existing.topNorm - candidate.topNorm) < 0.045f &&
+                                        abs(existing.leftNorm - candidate.leftNorm) < 0.15f
                                     )
                             )
                 }

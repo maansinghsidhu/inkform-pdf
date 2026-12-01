@@ -53,6 +53,13 @@ data class InkFormBackupPayload(
 )
 
 object InkFormMappers {
+    val compactJson: Json =
+        Json {
+            ignoreUnknownKeys = true
+            encodeDefaults = true
+            prettyPrint = false
+        }
+
     val json: Json =
         Json {
             ignoreUnknownKeys = true

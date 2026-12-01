@@ -1,0 +1,36 @@
+appId: io.appfactory.inkform
+---
+- launchApp:
+    clearState: true
+
+- extendedWaitUntil:
+    visible: "InkForm"
+    timeout: 15000
+
+# Navigate to Scan Form tab
+- tapOn: "Scan Form"
+- extendedWaitUntil:
+    visible: "Paper Form Scanner"
+    timeout: 10000
+
+# Switch to Demo Form Bench (avoids blocking on camera permission dialog)
+- assertVisible: "Demo Form Bench"
+- tapOn: "Demo Form Bench"
+- extendedWaitUntil:
+    visible: "Residential Lease Renewal & Addendum"
+    timeout: 10000
+- assertVisible: "Youth Sports & Medical Release"
+
+# Navigate to Vault tab and verify Profiles + Signatures & Stamps
+- tapOn: "Vault"
+- extendedWaitUntil:
+    visible: "Identity & Signature Vault"
+    timeout: 10000
+- assertVisible: "Identity Profiles"
+- assertVisible: "Signatures & Stamps"
+
+- tapOn: "Signatures & Stamps"
+- extendedWaitUntil:
+    visible: "New Signature"
+    timeout: 10000
+- assertVisible: "New Initials"

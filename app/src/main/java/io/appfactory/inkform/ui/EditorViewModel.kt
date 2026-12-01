@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import io.appfactory.inkform.data.FormPacketService
 import io.appfactory.inkform.data.InkFormRepository
 import io.appfactory.inkform.data.prefs.InkFormPreferences
+import io.appfactory.inkform.domain.model.DetectedFormField
 import io.appfactory.inkform.domain.model.FormAnnotation
 import io.appfactory.inkform.domain.model.FormDocument
 import kotlinx.coroutines.CoroutineScope
@@ -250,8 +251,8 @@ class EditorViewModel(
                 _uiState.update { s ->
                     s.copy(
                         detectedFields =
-                        s.detectedFields.map {
-                            if (it.id == action.fieldId) it.copy(selectedForApply = !it.selectedForApply) else it
+                        s.detectedFields.updateField(action.fieldId) {
+                            it.copy(selectedForApply = !it.selectedForApply)
                         },
                     )
                 }
@@ -259,34 +260,19 @@ class EditorViewModel(
                 _uiState.update { s ->
                     s.copy(
                         detectedFields =
-                        s.detectedFields.map {
-                            if (it.id == action.fieldId) it.copy(suggestedValue = action.value) else it
+                        s.detectedFields.updateField(action.fieldId) {
+                            it.copy(suggestedValue = action.value)
                         },
                     )
                 }
-            is EditorAction.ApplyDetectedFields -> {
-                val doc = _uiState.value.activeDocument ?: return
-                val fields = _uiState.value.detectedFields
-                viewModelScope.launch {
-                    runCatching {
-                        repository.applyDetectedFields(doc, fields, action.defaultInkHex, action.activeSignatureId)
-                    }.onSuccess { count ->
-                        _uiState.update {
-                            it.copy(
-                                showDetectedFieldsSheet = false,
-                                statusMessage = "Auto-filled $count field(s) on page",
-                            )
-                        }
-                    }.onFailure { err ->
-                        _uiState.update {
-                            it.copy(showDetectedFieldsSheet = false, statusMessage = err.message ?: "Auto-fill failed")
-                        }
-                    }
+            is EditorAction.ApplyDetectedFields ->
+                _uiState.value.activeDocument?.let { doc ->
+                    viewModelScope.launchApplyDetectedFields(_uiState, repository, doc, action)
                 }
-            }
             is EditorAction.DismissDetectedSheet -> _uiState.update { it.copy(showDetectedFieldsSheet = false) }
             is EditorAction.ExportFlattenedPdf -> exportPdf(action.includeAuditFooter)
             is EditorAction.DismissExportDialog -> _uiState.update { it.copy(lastExportInfo = null) }
+            is EditorAction.ReportStatus -> _uiState.update { it.copy(statusMessage = action.message) }
             is EditorAction.ClearStatus -> _uiState.update { it.copy(statusMessage = null) }
             else -> Unit
         }
@@ -409,10 +395,14 @@ private fun FormAnnotation.toPendingPlacement(): PendingTextPlacement = PendingT
 private fun FormAnnotation.movedBy(
     dxNorm: Float,
     dyNorm: Float,
-): FormAnnotation = copy(
-    xNorm = (xNorm.finiteOr(0.1f) + dxNorm.finiteOr(0f)).coerceIn(0.02f, 0.90f),
-    yNorm = (yNorm.finiteOr(0.1f) + dyNorm.finiteOr(0f)).coerceIn(0.02f, 0.92f),
-)
+): FormAnnotation {
+    val maxX = (1f - widthNorm.finiteOr(0.1f)).coerceIn(0.02f, 0.96f)
+    val maxY = (1f - heightNorm.finiteOr(0.05f)).coerceIn(0.02f, 0.96f)
+    return copy(
+        xNorm = (xNorm.finiteOr(0.1f) + dxNorm.finiteOr(0f)).coerceIn(0.02f, maxX),
+        yNorm = (yNorm.finiteOr(0.1f) + dyNorm.finiteOr(0f)).coerceIn(0.02f, maxY),
+    )
+}
 
 private fun buildCommittedText(
     pending: PendingTextPlacement?,
@@ -430,5 +420,35 @@ private fun buildCommittedText(
         )
     } else {
         null
+    }
+}
+
+private inline fun List<DetectedFormField>.updateField(
+    fieldId: String,
+    transform: (DetectedFormField) -> DetectedFormField,
+): List<DetectedFormField> = map { if (it.id == fieldId) transform(it) else it }
+
+private fun CoroutineScope.launchApplyDetectedFields(
+    uiState: MutableStateFlow<EditorUiState>,
+    repository: InkFormRepository,
+    doc: FormDocument,
+    action: EditorAction.ApplyDetectedFields,
+) {
+    val fields = uiState.value.detectedFields
+    launch {
+        runCatching {
+            repository.applyDetectedFields(doc, fields, action.defaultInkHex, action.activeSignatureId)
+        }.onSuccess { count ->
+            uiState.update {
+                it.copy(
+                    showDetectedFieldsSheet = false,
+                    statusMessage = "Auto-filled $count field(s) on page",
+                )
+            }
+        }.onFailure { err ->
+            uiState.update {
+                it.copy(showDetectedFieldsSheet = false, statusMessage = err.message ?: "Auto-fill failed")
+            }
+        }
     }
 }

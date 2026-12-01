@@ -1,25 +1,48 @@
 package io.appfactory.inkform.data.prefs
 
 import android.content.Context
+import androidx.datastore.core.DataStore
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.preferencesDataStore
+import androidx.datastore.preferences.preferencesDataStoreFile
 import io.appfactory.inkform.domain.model.InkColorPreset
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
+import java.io.File
 import java.io.IOException
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
-private val Context.inkFormPrefsDataStore by preferencesDataStore(
-    name = "inkform_settings",
-    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
-)
+internal fun createInkFormDataStore(
+    context: Context,
+    name: String,
+    scope: CoroutineScope,
+    storageDir: File? = null,
+): DataStore<Preferences> {
+    val appContext = context.applicationContext
+    return PreferenceDataStoreFactory.create(
+        corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
+        scope = scope,
+        produceFile = {
+            if (storageDir != null) {
+                storageDir.mkdirs()
+                File(storageDir, "$name.preferences_pb")
+            } else {
+                appContext.preferencesDataStoreFile(name)
+            }
+        },
+    )
+}
 
 enum class ThemeMode(
     val displayLabel: String,
@@ -48,12 +71,17 @@ data class InkFormSettings(
     val dateFormatPreset: DateFormatPreset = DateFormatPreset.ISO,
     val biometricVaultLockEnabled: Boolean = false,
     val embedAuditChecksumOnExport: Boolean = true,
+    val hapticsEnabled: Boolean = true,
     val lastOpenedDocumentId: String? = null,
 )
 
 class InkFormPreferences(
-    private val context: Context,
+    context: Context,
+    scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
+    storageDir: File? = null,
 ) {
+    private val dataStore = createInkFormDataStore(context, "inkform_settings", scope, storageDir)
+
     private object Keys {
         val themeMode = stringPreferencesKey("theme_mode")
         val dynamicColor = booleanPreferencesKey("use_dynamic_color")
@@ -61,11 +89,12 @@ class InkFormPreferences(
         val dateFormat = stringPreferencesKey("date_format_preset")
         val biometricLock = booleanPreferencesKey("biometric_vault_lock")
         val embedAuditChecksum = booleanPreferencesKey("embed_audit_checksum")
+        val hapticsEnabled = booleanPreferencesKey("haptics_enabled")
         val lastDocId = stringPreferencesKey("last_opened_doc_id")
     }
 
     val settingsFlow: Flow<InkFormSettings> =
-        context.inkFormPrefsDataStore.data
+        dataStore.data
             .catch { err ->
                 if (err is IOException) emit(emptyPreferences()) else throw err
             }.map { prefs ->
@@ -85,36 +114,41 @@ class InkFormPreferences(
                     dateFormatPreset = dateFormat,
                     biometricVaultLockEnabled = prefs[Keys.biometricLock] ?: false,
                     embedAuditChecksumOnExport = prefs[Keys.embedAuditChecksum] ?: true,
+                    hapticsEnabled = prefs[Keys.hapticsEnabled] ?: true,
                     lastOpenedDocumentId = prefs[Keys.lastDocId],
                 )
             }
 
     suspend fun setThemeMode(mode: ThemeMode) {
-        context.inkFormPrefsDataStore.edit { it[Keys.themeMode] = mode.name }
+        dataStore.edit { it[Keys.themeMode] = mode.name }
     }
 
     suspend fun setUseDynamicColor(enabled: Boolean) {
-        context.inkFormPrefsDataStore.edit { it[Keys.dynamicColor] = enabled }
+        dataStore.edit { it[Keys.dynamicColor] = enabled }
     }
 
     suspend fun setDefaultInkColor(argbHex: Long) {
-        context.inkFormPrefsDataStore.edit { it[Keys.defaultInkHex] = argbHex }
+        dataStore.edit { it[Keys.defaultInkHex] = argbHex }
     }
 
     suspend fun setDateFormat(preset: DateFormatPreset) {
-        context.inkFormPrefsDataStore.edit { it[Keys.dateFormat] = preset.name }
+        dataStore.edit { it[Keys.dateFormat] = preset.name }
     }
 
     suspend fun setBiometricVaultLock(enabled: Boolean) {
-        context.inkFormPrefsDataStore.edit { it[Keys.biometricLock] = enabled }
+        dataStore.edit { it[Keys.biometricLock] = enabled }
     }
 
     suspend fun setEmbedAuditChecksum(enabled: Boolean) {
-        context.inkFormPrefsDataStore.edit { it[Keys.embedAuditChecksum] = enabled }
+        dataStore.edit { it[Keys.embedAuditChecksum] = enabled }
+    }
+
+    suspend fun setHapticsEnabled(enabled: Boolean) {
+        dataStore.edit { it[Keys.hapticsEnabled] = enabled }
     }
 
     suspend fun setLastOpenedDocumentId(docId: String?) {
-        context.inkFormPrefsDataStore.edit { prefs ->
+        dataStore.edit { prefs ->
             if (docId == null) {
                 prefs.remove(Keys.lastDocId)
             } else {

@@ -48,7 +48,8 @@ internal object PdfFileIO {
     fun hasPdfMagicHeader(file: File): Boolean {
         val head = ByteArray(MAGIC_READ_BYTES)
         val read = file.inputStream().use { it.read(head) }.coerceAtLeast(0)
-        return String(head, 0, read, Charsets.ISO_8859_1).contains("%PDF-")
+        val headerWindow = String(head, 0, read, Charsets.ISO_8859_1).trimStart()
+        return headerWindow.startsWith("%PDF-")
     }
 
     fun inspectPageCountStrict(file: File): Int {
@@ -70,7 +71,7 @@ internal object PdfFileIO {
         val buf = ByteArray(maxRead)
         file.inputStream().use { it.read(buf) }
         val text = String(buf, Charsets.ISO_8859_1)
-        return Regex("""/Type\s*/Page\b""").findAll(text).count().coerceAtLeast(1)
+        return Regex("""/Type\s*/Page\b(?!s)""").findAll(text).count().coerceAtLeast(1)
     }
 }
 
@@ -85,13 +86,36 @@ class TempScanCache(
     }
 
     suspend fun loadPreview(path: String): Bitmap? = withContext(Dispatchers.IO) {
-        val file = File(path)
-        if (!file.exists()) null else runCatching { BitmapFactory.decodeFile(file.absolutePath) }.getOrNull()
+        val file = resolveSafeCacheFile(path) ?: return@withContext null
+        if (!file.exists()) {
+            null
+        } else {
+            runCatching { decodeBoundedPreview(file) }.getOrNull()
+        }
     }
 
     fun clearPreview(path: String?) {
         if (!path.isNullOrBlank()) {
-            runCatching { File(path).delete() }
+            resolveSafeCacheFile(path)?.let { safeFile -> runCatching { safeFile.delete() } }
         }
+    }
+
+    private fun resolveSafeCacheFile(path: String): File? = runCatching {
+        val rootCanonical = cacheDir.canonicalFile
+        val target = File(path).canonicalFile
+        val rootPrefix = rootCanonical.path + File.separator
+        if (target.path.startsWith(rootPrefix)) target else null
+    }.getOrNull()
+
+    private fun decodeBoundedPreview(file: File): Bitmap? {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFile(file.absolutePath, bounds)
+        val maxSide = maxOf(bounds.outWidth, bounds.outHeight).coerceAtLeast(1)
+        var sample = 1
+        while (maxSide / sample > 1600) {
+            sample *= 2
+        }
+        val opts = BitmapFactory.Options().apply { inSampleSize = sample }
+        return BitmapFactory.decodeFile(file.absolutePath, opts)
     }
 }

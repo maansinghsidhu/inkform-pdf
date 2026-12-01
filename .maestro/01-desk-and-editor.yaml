@@ -1,0 +1,49 @@
+appId: io.appfactory.inkform
+---
+- launchApp:
+    clearState: true
+
+# Wait for cold start on Desk screen with zero login or paywall gate
+- extendedWaitUntil:
+    visible: "InkForm"
+    timeout: 15000
+
+- assertVisible: "Open PDF"
+- assertVisible: "Snap Paper"
+- assertVisible: "Residential Lease Renewal & Addendum"
+- assertNotVisible: "Sign In / Create Account"
+- assertNotVisible: "InkForm Plans"
+
+# Open interactive offline demo form from Desk
+- tapOn: "Residential Lease Renewal & Addendum"
+
+# Verify Editor opens cleanly with top bar and tool dock
+- extendedWaitUntil:
+    visible: "Back to Desk"
+    timeout: 15000
+
+- assertVisible: "Export PDF"
+- assertVisible: "Text"
+- assertVisible: "Check"
+- assertVisible: "Cross"
+
+# Select Check tool and place a checkmark on the rendered page
+- extendedWaitUntil:
+    visible: "Form page 1"
+    timeout: 10000
+- tapOn: "Check"
+- tapOn: "Form page 1"
+- extendedWaitUntil:
+    visible: "Checkmark"
+    timeout: 10000
+
+# Return to Desk and verify opened document appears on Recent Drafting Desk
+- tapOn: "Back to Desk"
+- extendedWaitUntil:
+    visible: "InkForm"
+    timeout: 10000
+- assertVisible: "Recent Drafting Desk"
+- scrollUntilVisible:
+    element: "Fill & Sign"
+    direction: DOWN
+- assertVisible: "Fill & Sign"

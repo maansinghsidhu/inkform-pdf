@@ -21,6 +21,7 @@ import io.appfactory.inkform.platform.AccountAuthCapabilities
 import io.appfactory.inkform.platform.AccountState
 import io.appfactory.inkform.platform.AppTier
 import io.appfactory.inkform.platform.EntitlementSource
+import io.appfactory.inkform.platform.ReauthProvider
 
 data class LaunchDirective(
     val action: String? = null,
@@ -66,6 +67,35 @@ data class ExportedPdfInfo(
     val pageCount: Int,
     val includesAuditFooter: Boolean,
 )
+
+data class BackupExportDialogInfo(
+    val summary: String,
+    val destinationLabel: String,
+    val syncedAtMs: Long,
+    val profileCount: Int,
+    val documentCount: Int,
+)
+
+enum class SettingsLegalDocument(
+    val title: String,
+) {
+    PRIVACY_POLICY("Privacy Policy"),
+    TERMS_OF_SERVICE("Terms of Service"),
+    OPEN_SOURCE_LICENSES("Open-Source Licenses"),
+}
+
+sealed interface DeleteAccountStage {
+    data object Idle : DeleteAccountStage
+
+    data object ConfirmFirst : DeleteAccountStage
+
+    data object ConfirmFinal : DeleteAccountStage
+
+    data class ReauthRequired(
+        val provider: ReauthProvider,
+        val message: String,
+    ) : DeleteAccountStage
+}
 
 data class DeskUiState(
     val currentTab: AppTab = AppTab.DESK,
@@ -140,14 +170,28 @@ data class SettingsUiState(
     val accountState: AccountState = AccountState.SignedOut,
     val authCapabilities: AccountAuthCapabilities =
         AccountAuthCapabilities(
+            supportsCloudAuth = false,
             supportsGoogleSignIn = false,
+            supportsEmailPasswordAuth = false,
             isLiveGoogleFirebaseConfigured = false,
-            modeTitle = "Local Vault",
+            modeTitle = "100% Offline Device Vault",
             modeDescription = "",
         ),
     val settings: InkFormSettings = InkFormSettings(),
     val showProUpgradeSheet: Boolean = false,
-    val backupJsonPreview: String? = null,
+    val showAuthScreen: Boolean = false,
+    val showSubscriptionScreen: Boolean = false,
+    val isAuthBusy: Boolean = false,
+    val authError: String? = null,
+    val authNotice: String? = null,
+    val isSyncingBackup: Boolean = false,
+    val showLogoutConfirm: Boolean = false,
+    val showClearCacheConfirm: Boolean = false,
+    val deleteAccountStage: DeleteAccountStage = DeleteAccountStage.Idle,
+    val deleteAccountBusy: Boolean = false,
+    val deleteAccountError: String? = null,
+    val backupSummaryDialog: BackupExportDialogInfo? = null,
+    val activeLegalDocument: SettingsLegalDocument? = null,
     val statusMessage: String? = null,
 ) {
     val themeMode: ThemeMode get() = settings.themeMode
@@ -292,6 +336,10 @@ sealed interface EditorAction {
     ) : EditorAction
 
     data object DismissExportDialog : EditorAction
+
+    data class ReportStatus(
+        val message: String,
+    ) : EditorAction
 
     data object ClearStatus : EditorAction
 }

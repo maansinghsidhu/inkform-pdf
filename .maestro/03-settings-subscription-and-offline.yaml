@@ -1,0 +1,85 @@
+appId: io.appfactory.inkform
+---
+- launchApp:
+    clearState: true
+
+- extendedWaitUntil:
+    visible: "InkForm"
+    timeout: 15000
+
+# Navigate to Settings tab
+- tapOn: "Settings"
+- extendedWaitUntil:
+    visible:
+      id: "settings_list"
+    timeout: 10000
+
+# Assert FOSS Offline-First Edition card and absence of Play/Firebase sign-in CTA
+- assertVisible: "Offline Device Vault"
+- assertVisible: "100% Offline Device Vault"
+- assertVisible: "Export Device Backup"
+- assertNotVisible:
+    id: "settings_open_auth_btn"
+- assertNotVisible: "Sign In / Create Account"
+- assertNotVisible: "Account & Cloud Sync"
+
+# Open Subscription / Plans screen and return cleanly
+- scrollUntilVisible:
+    element:
+      id: "settings_open_subscription_btn"
+    direction: DOWN
+- tapOn:
+    id: "settings_open_subscription_btn"
+- extendedWaitUntil:
+    visible:
+      id: "subscription_screen"
+    timeout: 10000
+- assertVisible: "InkForm Plans"
+- assertNotVisible: "BILLING_ENABLED"
+- tapOn:
+    id: "subscription_back_btn"
+- extendedWaitUntil:
+    visible:
+      id: "settings_list"
+    timeout: 10000
+
+# Open Clear Temporary Cache dialog and cancel cleanly
+- scrollUntilVisible:
+    element:
+      id: "settings_clear_cache_row"
+    direction: DOWN
+- tapOn:
+    id: "settings_clear_cache_row"
+- extendedWaitUntil:
+    visible: "Clear Cache"
+    timeout: 10000
+- tapOn: "Cancel"
+- assertNotVisible: "Clear Cache"
+
+# Open Privacy Policy dialog and close cleanly
+- scrollUntilVisible:
+    element:
+      id: "settings_privacy_row"
+    direction: DOWN
+- tapOn:
+    id: "settings_privacy_row"
+- extendedWaitUntil:
+    visible: "Close"
+    timeout: 10000
+- assertVisible: "Privacy Policy"
+- tapOn: "Close"
+- assertNotVisible: "Close"
+
+# Expand Developer & Preview Options and verify Pro Preview switch
+- scrollUntilVisible:
+    element:
+      id: "developer_preview_toggle"
+    direction: DOWN
+- tapOn:
+    id: "developer_preview_toggle"
+- scrollUntilVisible:
+    element:
+      id: "pro_preview_switch"
+    direction: DOWN
+- assertVisible:
+    id: "pro_preview_switch"

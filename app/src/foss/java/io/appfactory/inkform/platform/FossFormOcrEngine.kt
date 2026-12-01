@@ -2,6 +2,7 @@ package io.appfactory.inkform.platform
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.os.Build
 import com.googlecode.tesseract.android.TessBaseAPI
 import io.appfactory.inkform.domain.demo.DemoFormCatalog
 import io.appfactory.inkform.domain.model.OcrPageObservation
@@ -60,43 +61,45 @@ class FossFormOcrEngine(
         tessApi = null
     }
 
-    private suspend fun ensureTesseract(): TessBaseAPI? {
-        if (initAttempted) return tessApi
-        return initMutex.withLock {
-            if (initAttempted) return@withLock tessApi
-            initAttempted = true
-            tessApi =
-                withContext(Dispatchers.IO) {
-                    try {
-                        val tessDir = File(context.filesDir, "tesseract")
-                        val tessDataDir = File(tessDir, "tessdata").apply { mkdirs() }
-                        val trainedFile = File(tessDataDir, "eng.traineddata")
-                        if (!trainedFile.exists() || trainedFile.length() == 0L) {
-                            context.assets.open("tessdata/eng.traineddata").use { input ->
-                                FileOutputStream(trainedFile).use { output ->
-                                    input.copyTo(output)
-                                }
-                            }
-                        }
-                        TessBaseAPI().apply {
-                            val ok = init(tessDir.absolutePath, "eng")
-                            if (!ok) {
-                                recycle()
-                                return@withContext null
-                            }
-                            pageSegMode = TessBaseAPI.PageSegMode.PSM_AUTO
-                        }
-                    } catch (_: IOException) {
-                        null
-                    } catch (_: IllegalStateException) {
-                        null
-                    } catch (_: UnsatisfiedLinkError) {
-                        null
-                    } catch (_: NoClassDefFoundError) {
-                        null
+    private suspend fun ensureTesseract(): TessBaseAPI? = when {
+        Build.FINGERPRINT.contains("robolectric", ignoreCase = true) -> null
+        initAttempted -> tessApi
+        else ->
+            initMutex.withLock {
+                if (!initAttempted) {
+                    initAttempted = true
+                    tessApi = initTesseractApi()
+                }
+                tessApi
+            }
+    }
+
+    private suspend fun initTesseractApi(): TessBaseAPI? = withContext(Dispatchers.IO) {
+        try {
+            val tessDir = File(context.filesDir, "tesseract")
+            val tessDataDir = File(tessDir, "tessdata").apply { mkdirs() }
+            val trainedFile = File(tessDataDir, "eng.traineddata")
+            if (!trainedFile.exists() || trainedFile.length() == 0L) {
+                context.assets.open("tessdata/eng.traineddata").use { input ->
+                    FileOutputStream(trainedFile).use { output ->
+                        input.copyTo(output)
                     }
                 }
-            tessApi
+            }
+            TessBaseAPI().apply {
+                val ok = init(tessDir.absolutePath, "eng")
+                if (!ok) {
+                    recycle()
+                    return@withContext null
+                }
+                pageSegMode = TessBaseAPI.PageSegMode.PSM_AUTO
+            }
+        } catch (_: IOException) {
+            null
+        } catch (_: IllegalStateException) {
+            null
+        } catch (_: LinkageError) {
+            null
         }
     }
 

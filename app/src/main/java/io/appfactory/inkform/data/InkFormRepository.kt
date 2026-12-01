@@ -108,8 +108,10 @@ class InkFormRepository(
         rawBitmap: Bitmap,
         title: String,
         cleanupMode: PaperCleanupMode,
+        alreadyCleaned: Boolean = false,
     ): FormDocument = withContext(Dispatchers.IO) {
-        val cleaned = PaperFormImageProcessor.cleanPaperScan(rawBitmap, cleanupMode)
+        val cleaned =
+            if (alreadyCleaned) rawBitmap else PaperFormImageProcessor.cleanPaperScan(rawBitmap, cleanupMode)
         val id = "scan_${UUID.randomUUID()}"
         val pdfFile = pdfManager.savePaperScanAsPdfAndImage(cleaned, id)
         if (cleaned !== rawBitmap) cleaned.recycle()
@@ -239,7 +241,9 @@ class InkFormRepository(
                 val remaining = annotationDao.getForDocument(docId).map { it.toDomain() }
                 val nextStatus =
                     when {
-                        remaining.any { it.type == FieldAnnotationType.SIGNATURE } -> FormStatus.SIGNED
+                        remaining.any {
+                            it.type == FieldAnnotationType.SIGNATURE || it.type == FieldAnnotationType.STAMP
+                        } -> FormStatus.SIGNED
                         remaining.isNotEmpty() -> FormStatus.FILLED
                         else -> FormStatus.DRAFT
                     }
