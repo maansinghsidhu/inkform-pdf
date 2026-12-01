@@ -107,12 +107,9 @@ class VaultRepository(
         }
     }
 
-    suspend fun buildBackupJson(): String = withContext(Dispatchers.IO) {
-        InkFormMappers.json.encodeToString(createBackupPayload())
-    }
-
-    suspend fun buildCompactBackupJson(): String = withContext(Dispatchers.IO) {
-        InkFormMappers.compactJson.encodeToString(createBackupPayload())
+    suspend fun buildBackupJson(pretty: Boolean = true): String = withContext(Dispatchers.IO) {
+        val encoder = if (pretty) InkFormMappers.json else InkFormMappers.compactJson
+        encoder.encodeToString(createBackupPayload())
     }
 
     private suspend fun createBackupPayload(): InkFormBackupPayload = InkFormBackupPayload(

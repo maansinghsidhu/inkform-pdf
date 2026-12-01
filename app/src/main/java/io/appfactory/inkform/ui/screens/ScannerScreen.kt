@@ -364,10 +364,14 @@ private fun CameraPreviewSurface(
 
     DisposableEffect(lifecycleOwner, imageCapture) {
         onDispose {
-            val provider = boundProvider
-            val useCases = listOfNotNull(boundPreview, imageCapture).toTypedArray()
-            if (provider != null && useCases.isNotEmpty()) {
-                runCatching { provider.unbind(*useCases) }
+            val provider = boundProvider ?: return@onDispose
+            val preview = boundPreview
+            runCatching {
+                if (preview != null) {
+                    provider.unbind(preview, imageCapture)
+                } else {
+                    provider.unbind(imageCapture)
+                }
             }
         }
     }

@@ -365,7 +365,7 @@ class SettingsViewModel(
             _uiState.update { it.copy(isSyncingBackup = true) }
             runCatching {
                 val json = vaultRepository.buildBackupJson()
-                val compact = vaultRepository.buildCompactBackupJson()
+                val compact = vaultRepository.buildBackupJson(pretty = false)
                 val prefs = _uiState.value.settings
                 val prefMap =
                     mapOf(

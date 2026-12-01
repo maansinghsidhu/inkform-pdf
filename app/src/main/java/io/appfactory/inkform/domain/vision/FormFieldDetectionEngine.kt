@@ -211,19 +211,9 @@ object FormFieldDetectionEngine {
 
         for (box in ocrBoxes) {
             val matched = FieldLabelCatalog.matchLabel(box.text) ?: continue
-            val boxCenterY = (box.topNorm + box.bottomNorm) * 0.5f
-            val dy = abs(blankCenterY - boxCenterY)
-            val isSameRow = dy <= 0.045f
-            val isJustAbove = blank.topNorm >= box.topNorm - 0.01f && (blank.topNorm - box.bottomNorm) in -0.02f..0.05f
-            val isJustBelow = box.topNorm >= blank.bottomNorm - 0.01f && (box.topNorm - blank.bottomNorm) <= 0.045f
-            val horizontalGap =
-                when {
-                    blank.kind == GeometryKind.CHECKBOX && box.leftNorm >= blank.leftNorm ->
-                        abs(box.leftNorm - blank.rightNorm)
-                    box.rightNorm <= blank.leftNorm + 0.08f -> abs(blank.leftNorm - box.rightNorm)
-                    else -> abs(box.leftNorm - blank.leftNorm)
-                }
-            if ((isSameRow || isJustAbove || isJustBelow) && horizontalGap <= 0.35f) {
+            val dy = abs(blankCenterY - (box.topNorm + box.bottomNorm) * 0.5f)
+            val horizontalGap = computeLabelHorizontalGap(blank, box)
+            if (isVerticallyNearLabel(blank, box, dy) && horizontalGap <= 0.35f) {
                 val distScore = dy * 3.0f + horizontalGap
                 if (distScore < bestScore) {
                     bestScore = distScore
@@ -232,6 +222,26 @@ object FormFieldDetectionEngine {
             }
         }
         return bestMatch
+    }
+
+    private fun isVerticallyNearLabel(
+        blank: GeometricBlankCandidate,
+        box: OcrTextBox,
+        dy: Float,
+    ): Boolean {
+        val isJustAbove = blank.topNorm >= box.topNorm - 0.01f && (blank.topNorm - box.bottomNorm) in -0.02f..0.05f
+        val isJustBelow = box.topNorm >= blank.bottomNorm - 0.01f && (box.topNorm - blank.bottomNorm) <= 0.045f
+        return dy <= 0.045f || isJustAbove || isJustBelow
+    }
+
+    private fun computeLabelHorizontalGap(
+        blank: GeometricBlankCandidate,
+        box: OcrTextBox,
+    ): Float = when {
+        blank.kind == GeometryKind.CHECKBOX && box.leftNorm >= blank.leftNorm ->
+            abs(box.leftNorm - blank.rightNorm)
+        box.rightNorm <= blank.leftNorm + 0.08f -> abs(blank.leftNorm - box.rightNorm)
+        else -> abs(box.leftNorm - blank.leftNorm)
     }
 }
 

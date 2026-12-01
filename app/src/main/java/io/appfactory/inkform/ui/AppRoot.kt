@@ -142,17 +142,7 @@ fun AppRoot(
             if (uri != null) vms.deskVm.onAction(DeskAction.ProcessImageUri(appContext, uri))
         }
 
-    DisposableEffect(lifecycleOwner) {
-        val observer =
-            LifecycleEventObserver { _, event ->
-                if (event == Lifecycle.Event.ON_STOP) {
-                    vms.vaultVm.lockOnBackground()
-                }
-            }
-        lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
-    }
-
+    VaultAutoLockEffect(lifecycleOwner, vms.vaultVm)
     WidgetRefreshEffect(appContext, deskState)
     HandleLaunchDirective(launchDirective, appContext, vms.deskVm, vms.editorVm)
     ObserveStatusMessages(snackbarHostState, deskState, editorState, vaultState, settingsState, vms)
@@ -197,6 +187,23 @@ fun AppRoot(
                 uiScope.launch { snackbarHostState.showSnackbar(errorMsg) }
             }
         }
+    }
+}
+
+@Composable
+private fun VaultAutoLockEffect(
+    lifecycleOwner: LifecycleOwner,
+    vaultVm: VaultViewModel,
+) {
+    DisposableEffect(lifecycleOwner, vaultVm) {
+        val observer =
+            LifecycleEventObserver { _, event ->
+                if (event == Lifecycle.Event.ON_STOP) {
+                    vaultVm.lockOnBackground()
+                }
+            }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 }
 

@@ -81,7 +81,13 @@ class DeskAndScannerViewModel(
 
     private fun handleScannerAction(action: DeskAction): Boolean = when (action) {
         is DeskAction.ProcessImageUri -> {
-            processImageUri(action.context.applicationContext, action.uri)
+            val appContext = action.context.applicationContext
+            launchGuarded("Could not decode selected image") {
+                val bitmap =
+                    withContext(Dispatchers.IO) { PaperBitmapDecoder.decodeFromUri(appContext, action.uri) }
+                        ?: error("Could not decode selected image.")
+                processBitmap(bitmap, switchToScanner = true)
+            }
             true
         }
         is DeskAction.SetCapturedBitmap -> {
@@ -170,38 +176,10 @@ class DeskAndScannerViewModel(
         }
     }
 
-    private fun processImageUri(
-        appContext: Context,
-        uri: Uri,
+    private fun processBitmap(
+        rawBitmap: Bitmap,
+        switchToScanner: Boolean = false,
     ) {
-        viewModelScope.launch {
-            _uiState.update { it.copy(isProcessingScan = true) }
-            runCatching {
-                val bitmap = PaperBitmapDecoder.decodeFromUri(appContext, uri)
-                    ?: error("Could not decode selected image.")
-                rawScanBitmap = bitmap
-                val cleaned = PaperFormImageProcessor.cleanPaperScan(bitmap, _uiState.value.selectedCleanupMode)
-                val tempPath = tempScanCache?.let { runCatching { it.savePreview(cleaned) }.getOrNull() }
-                cleaned to tempPath
-            }.onSuccess { (cleaned, tempPath) ->
-                savedStateHandle[KEY_TAB] = AppTab.SCANNER.name
-                savedStateHandle[KEY_PENDING_SCAN_PATH] = tempPath
-                _uiState.update {
-                    it.copy(
-                        currentTab = AppTab.SCANNER,
-                        scannedPreviewBitmap = cleaned,
-                        isProcessingScan = false,
-                    )
-                }
-            }.onFailure { err ->
-                _uiState.update {
-                    it.copy(isProcessingScan = false, statusMessage = err.message ?: "Could not decode image")
-                }
-            }
-        }
-    }
-
-    private fun processBitmap(rawBitmap: Bitmap) {
         viewModelScope.launch {
             _uiState.update { it.copy(isProcessingScan = true) }
             runCatching {
@@ -210,8 +188,17 @@ class DeskAndScannerViewModel(
                 val tempPath = tempScanCache?.let { runCatching { it.savePreview(cleaned) }.getOrNull() }
                 cleaned to tempPath
             }.onSuccess { (cleaned, tempPath) ->
+                if (switchToScanner) {
+                    savedStateHandle[KEY_TAB] = AppTab.SCANNER.name
+                }
                 savedStateHandle[KEY_PENDING_SCAN_PATH] = tempPath
-                _uiState.update { it.copy(scannedPreviewBitmap = cleaned, isProcessingScan = false) }
+                _uiState.update {
+                    it.copy(
+                        currentTab = if (switchToScanner) AppTab.SCANNER else it.currentTab,
+                        scannedPreviewBitmap = cleaned,
+                        isProcessingScan = false,
+                    )
+                }
             }.onFailure { err ->
                 _uiState.update {
                     it.copy(isProcessingScan = false, statusMessage = err.message ?: "Scan cleanup failed")
