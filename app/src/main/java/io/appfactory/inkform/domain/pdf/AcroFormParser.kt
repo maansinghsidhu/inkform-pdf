@@ -3,6 +3,17 @@ package io.appfactory.inkform.domain.pdf
 import io.appfactory.inkform.domain.model.AcroFormFieldHint
 import java.nio.charset.StandardCharsets
 
+private val RectRegex = Regex("""/Rect\s*\[\s*([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s*]""")
+private val FieldNameRegex = Regex("""/T\s*\(((?:\\.|[^()])*)\)""")
+private val FieldTypeRegex = Regex("""/FT\s*/([A-Za-z]+)""")
+
+private data class PageBounds(
+    val originX: Float,
+    val originY: Float,
+    val width: Float,
+    val height: Float,
+)
+
 /**
  * Pure-Kotlin lightweight parser for PDF AcroForm /Widget field hints.
  * Extracts field names (/T), types (/FT), and rectangles (/Rect) from uncompressed
@@ -19,20 +30,10 @@ object AcroFormParser {
     private val parentPageRefRegex = Regex("""/P\s+(\d+)\s+\d+\s+R\b""")
     private val parentFieldRefRegex = Regex("""/Parent\s+(\d+)\s+\d+\s+R\b""")
     private val mediaBoxRegex = Regex("""/MediaBox\s*\[\s*([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s*]""")
-    private val rectRegex = Regex("""/Rect\s*\[\s*([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s*]""")
-    private val fieldNameRegex = Regex("""/T\s*\(((?:\\.|[^()])*)\)""")
-    private val fieldTypeRegex = Regex("""/FT\s*/([A-Za-z]+)""")
 
     private data class PdfObject(
         val num: Int,
         val body: String,
-    )
-
-    private data class PageBounds(
-        val originX: Float,
-        val originY: Float,
-        val width: Float,
-        val height: Float,
     )
 
     private data class PageMapping(
@@ -171,44 +172,6 @@ object AcroFormParser {
         }
     }
 
-    private fun resolveNormalizedWidgetBox(
-        body: String,
-        bounds: PageBounds,
-    ): FloatArray? {
-        val match = rectRegex.find(body) ?: return null
-        val coords = listOf(1, 2, 3, 4).mapNotNull { idx -> match.groupValues[idx].toFloatOrNull() }
-        if (coords.size < 4) return null
-        val minX = minOf(coords[0], coords[2])
-        val maxX = maxOf(coords[0], coords[2])
-        val minY = minOf(coords[1], coords[3])
-        val maxY = maxOf(coords[1], coords[3])
-        val leftNorm = ((minX - bounds.originX) / bounds.width).coerceIn(0f, 1f)
-        val rightNorm = ((maxX - bounds.originX) / bounds.width).coerceIn(0f, 1f)
-        val topNorm = (1f - ((maxY - bounds.originY) / bounds.height)).coerceIn(0f, 1f)
-        val bottomNorm = (1f - ((minY - bounds.originY) / bounds.height)).coerceIn(0f, 1f)
-        val valid = maxX > minX && maxY > minY && rightNorm - leftNorm >= 0.01f && bottomNorm - topNorm >= 0.008f
-        return if (valid) floatArrayOf(leftNorm, topNorm, rightNorm, bottomNorm) else null
-    }
-
-    private fun resolveWidgetLabel(
-        body: String,
-        parentBody: String?,
-        fallbackIndex: Int,
-    ): Pair<String, String> {
-        val rawName =
-            fieldNameRegex.find(body)?.groupValues?.get(1)
-                ?: parentBody?.let { fieldNameRegex.find(it)?.groupValues?.get(1) }
-                ?: ""
-        val fieldName = rawName.replace("\\(", "(").replace("\\)", ")").trim().ifBlank { "Field $fallbackIndex" }
-        val fieldType =
-            (
-                fieldTypeRegex.find(body)?.groupValues?.get(1)?.trim()
-                    ?: parentBody?.let { fieldTypeRegex.find(it)?.groupValues?.get(1)?.trim() }
-                    ?: "Tx"
-                ).ifBlank { "Tx" }
-        return fieldName to fieldType
-    }
-
     private fun extractPageBounds(pdfText: String): PageBounds? {
         val box = mediaBoxRegex.find(pdfText) ?: return null
         val x1 = box.groupValues[1].toFloatOrNull() ?: 0f
@@ -219,6 +182,48 @@ object AcroFormParser {
         val height = (y2 - y1).takeIf { it > 100f } ?: 792f
         return PageBounds(x1, y1, width, height)
     }
-
-    private fun Float.toIntBucket(): Int = (this * 100f).toInt()
 }
+
+private fun resolveNormalizedWidgetBox(
+    body: String,
+    bounds: PageBounds,
+): FloatArray? =
+    RectRegex.find(body)?.let { match ->
+        val coords = listOf(1, 2, 3, 4).mapNotNull { idx -> match.groupValues[idx].toFloatOrNull() }
+        if (coords.size < 4) {
+            null
+        } else {
+            val minX = minOf(coords[0], coords[2])
+            val maxX = maxOf(coords[0], coords[2])
+            val minY = minOf(coords[1], coords[3])
+            val maxY = maxOf(coords[1], coords[3])
+            val leftNorm = ((minX - bounds.originX) / bounds.width).coerceIn(0f, 1f)
+            val rightNorm = ((maxX - bounds.originX) / bounds.width).coerceIn(0f, 1f)
+            val topNorm = (1f - ((maxY - bounds.originY) / bounds.height)).coerceIn(0f, 1f)
+            val bottomNorm = (1f - ((minY - bounds.originY) / bounds.height)).coerceIn(0f, 1f)
+            val valid =
+                maxX > minX && maxY > minY && rightNorm - leftNorm >= 0.01f && bottomNorm - topNorm >= 0.008f
+            if (valid) floatArrayOf(leftNorm, topNorm, rightNorm, bottomNorm) else null
+        }
+    }
+
+private fun resolveWidgetLabel(
+    body: String,
+    parentBody: String?,
+    fallbackIndex: Int,
+): Pair<String, String> {
+    val rawName =
+        FieldNameRegex.find(body)?.groupValues?.get(1)
+            ?: parentBody?.let { FieldNameRegex.find(it)?.groupValues?.get(1) }
+            ?: ""
+    val fieldName = rawName.replace("\\(", "(").replace("\\)", ")").trim().ifBlank { "Field $fallbackIndex" }
+    val fieldType =
+        (
+            FieldTypeRegex.find(body)?.groupValues?.get(1)?.trim()
+                ?: parentBody?.let { FieldTypeRegex.find(it)?.groupValues?.get(1)?.trim() }
+                ?: "Tx"
+            ).ifBlank { "Tx" }
+    return fieldName to fieldType
+}
+
+private fun Float.toIntBucket(): Int = (this * 100f).toInt()
