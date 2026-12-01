@@ -51,10 +51,10 @@ appId: io.appfactory.inkform
 - tapOn:
     id: "settings_clear_cache_row"
 - extendedWaitUntil:
-    visible: "Clear Temporary Cache?"
+    visible: "Clear Cache"
     timeout: 10000
 - tapOn: "Cancel"
-- assertNotVisible: "Clear Temporary Cache?"
+- assertNotVisible: "Clear Cache"
 
 # Open Privacy Policy dialog and close cleanly
 - scrollUntilVisible:
