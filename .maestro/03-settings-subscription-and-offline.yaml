@@ -64,10 +64,10 @@ appId: io.appfactory.inkform
 - tapOn:
     id: "settings_privacy_row"
 - extendedWaitUntil:
-    visible: "InkForm PDF Privacy Policy"
+    visible: ".*InkForm PDF Privacy Policy.*"
     timeout: 10000
 - tapOn: "Close"
-- assertNotVisible: "InkForm PDF Privacy Policy"
+- assertNotVisible: ".*InkForm PDF Privacy Policy.*"
 
 # Expand Developer & Preview Options and verify Pro Preview switch
 - scrollUntilVisible:

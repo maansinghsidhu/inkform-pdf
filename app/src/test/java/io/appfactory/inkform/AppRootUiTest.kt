@@ -349,22 +349,25 @@ class AppRootUiTest {
             .onNodeWithTag("settings_list")
             .performScrollToNode(hasTestTag("settings_privacy_row"))
         composeRule.onNodeWithTag("settings_privacy_row").performClick()
-        waitForText("InkForm PDF Privacy Policy")
-        composeRule.onNodeWithText("InkForm PDF Privacy Policy").assertIsDisplayed()
+        waitForText("InkForm PDF Privacy Policy", substring = true)
+        composeRule.onNodeWithText("InkForm PDF Privacy Policy", substring = true).assertIsDisplayed()
         composeRule.onNodeWithText("Close").performClick()
         composeRule.waitUntil(6_000) {
-            composeRule.onAllNodesWithText("InkForm PDF Privacy Policy").fetchSemanticsNodes().isEmpty()
+            composeRule.onAllNodesWithText("InkForm PDF Privacy Policy", substring = true).fetchSemanticsNodes().isEmpty()
         }
 
         composeRule
             .onNodeWithTag("settings_list")
             .performScrollToNode(hasTestTag("settings_terms_row"))
         composeRule.onNodeWithTag("settings_terms_row").performClick()
-        waitForText("InkForm PDF Terms of Service")
-        composeRule.onNodeWithText("InkForm PDF Terms of Service").assertIsDisplayed()
+        waitForText("InkForm PDF Terms of Service", substring = true)
+        composeRule.onNodeWithText("InkForm PDF Terms of Service", substring = true).assertIsDisplayed()
         composeRule.onNodeWithText("Close").performClick()
         composeRule.waitUntil(6_000) {
-            composeRule.onAllNodesWithText("InkForm PDF Terms of Service").fetchSemanticsNodes().isEmpty()
+            composeRule
+                .onAllNodesWithText("InkForm PDF Terms of Service", substring = true)
+                .fetchSemanticsNodes()
+                .isEmpty()
         }
 
         composeRule
@@ -399,10 +402,10 @@ class AppRootUiTest {
 
         waitForTag("auth_screen")
         composeRule.onNodeWithTag("auth_screen").assertIsDisplayed()
-        composeRule.onNodeWithTag("auth_google_btn").assertIsDisplayed()
-        composeRule.onNodeWithTag("auth_email_field").assertIsDisplayed()
-        composeRule.onNodeWithTag("auth_password_field").assertIsDisplayed()
-        composeRule.onNodeWithTag("auth_submit_btn").assertIsDisplayed()
+        composeRule.onNodeWithTag("auth_google_btn").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("auth_email_field").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("auth_password_field").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("auth_submit_btn").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("auth_continue_offline_btn").performScrollTo().assertIsDisplayed()
 
         composeRule.onNodeWithTag("auth_continue_offline_btn").performClick()

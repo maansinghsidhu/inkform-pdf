@@ -136,6 +136,12 @@ fun SettingsScreen(
         item {
             AppPreferencesCard(
                 settingsState = settingsState,
+                onPreferenceAction = onPreferenceAction,
+            )
+        }
+        item {
+            SecurityAndExportCard(
+                settingsState = settingsState,
                 ocrEngineDisplayName = ocrEngineDisplayName,
                 onPreferenceAction = onPreferenceAction,
             )
@@ -474,7 +480,6 @@ private fun SubscriptionSummaryCard(
 @Composable
 private fun AppPreferencesCard(
     settingsState: SettingsUiState,
-    ocrEngineDisplayName: String,
     onPreferenceAction: (SettingsPreferenceAction) -> Unit,
 ) {
     Surface(
@@ -529,7 +534,26 @@ private fun AppPreferencesCard(
                     )
                 }
             }
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        }
+    }
+}
+
+@Composable
+private fun SecurityAndExportCard(
+    settingsState: SettingsUiState,
+    ocrEngineDisplayName: String,
+    onPreferenceAction: (SettingsPreferenceAction) -> Unit,
+) {
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text("Security & Export", style = MaterialTheme.typography.titleMedium)
             PreferenceSwitchRow(
                 title = "Biometric Signature Vault Lock",
                 subtitle = "Require fingerprint or device lock before opening saved seals",
