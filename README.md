@@ -12,7 +12,7 @@
 
 ## Free vs. Pro Summary
 
-InkForm ships a unified `EntitlementRepository` (`BuildConfig.BILLING_ENABLED = false` with an in-app **Free ↔ Pro Preview** toggle in Settings for full testing before Play Billing is enabled).
+InkForm ships a unified `EntitlementRepository` (`BuildConfig.BILLING_ENABLED = false`) with a dedicated **InkForm Plans** comparison view and a collapsible **Developer & Preview Options** switch in Settings so both tiers are testable offline before Play Billing launches.
 
 | Capability | Free Tier | Pro Tier |
 | :--- | :--- | :--- |
@@ -34,6 +34,7 @@ InkForm ships a unified `EntitlementRepository` (`BuildConfig.BILLING_ENABLED = 
 | **Watermarks or Page Caps** | None (Zero) | None (Zero) |
 | **`INTERNET` Permission** | Not requested | Used only for optional user-initiated sync/diagnostics |
 | **Google Play Services / Firebase** | Completely excluded at compile time | Strictly isolated under `src/play/` (opt-in only) |
+| **Account Control & Deletion** | Not needed (100% local) | Optional Google + Email Sign-In; one-tap Log Out & two-step permanent Account + Cloud Data Deletion |
 | **Profile Encryption at Rest** | AES-256-GCM (`AndroidKeyStore`) | AES-256-GCM (`AndroidKeyStore`) |
 
 ---
@@ -47,7 +48,7 @@ All core domain models, Room persistence, AES-256-GCM `ProfileCryptoEngine`, `Ac
   - `play`: Bundled Google ML Kit Text Recognition v2 (`com.google.mlkit:text-recognition`).
 - **`AccountAuthRepository` & `CloudBackupRepository`**:
   - `foss`: Offline local vault & portable JSON snapshot export (`context.filesDir/backups`) with zero network calls.
-  - `play`: Optional Android Credential Manager + Google ID + Firebase Auth / Remote Config / Crashlytics (automatically falls back to Local OAuth Preview when `app/src/play/google-services.json` is not provisioned).
+  - `play`: Optional Android Credential Manager (Google Sign-In) + Email/Password Firebase Auth (strictly isolated to tenant `inkform-pdf-jpsxt`) + encrypted cloud backup sync (strictly isolated to Named Firestore Database `inkform-pdf`), Remote Config, Crashlytics, and two-step re-auth + data deletion. Falls back cleanly to Local Preview when `app/src/play/google-services.json` is not provisioned.
 - **Native Android Surfaces**:
   - Default PDF viewer & Share Target (`ACTION_VIEW`, `ACTION_SEND`, `ACTION_SEND_MULTIPLE` for `application/pdf` and `image/*`)
   - Pinned App Shortcuts (`Snap & Sign`, `Sign Last PDF`, `Profiles`)
@@ -63,8 +64,8 @@ Requires JDK 17 and Android SDK Platform 35 (`compileSdk = 35`, `minSdk = 26`).
 # Build the 100% open-source FOSS debug APK (zero Play Services / zero trackers)
 ./gradlew assembleFossDebug
 
-# Run JVM unit tests + Spotless ktlint + Detekt + Android Lint
-./gradlew testFossDebugUnitTest spotlessCheck detekt lintFossDebug
+# Run JVM unit tests (both FOSS & Play isolation suites) + Spotless ktlint + Detekt + Android Lint
+./gradlew spotlessCheck detekt lintFossDebug testFossDebugUnitTest testPlayDebugUnitTest
 ```
 
 For reproducible release builds, `dependenciesInfo` is disabled in `app/build.gradle.kts` (`includeInApk = false`, `includeInBundle = false`):
@@ -75,8 +76,10 @@ For reproducible release builds, `dependenciesInfo` is disabled in `app/build.gr
 
 ---
 
-## License & Third-Party Attributions
+## Privacy, Support & License
 
+- **Repo & Support**: [https://github.com/maansinghsidhu/inkform-pdf](https://github.com/maansinghsidhu/inkform-pdf)
+- **In-App Legal & Account Controls**: Settings includes Privacy Policy, Terms of Service, Open-Source Licenses, Clear Temporary Cache, Log Out, and permanent Delete Account (Play build).
 - **App Source Code**: Licensed under the [Apache License 2.0](LICENSE).
 - **OCR Language Data**: `app/src/foss/assets/tessdata/eng.traineddata` is Apache-2.0 (`tesseract-ocr/tessdata_fast`).
 - **Bundled Typography**: `Newsreader`, `Plus Jakarta Sans`, and `JetBrains Mono` in `app/src/main/res/font/` are licensed under the SIL Open Font License (OFL 1.1).

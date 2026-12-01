@@ -1,1 +1,1 @@
-InkForm: Offline PDF Fill Sign
+InkForm — PDF Fill & Sign

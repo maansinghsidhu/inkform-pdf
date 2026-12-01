@@ -1,6 +1,7 @@
 package io.appfactory.inkform.ui
 
 import androidx.fragment.app.FragmentActivity
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.appfactory.inkform.data.VaultRepository
@@ -15,6 +16,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -23,8 +25,20 @@ class VaultViewModel(
     preferences: InkFormPreferences,
     entitlementRepository: EntitlementRepository,
     private val biometricVaultManager: BiometricVaultManager,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
 ) : ViewModel() {
-    private val _uiState = MutableStateFlow(VaultUiState())
+    private val _uiState =
+        MutableStateFlow(
+            VaultUiState(
+                activeProfileId = savedStateHandle.get<String>(KEY_ACTIVE_PROFILE),
+                activeSignatureId = savedStateHandle.get<String>(KEY_ACTIVE_SIG),
+                activeStampId = savedStateHandle.get<String>(KEY_ACTIVE_STAMP),
+                showSignaturePad = savedStateHandle.get<Boolean>(KEY_SHOW_SIG_PAD) ?: false,
+                signaturePadInitialsMode = savedStateHandle.get<Boolean>(KEY_SIG_INITIALS) ?: false,
+                showProfileDialog = savedStateHandle.get<Boolean>(KEY_SHOW_PROFILE_DIALOG) ?: false,
+                showStampDialog = savedStateHandle.get<Boolean>(KEY_SHOW_STAMP_DIALOG) ?: false,
+            ),
+        )
     val uiState: StateFlow<VaultUiState> = _uiState.asStateFlow()
     private var lockRequired: Boolean = false
 
@@ -69,10 +83,11 @@ class VaultViewModel(
         viewModelScope.launch {
             combine(entitlementRepository.tier, preferences.settingsFlow) { tier, prefs ->
                 tier == AppTier.PRO && prefs.biometricVaultLockEnabled
-            }.collect { lockedCapable ->
-                lockRequired = lockedCapable
-                _uiState.update { it.copy(isVaultUnlocked = !lockedCapable) }
-            }
+            }.distinctUntilChanged()
+                .collect { lockedCapable ->
+                    lockRequired = lockedCapable
+                    _uiState.update { it.copy(isVaultUnlocked = !lockedCapable) }
+                }
         }
     }
 
@@ -90,6 +105,7 @@ class VaultViewModel(
 
     private fun handleProfileAction(action: VaultAction): Boolean = when (action) {
         is VaultAction.SelectProfile -> {
+            savedStateHandle[KEY_ACTIVE_PROFILE] = action.profileId
             _uiState.update { it.copy(activeProfileId = action.profileId) }
             launchVaultMutation("Failed to switch default profile") {
                 vaultRepository.setDefaultProfile(action.profileId)
@@ -97,6 +113,7 @@ class VaultViewModel(
             true
         }
         is VaultAction.SetProfileDialog -> {
+            savedStateHandle[KEY_SHOW_PROFILE_DIALOG] = action.show
             _uiState.update { it.copy(showProfileDialog = action.show, editingProfile = action.editing) }
             true
         }
@@ -121,22 +138,34 @@ class VaultViewModel(
 
     private fun handleSignatureAndStampAction(action: VaultAction) {
         when (action) {
-            is VaultAction.SetSignaturePad ->
+            is VaultAction.SetSignaturePad -> {
+                savedStateHandle[KEY_SHOW_SIG_PAD] = action.show
+                savedStateHandle[KEY_SIG_INITIALS] = action.initialsMode
                 _uiState.update {
                     it.copy(
                         showSignaturePad = action.show,
                         signaturePadInitialsMode = action.initialsMode,
                     )
                 }
+            }
             is VaultAction.SaveSignature -> saveSignature(action.signature)
-            is VaultAction.SelectSignature -> _uiState.update { it.copy(activeSignatureId = action.signatureId) }
+            is VaultAction.SelectSignature -> {
+                savedStateHandle[KEY_ACTIVE_SIG] = action.signatureId
+                _uiState.update { it.copy(activeSignatureId = action.signatureId) }
+            }
             is VaultAction.DeleteSignature ->
                 launchVaultMutation("Failed to delete signature") {
                     vaultRepository.deleteSignature(action.signatureId)
                 }
-            is VaultAction.SetStampDialog -> _uiState.update { it.copy(showStampDialog = action.show) }
+            is VaultAction.SetStampDialog -> {
+                savedStateHandle[KEY_SHOW_STAMP_DIALOG] = action.show
+                _uiState.update { it.copy(showStampDialog = action.show) }
+            }
             is VaultAction.SaveStamp -> saveStamp(action.stamp)
-            is VaultAction.SelectStamp -> _uiState.update { it.copy(activeStampId = action.stampId) }
+            is VaultAction.SelectStamp -> {
+                savedStateHandle[KEY_ACTIVE_STAMP] = action.stampId
+                _uiState.update { it.copy(activeStampId = action.stampId) }
+            }
             is VaultAction.DeleteStamp ->
                 launchVaultMutation("Failed to delete stamp") { vaultRepository.deleteStamp(action.stampId) }
             else -> Unit
@@ -147,6 +176,8 @@ class VaultViewModel(
         viewModelScope.launch {
             runCatching { vaultRepository.saveProfile(profile) }
                 .onSuccess {
+                    savedStateHandle[KEY_SHOW_PROFILE_DIALOG] = false
+                    savedStateHandle[KEY_ACTIVE_PROFILE] = profile.id
                     _uiState.update {
                         it.copy(
                             showProfileDialog = false,
@@ -165,6 +196,8 @@ class VaultViewModel(
         viewModelScope.launch {
             runCatching { vaultRepository.saveSignature(signature) }
                 .onSuccess {
+                    savedStateHandle[KEY_SHOW_SIG_PAD] = false
+                    savedStateHandle[KEY_ACTIVE_SIG] = signature.id
                     _uiState.update {
                         it.copy(
                             showSignaturePad = false,
@@ -182,6 +215,8 @@ class VaultViewModel(
         viewModelScope.launch {
             runCatching { vaultRepository.saveStamp(stamp) }
                 .onSuccess {
+                    savedStateHandle[KEY_SHOW_STAMP_DIALOG] = false
+                    savedStateHandle[KEY_ACTIVE_STAMP] = stamp.id
                     _uiState.update {
                         it.copy(
                             showStampDialog = false,
@@ -213,5 +248,15 @@ class VaultViewModel(
                     _uiState.update { it.copy(statusMessage = err.message ?: fallbackError) }
                 }
         }
+    }
+
+    companion object {
+        private const val KEY_ACTIVE_PROFILE = "vault_active_profile"
+        private const val KEY_ACTIVE_SIG = "vault_active_sig"
+        private const val KEY_ACTIVE_STAMP = "vault_active_stamp"
+        private const val KEY_SHOW_SIG_PAD = "vault_show_sig_pad"
+        private const val KEY_SIG_INITIALS = "vault_sig_initials"
+        private const val KEY_SHOW_PROFILE_DIALOG = "vault_show_profile_dialog"
+        private const val KEY_SHOW_STAMP_DIALOG = "vault_show_stamp_dialog"
     }
 }

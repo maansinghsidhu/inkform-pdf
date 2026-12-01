@@ -2,13 +2,11 @@ package io.appfactory.inkform.platform
 
 import android.app.Activity
 import android.content.Context
-import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.preferencesDataStore
+import io.appfactory.inkform.data.prefs.createInkFormDataStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -17,19 +15,18 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-
-private val Context.fossProfileAuthStore by preferencesDataStore(
-    name = "foss_local_account",
-    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
-)
+import java.io.File
 
 /**
- * Zero-GMS, 100% FOSS local profile identity & backup metadata repository for F-Droid and GitHub Releases.
+ * Zero-GMS, 100% offline FOSS profile repository for F-Droid and GitHub Releases.
  */
 class PlatformAccountAuthRepository(
-    private val context: Context,
+    context: Context,
     scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
+    storageDir: File? = null,
 ) : AccountAuthRepository {
+    private val dataStore = createInkFormDataStore(context, "foss_local_account", scope, storageDir)
+
     private object Keys {
         val active = booleanPreferencesKey("local_active")
         val name = stringPreferencesKey("local_name")
@@ -43,23 +40,26 @@ class PlatformAccountAuthRepository(
     override val isFirebaseConfigured: Boolean = false
     override val capabilities: AccountAuthCapabilities =
         AccountAuthCapabilities(
+            supportsCloudAuth = false,
             supportsGoogleSignIn = false,
+            supportsEmailPasswordAuth = false,
             isLiveGoogleFirebaseConfigured = false,
-            modeTitle = "FOSS Local Vault (Offline)",
-            modeDescription = "Zero Google services, zero Firebase, zero network permission. " +
-                "Export portable encrypted JSON backups locally anytime.",
+            modeTitle = "100% Offline Device Vault",
+            modeDescription = "All PDFs, signatures, and AES-256 identity profiles stay strictly on your device. " +
+                "Export portable device backups anytime with zero network access.",
         )
 
     private val restoreJob =
         scope.launch {
-            val prefs = runCatching { context.fossProfileAuthStore.data.first() }.getOrNull() ?: return@launch
+            val prefs = runCatching { dataStore.data.first() }.getOrNull() ?: return@launch
             if (prefs[Keys.active] == true) {
                 _accountState.value =
                     AccountState.SignedIn(
                         uid = "foss-local",
-                        displayName = prefs[Keys.name] ?: "Local Desk Profile",
+                        displayName = prefs[Keys.name] ?: "Offline Desk",
                         email = prefs[Keys.email] ?: "offline@local.device",
-                        provider = "Local Vault (FOSS)",
+                        provider = "Local Vault",
+                        providerId = "local",
                         isPreviewSession = true,
                         lastBackupAtMs = prefs[Keys.lastBackupAt],
                         lastBackupSummary = prefs[Keys.lastBackupSummary],
@@ -67,16 +67,33 @@ class PlatformAccountAuthRepository(
             }
         }
 
-    override suspend fun signIn(activity: Activity?): Result<AccountState.SignedIn> = signInPreview()
+    override suspend fun signIn(activity: Activity?): Result<AccountState.SignedIn> =
+        Result.failure(UnsupportedOperationException("Cloud sign-in is disabled in the offline FOSS edition."))
+
+    override suspend fun signInWithEmail(
+        email: String,
+        password: String,
+    ): Result<AccountState.SignedIn> =
+        Result.failure(UnsupportedOperationException("Cloud sign-in is disabled in the offline FOSS edition."))
+
+    override suspend fun signUpWithEmail(
+        displayName: String,
+        email: String,
+        password: String,
+    ): Result<AccountState.SignedIn> =
+        Result.failure(UnsupportedOperationException("Cloud sign-up is disabled in the offline FOSS edition."))
+
+    override suspend fun sendPasswordReset(email: String): Result<String> =
+        Result.failure(UnsupportedOperationException("Cloud accounts are disabled in the offline FOSS edition."))
 
     override suspend fun signInPreview(
         displayName: String,
         email: String,
     ): Result<AccountState.SignedIn> {
         restoreJob.cancel()
-        val cleanName = displayName.trim().ifBlank { "Local Desk Profile" }
+        val cleanName = displayName.trim().ifBlank { "Offline Desk" }
         val cleanEmail = email.trim().ifBlank { "offline@local.device" }
-        context.fossProfileAuthStore.edit { prefs ->
+        dataStore.edit { prefs ->
             prefs[Keys.active] = true
             prefs[Keys.name] = cleanName
             prefs[Keys.email] = cleanEmail
@@ -87,7 +104,8 @@ class PlatformAccountAuthRepository(
                 uid = "foss-local",
                 displayName = cleanName,
                 email = cleanEmail,
-                provider = "Local Vault (FOSS)",
+                provider = "Local Vault",
+                providerId = "local",
                 isPreviewSession = true,
                 lastBackupAtMs = existing?.lastBackupAtMs,
                 lastBackupSummary = existing?.lastBackupSummary,
@@ -98,7 +116,7 @@ class PlatformAccountAuthRepository(
 
     override suspend fun recordBackupSync(summary: String) {
         val now = System.currentTimeMillis()
-        context.fossProfileAuthStore.edit { prefs ->
+        dataStore.edit { prefs ->
             prefs[Keys.lastBackupAt] = now
             prefs[Keys.lastBackupSummary] = summary
         }
@@ -110,9 +128,16 @@ class PlatformAccountAuthRepository(
 
     override suspend fun signOut() {
         restoreJob.cancel()
-        context.fossProfileAuthStore.edit { prefs ->
-            prefs[Keys.active] = false
-        }
+        dataStore.edit { it.clear() }
         _accountState.value = AccountState.SignedOut
+    }
+
+    override suspend fun deleteAccount(
+        activity: Activity?,
+        passwordForReauth: String?,
+        wipeCloudData: suspend (uid: String) -> Result<Unit>,
+    ): Result<DeleteAccountOutcome> {
+        signOut()
+        return Result.success(DeleteAccountOutcome.Deleted)
     }
 }

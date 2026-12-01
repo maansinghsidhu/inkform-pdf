@@ -6,7 +6,8 @@ import java.nio.charset.StandardCharsets
 /**
  * Pure-Kotlin lightweight parser for PDF AcroForm /Widget field hints.
  * Extracts field names (/T), types (/FT), and rectangles (/Rect) from uncompressed
- * PDF dictionary objects without requiring heavy desktop PDF dependencies.
+ * PDF dictionary objects (including split parent field / child widget dicts) without
+ * requiring heavy desktop PDF dependencies.
  */
 object AcroFormParser {
     private val objHeaderRegex = Regex("""(\d+)\s+\d+\s+obj\b""")
@@ -16,9 +17,10 @@ object AcroFormParser {
     private val annotsRegex = Regex("""/Annots\s*\[(.*?)]""", RegexOption.DOT_MATCHES_ALL)
     private val refRegex = Regex("""(\d+)\s+\d+\s+R\b""")
     private val parentPageRefRegex = Regex("""/P\s+(\d+)\s+\d+\s+R\b""")
+    private val parentFieldRefRegex = Regex("""/Parent\s+(\d+)\s+\d+\s+R\b""")
     private val mediaBoxRegex = Regex("""/MediaBox\s*\[\s*([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s*]""")
     private val rectRegex = Regex("""/Rect\s*\[\s*([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s*]""")
-    private val fieldNameRegex = Regex("""/T\s*\(([^()]*)\)""")
+    private val fieldNameRegex = Regex("""/T\s*\(((?:\\.|[^()])*)\)""")
     private val fieldTypeRegex = Regex("""/FT\s*/([A-Za-z]+)""")
 
     private data class PdfObject(
@@ -26,17 +28,25 @@ object AcroFormParser {
         val body: String,
     )
 
+    private data class PageBounds(
+        val originX: Float,
+        val originY: Float,
+        val width: Float,
+        val height: Float,
+    )
+
     private data class PageMapping(
         val pageIndexByPageObj: Map<Int, Int>,
-        val pageSizeByPageIndex: Map<Int, Pair<Float, Float>>,
+        val pageBoundsByPageIndex: Map<Int, PageBounds>,
         val pageIndexByWidgetObj: Map<Int, Int>,
     )
 
     fun parseWidgets(pdfBytes: ByteArray): List<AcroFormFieldHint> {
         if (pdfBytes.isEmpty()) return emptyList()
         val text = String(pdfBytes, StandardCharsets.ISO_8859_1)
-        val fallbackPageSize = extractPageSize(text) ?: (612f to 792f)
+        val fallbackBounds = extractPageBounds(text) ?: PageBounds(0f, 0f, 612f, 792f)
         val objects = parseObjects(text)
+        val objectsByNum = objects.associateBy { it.num }
         val pageMap = buildPageMapping(objects)
         val seenKeys = mutableSetOf<String>()
         val hints = mutableListOf<AcroFormFieldHint>()
@@ -47,14 +57,9 @@ object AcroFormParser {
                 sequentialPageIndex = pageMap.pageIndexByPageObj[obj.num] ?: (sequentialPageIndex + 1)
                 continue
             }
-            val widgetPageIndex =
-                pageMap.pageIndexByWidgetObj[obj.num]
-                    ?: parentPageRefRegex.find(obj.body)?.groupValues?.get(1)?.toIntOrNull()?.let {
-                        pageMap.pageIndexByPageObj[it]
-                    }
-                    ?: sequentialPageIndex.coerceAtLeast(0)
-            val pageSize = pageMap.pageSizeByPageIndex[widgetPageIndex] ?: fallbackPageSize
-            val hint = parseSingleWidget(obj.body, pageSize, widgetPageIndex, hints.size + 1)
+            val widgetPageIndex = resolveWidgetPageIndex(obj, pageMap, sequentialPageIndex)
+            val bounds = pageMap.pageBoundsByPageIndex[widgetPageIndex] ?: fallbackBounds
+            val hint = parseSingleWidget(obj.body, objectsByNum, bounds, widgetPageIndex, hints.size + 1)
             if (hint != null) {
                 val dedupKey =
                     "${hint.pageIndex}_${hint.fieldName}_${hint.leftNorm.toIntBucket()}_${hint.topNorm.toIntBucket()}"
@@ -66,18 +71,44 @@ object AcroFormParser {
         return hints
     }
 
+    private fun resolveWidgetPageIndex(
+        obj: PdfObject,
+        pageMap: PageMapping,
+        sequentialPageIndex: Int,
+    ): Int =
+        pageMap.pageIndexByWidgetObj[obj.num]
+            ?: parentPageRefRegex.find(obj.body)?.groupValues?.get(1)?.toIntOrNull()?.let {
+                pageMap.pageIndexByPageObj[it]
+            }
+            ?: sequentialPageIndex.coerceAtLeast(0)
+
     private fun parseObjects(text: String): List<PdfObject> {
         val objects = mutableListOf<PdfObject>()
         var match = objHeaderRegex.find(text)
         while (match != null) {
             val objNum = match.groupValues[1].toIntOrNull() ?: 0
             val bodyStart = match.range.last + 1
-            val endObjPos = text.indexOf("endobj", bodyStart)
+            val endObjPos = findObjectEnd(text, bodyStart)
             if (endObjPos < 0) return objects
             objects += PdfObject(objNum, text.substring(bodyStart, endObjPos))
             match = objHeaderRegex.find(text, endObjPos + 6)
         }
         return objects
+    }
+
+    private fun findObjectEnd(
+        text: String,
+        bodyStart: Int,
+    ): Int {
+        val endObjPos = text.indexOf("endobj", bodyStart)
+        val streamPos = if (endObjPos >= 0) text.indexOf("stream", bodyStart) else -1
+        val endStreamPos =
+            if (streamPos in bodyStart until endObjPos) {
+                text.indexOf("endstream", streamPos + 6)
+            } else {
+                -1
+            }
+        return if (endStreamPos >= 0) text.indexOf("endobj", endStreamPos + 9) else endObjPos
     }
 
     private fun buildPageMapping(objects: List<PdfObject>): PageMapping {
@@ -93,22 +124,21 @@ object AcroFormParser {
             }
         }
 
-        val orderedPageIds =
-            (kidsOrder.filter { it in pageObjects } + pageObjects.keys).distinct()
-
+        val orderedPageIds = (kidsOrder.filter { it in pageObjects } + pageObjects.keys).distinct()
         val pageIndexByPageObj = mutableMapOf<Int, Int>()
-        val pageSizeByPageIndex = mutableMapOf<Int, Pair<Float, Float>>()
+        val pageBoundsByPageIndex = mutableMapOf<Int, PageBounds>()
         val pageIndexByWidgetObj = mutableMapOf<Int, Int>()
+
         orderedPageIds.forEachIndexed { index, pageObjId ->
             pageIndexByPageObj[pageObjId] = index
             val body = pageObjects[pageObjId].orEmpty()
-            extractPageSize(body)?.let { pageSizeByPageIndex[index] = it }
+            extractPageBounds(body)?.let { pageBoundsByPageIndex[index] = it }
             val annotsBlock = annotsRegex.find(body)?.groupValues?.get(1).orEmpty()
             for (widgetId in extractRefIds(annotsBlock)) {
                 pageIndexByWidgetObj.putIfAbsent(widgetId, index)
             }
         }
-        return PageMapping(pageIndexByPageObj, pageSizeByPageIndex, pageIndexByWidgetObj)
+        return PageMapping(pageIndexByPageObj, pageBoundsByPageIndex, pageIndexByWidgetObj)
     }
 
     private fun extractRefIds(block: String): List<Int> = refRegex
@@ -118,12 +148,15 @@ object AcroFormParser {
 
     private fun parseSingleWidget(
         body: String,
-        pageSize: Pair<Float, Float>,
+        objectsByNum: Map<Int, PdfObject>,
+        bounds: PageBounds,
         pageIndex: Int,
         fallbackIndex: Int,
     ): AcroFormFieldHint? {
-        val rectMatch =
-            if (body.contains("/Widget") || body.contains("/FT")) rectRegex.find(body) else null
+        val parentBody =
+            parentFieldRefRegex.find(body)?.groupValues?.get(1)?.toIntOrNull()?.let { objectsByNum[it]?.body }
+        val isWidget = body.contains("/Widget") || body.contains("/FT") || parentBody?.contains("/FT") == true
+        val rectMatch = if (isWidget) rectRegex.find(body) else null
         val coords =
             rectMatch?.let { match ->
                 listOf(1, 2, 3, 4).mapNotNull { idx -> match.groupValues[idx].toFloatOrNull() }
@@ -134,20 +167,27 @@ object AcroFormParser {
         val maxX = maxOf(coords[0], coords[2])
         val minY = minOf(coords[1], coords[3])
         val maxY = maxOf(coords[1], coords[3])
-        val leftNorm = (minX / pageSize.first).coerceIn(0f, 1f)
-        val rightNorm = (maxX / pageSize.first).coerceIn(0f, 1f)
-        val topNorm = (1f - (maxY / pageSize.second)).coerceIn(0f, 1f)
-        val bottomNorm = (1f - (minY / pageSize.second)).coerceIn(0f, 1f)
+        val leftNorm = ((minX - bounds.originX) / bounds.width).coerceIn(0f, 1f)
+        val rightNorm = ((maxX - bounds.originX) / bounds.width).coerceIn(0f, 1f)
+        val topNorm = (1f - ((maxY - bounds.originY) / bounds.height)).coerceIn(0f, 1f)
+        val bottomNorm = (1f - ((minY - bounds.originY) / bounds.height)).coerceIn(0f, 1f)
         val validBox = maxX > minX && maxY > minY && rightNorm - leftNorm >= 0.01f && bottomNorm - topNorm >= 0.008f
         return if (!validBox) {
             null
         } else {
-            val fieldName = fieldNameRegex.find(body)?.groupValues?.get(1)?.trim().orEmpty()
-            val fieldType = fieldTypeRegex.find(body)?.groupValues?.get(1)?.trim().orEmpty().ifBlank { "Tx" }
+            val rawName =
+                fieldNameRegex.find(body)?.groupValues?.get(1)
+                    ?: parentBody?.let { fieldNameRegex.find(it)?.groupValues?.get(1) }
+                    ?: ""
+            val fieldName = rawName.replace("\\(", "(").replace("\\)", ")").trim()
+            val fieldType =
+                fieldTypeRegex.find(body)?.groupValues?.get(1)?.trim()
+                    ?: parentBody?.let { fieldTypeRegex.find(it)?.groupValues?.get(1)?.trim() }
+                    ?: "Tx"
             AcroFormFieldHint(
                 pageIndex = pageIndex,
                 fieldName = fieldName.ifBlank { "Field $fallbackIndex" },
-                fieldType = fieldType,
+                fieldType = fieldType.ifBlank { "Tx" },
                 leftNorm = leftNorm,
                 topNorm = topNorm,
                 rightNorm = rightNorm,
@@ -156,7 +196,7 @@ object AcroFormParser {
         }
     }
 
-    private fun extractPageSize(pdfText: String): Pair<Float, Float>? {
+    private fun extractPageBounds(pdfText: String): PageBounds? {
         val box = mediaBoxRegex.find(pdfText) ?: return null
         val x1 = box.groupValues[1].toFloatOrNull() ?: 0f
         val y1 = box.groupValues[2].toFloatOrNull() ?: 0f
@@ -164,7 +204,7 @@ object AcroFormParser {
         val y2 = box.groupValues[4].toFloatOrNull() ?: 792f
         val width = (x2 - x1).takeIf { it > 100f } ?: 612f
         val height = (y2 - y1).takeIf { it > 100f } ?: 792f
-        return width to height
+        return PageBounds(x1, y1, width, height)
     }
 
     private fun Float.toIntBucket(): Int = (this * 100f).toInt()

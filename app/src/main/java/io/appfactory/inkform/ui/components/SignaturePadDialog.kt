@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.width
@@ -157,7 +156,6 @@ private fun SignaturePadDialogBody(
         Modifier
             .fillMaxWidth()
             .safeDrawingPadding()
-            .imePadding()
             .padding(horizontal = 16.dp),
         shape = RoundedCornerShape(22.dp),
         color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -252,12 +250,13 @@ private fun SignaturePadSurface(
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false)
                     down.consume()
+                    val pointerId = down.id
                     activePoints.clear()
                     activePoints += toNormalizedPoint(down.position, canvasSize, down.pressure)
                     var anyPressed = true
                     while (anyPressed) {
                         val event = awaitPointerEvent()
-                        val active = event.changes.firstOrNull { it.pressed }
+                        val active = event.changes.firstOrNull { it.id == pointerId && it.pressed }
                         if (active != null) {
                             active.consume()
                             activePoints += toNormalizedPoint(active.position, canvasSize, active.pressure)

@@ -6,7 +6,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -22,6 +21,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
@@ -51,6 +51,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.inkform.domain.model.CompanyStamp
 import io.appfactory.inkform.domain.model.IdentityProfile
@@ -220,7 +222,7 @@ private fun ProfilesVaultList(
             Button(onClick = onAddProfile, modifier = Modifier.fillMaxWidth()) {
                 Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("Add Identity Profile")
+                Text("Add Identity Profile", maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -239,7 +241,10 @@ private fun ProfileCard(
         label = "profileBorder",
     )
     Surface(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onSelect),
+        modifier =
+        Modifier
+            .fillMaxWidth()
+            .selectable(selected = isActive, onClick = onSelect, role = Role.RadioButton),
         shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         border = BorderStroke(width = if (isActive) 1.8.dp else 1.dp, color = borderColor),
@@ -248,46 +253,8 @@ private fun ProfileCard(
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = "${profile.label} • ${profile.category.displayLabel}",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = highContrastBrassInk(),
-                    )
-                    Text(profile.fullName.ifBlank { profile.label }, style = MaterialTheme.typography.titleMedium)
-                }
-                if (isActive) {
-                    Icon(
-                        imageVector = Icons.Outlined.CheckCircle,
-                        contentDescription = "Active profile",
-                        tint = MaterialTheme.colorScheme.primary,
-                    )
-                }
-            }
-            if (profile.decryptionError) {
-                Text(
-                    text = "Encryption key unavailable on this device. Tap Edit to re-enter details.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.error,
-                )
-            } else {
-                val details =
-                    listOf(profile.email, profile.phone, profile.streetAddress, profile.company)
-                        .filter { it.isNotBlank() }
-                        .joinToString(" • ")
-                if (details.isNotBlank()) {
-                    Text(
-                        text = details,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
+            ProfileCardHeader(profile = profile, isActive = isActive)
+            ProfileCardDetails(profile = profile)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.End,
@@ -303,6 +270,62 @@ private fun ProfileCard(
                     )
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun ProfileCardHeader(
+    profile: IdentityProfile,
+    isActive: Boolean,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = "${profile.label} • ${profile.category.displayLabel}",
+                style = MaterialTheme.typography.labelSmall,
+                color = highContrastBrassInk(),
+            )
+            Text(
+                text = profile.fullName.ifBlank { profile.label },
+                style = MaterialTheme.typography.titleMedium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        if (isActive) {
+            Icon(
+                imageVector = Icons.Outlined.CheckCircle,
+                contentDescription = "Active profile",
+                tint = MaterialTheme.colorScheme.primary,
+            )
+        }
+    }
+}
+
+@Composable
+private fun ProfileCardDetails(profile: IdentityProfile) {
+    if (profile.decryptionError) {
+        Text(
+            text = "Encryption key unavailable on this device. Tap Edit to re-enter details.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.error,
+        )
+    } else {
+        val details =
+            listOf(profile.email, profile.phone, profile.streetAddress, profile.company)
+                .filter { it.isNotBlank() }
+                .joinToString(" • ")
+        if (details.isNotBlank()) {
+            Text(
+                text = details,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }
@@ -406,10 +429,10 @@ private fun SignaturesAndStampsList(
                 Button(onClick = { onDrawSignature(false) }, modifier = Modifier.weight(1f)) {
                     Icon(Icons.Outlined.Draw, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("New Signature")
+                    Text("New Signature", maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 OutlinedButton(onClick = { onDrawSignature(true) }, modifier = Modifier.weight(1f)) {
-                    Text("New Initials")
+                    Text("New Initials", maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -487,7 +510,11 @@ private fun StampsSectionHeader(
                 modifier = Modifier.size(16.dp),
             )
             Spacer(modifier = Modifier.width(4.dp))
-            Text(if (tier == AppTier.PRO) "New Stamp" else "Preview Pro")
+            Text(
+                text = if (tier == AppTier.PRO) "New Stamp" else "Preview Pro",
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }
@@ -504,7 +531,10 @@ private fun SignatureVaultCard(
         label = "signatureBorder",
     )
     Surface(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onSelect),
+        modifier =
+        Modifier
+            .fillMaxWidth()
+            .selectable(selected = isActive, onClick = onSelect, role = Role.RadioButton),
         shape = RoundedCornerShape(14.dp),
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         border = BorderStroke(width = if (isActive) 1.8.dp else 1.dp, color = borderColor),
@@ -518,6 +548,8 @@ private fun SignatureVaultCard(
                 Text(
                     text = "${signature.label}${if (signature.isInitials) " (Initials)" else ""}",
                     style = MaterialTheme.typography.titleSmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f).padding(end = 8.dp),
                 )
                 IconButton(onClick = onDelete) {
@@ -559,7 +591,10 @@ private fun StampVaultCard(
         label = "stampBorder",
     )
     Surface(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onSelect),
+        modifier =
+        Modifier
+            .fillMaxWidth()
+            .selectable(selected = isActive && enabled, onClick = onSelect, role = Role.RadioButton),
         shape = RoundedCornerShape(14.dp),
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         border = BorderStroke(width = if (isActive && enabled) 1.8.dp else 1.dp, color = borderColor),

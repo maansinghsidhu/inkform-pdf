@@ -2,12 +2,14 @@ package io.appfactory.inkform.platform
 
 import android.content.Context
 import kotlinx.coroutines.CoroutineScope
+import java.io.File
 
 object PlatformProviders {
     fun createAccountAuthRepository(
         context: Context,
         scope: CoroutineScope,
-    ): AccountAuthRepository = PlatformAccountAuthRepository(context, scope)
+        storageDir: File? = null,
+    ): AccountAuthRepository = PlatformAccountAuthRepository(context, scope, storageDir)
 
     fun createCloudBackupRepository(context: Context): CloudBackupRepository = PlatformCloudBackupRepository(context)
 

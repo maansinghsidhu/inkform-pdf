@@ -15,6 +15,7 @@ import io.appfactory.inkform.data.vision.PaperBitmapDecoder
 import io.appfactory.inkform.data.vision.PaperFormImageProcessor
 import io.appfactory.inkform.domain.demo.DemoFormCatalog
 import io.appfactory.inkform.domain.model.FormDocument
+import io.appfactory.inkform.domain.model.PaperCleanupMode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -35,8 +36,22 @@ class DeskAndScannerViewModel(
             ?.let { raw -> runCatching { AppTab.valueOf(raw) }.getOrNull() }
             ?: AppTab.DESK
 
-    private val _uiState = MutableStateFlow(DeskUiState(currentTab = initialTab))
+    private val initialCleanupMode =
+        savedStateHandle
+            .get<String>(KEY_CLEANUP_MODE)
+            ?.let { raw -> runCatching { PaperCleanupMode.valueOf(raw) }.getOrNull() }
+            ?: PaperCleanupMode.VELLUM_CLEAN
+
+    private val _uiState =
+        MutableStateFlow(
+            DeskUiState(
+                currentTab = initialTab,
+                selectedCleanupMode = initialCleanupMode,
+            ),
+        )
     val uiState: StateFlow<DeskUiState> = _uiState.asStateFlow()
+
+    private var rawScanBitmap: Bitmap? = null
 
     init {
         viewModelScope.launch {
@@ -49,6 +64,7 @@ class DeskAndScannerViewModel(
             viewModelScope.launch {
                 val restored = runCatching { tempScanCache.loadPreview(pendingPath) }.getOrNull()
                 if (restored != null) {
+                    rawScanBitmap = restored
                     _uiState.update { it.copy(scannedPreviewBitmap = restored) }
                 } else {
                     savedStateHandle[KEY_PENDING_SCAN_PATH] = null
@@ -73,7 +89,7 @@ class DeskAndScannerViewModel(
             true
         }
         is DeskAction.SetCleanupMode -> {
-            _uiState.update { it.copy(selectedCleanupMode = action.mode) }
+            setCleanupMode(action.mode)
             true
         }
         is DeskAction.ConfirmScan -> {
@@ -83,10 +99,33 @@ class DeskAndScannerViewModel(
         is DeskAction.DiscardScan -> {
             tempScanCache?.clearPreview(savedStateHandle.get<String>(KEY_PENDING_SCAN_PATH))
             savedStateHandle[KEY_PENDING_SCAN_PATH] = null
+            rawScanBitmap = null
             _uiState.update { it.copy(scannedPreviewBitmap = null) }
             true
         }
         else -> false
+    }
+
+    private fun setCleanupMode(mode: PaperCleanupMode) {
+        savedStateHandle[KEY_CLEANUP_MODE] = mode.name
+        _uiState.update { it.copy(selectedCleanupMode = mode) }
+        val raw = rawScanBitmap ?: return
+        if (raw.isRecycled) return
+        viewModelScope.launch {
+            _uiState.update { it.copy(isProcessingScan = true) }
+            runCatching {
+                val cleaned = PaperFormImageProcessor.cleanPaperScan(raw, mode)
+                val tempPath = tempScanCache?.let { runCatching { it.savePreview(cleaned) }.getOrNull() }
+                cleaned to tempPath
+            }.onSuccess { (cleaned, tempPath) ->
+                savedStateHandle[KEY_PENDING_SCAN_PATH] = tempPath
+                _uiState.update { it.copy(scannedPreviewBitmap = cleaned, isProcessingScan = false) }
+            }.onFailure { err ->
+                _uiState.update {
+                    it.copy(isProcessingScan = false, statusMessage = err.message ?: "Scan cleanup failed")
+                }
+            }
+        }
     }
 
     private fun handleDeskAction(action: DeskAction) {
@@ -140,8 +179,8 @@ class DeskAndScannerViewModel(
             runCatching {
                 val bitmap = PaperBitmapDecoder.decodeFromUri(appContext, uri)
                     ?: error("Could not decode selected image.")
+                rawScanBitmap = bitmap
                 val cleaned = PaperFormImageProcessor.cleanPaperScan(bitmap, _uiState.value.selectedCleanupMode)
-                if (cleaned !== bitmap) bitmap.recycle()
                 val tempPath = tempScanCache?.let { runCatching { it.savePreview(cleaned) }.getOrNull() }
                 cleaned to tempPath
             }.onSuccess { (cleaned, tempPath) ->
@@ -166,8 +205,8 @@ class DeskAndScannerViewModel(
         viewModelScope.launch {
             _uiState.update { it.copy(isProcessingScan = true) }
             runCatching {
+                rawScanBitmap = rawBitmap
                 val cleaned = PaperFormImageProcessor.cleanPaperScan(rawBitmap, _uiState.value.selectedCleanupMode)
-                if (cleaned !== rawBitmap) rawBitmap.recycle()
                 val tempPath = tempScanCache?.let { runCatching { it.savePreview(cleaned) }.getOrNull() }
                 cleaned to tempPath
             }.onSuccess { (cleaned, tempPath) ->
@@ -190,10 +229,16 @@ class DeskAndScannerViewModel(
         viewModelScope.launch {
             _uiState.update { it.copy(isProcessingScan = true) }
             runCatching {
-                repository.saveScannedPaperForm(bitmap, title, _uiState.value.selectedCleanupMode)
+                repository.saveScannedPaperForm(
+                    rawBitmap = bitmap,
+                    title = title,
+                    cleanupMode = _uiState.value.selectedCleanupMode,
+                    alreadyCleaned = true,
+                )
             }.onSuccess { doc ->
                 tempScanCache?.clearPreview(savedStateHandle.get<String>(KEY_PENDING_SCAN_PATH))
                 savedStateHandle[KEY_PENDING_SCAN_PATH] = null
+                rawScanBitmap = null
                 savedStateHandle[KEY_TAB] = AppTab.DESK.name
                 _uiState.update {
                     it.copy(
@@ -285,6 +330,7 @@ class DeskAndScannerViewModel(
     companion object {
         private const val KEY_TAB = "desk_current_tab"
         private const val KEY_PENDING_SCAN_PATH = "desk_pending_scan_path"
+        private const val KEY_CLEANUP_MODE = "desk_cleanup_mode"
     }
 }
 

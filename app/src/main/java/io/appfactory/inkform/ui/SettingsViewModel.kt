@@ -1,3 +1,5 @@
+@file:Suppress("TooManyFunctions")
+
 package io.appfactory.inkform.ui
 
 import android.app.Activity
@@ -6,11 +8,16 @@ import androidx.lifecycle.viewModelScope
 import io.appfactory.inkform.data.VaultRepository
 import io.appfactory.inkform.data.prefs.DateFormatPreset
 import io.appfactory.inkform.data.prefs.InkFormPreferences
+import io.appfactory.inkform.data.prefs.InkFormSettings
 import io.appfactory.inkform.data.prefs.ThemeMode
 import io.appfactory.inkform.platform.AccountAuthRepository
+import io.appfactory.inkform.platform.AccountState
 import io.appfactory.inkform.platform.AppTier
 import io.appfactory.inkform.platform.CloudBackupRepository
+import io.appfactory.inkform.platform.CloudBackupSnapshotRequest
+import io.appfactory.inkform.platform.DeleteAccountOutcome
 import io.appfactory.inkform.platform.EntitlementRepository
+import io.appfactory.inkform.platform.EntitlementSource
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -42,14 +49,20 @@ sealed interface SettingsPreferenceAction {
     data class SetAuditChecksum(
         val enabled: Boolean,
     ) : SettingsPreferenceAction
+
+    data class SetHapticsEnabled(
+        val enabled: Boolean,
+    ) : SettingsPreferenceAction
 }
 
+// Exposes atomic UI actions for Settings, Auth, Subscription, Backup, and Account Deletion cleanly.
 class SettingsViewModel(
     private val vaultRepository: VaultRepository,
     private val preferences: InkFormPreferences,
     private val entitlementRepository: EntitlementRepository,
     private val accountAuthRepository: AccountAuthRepository,
     private val cloudBackupRepository: CloudBackupRepository,
+    private val onClearCache: () -> Int = { 0 },
 ) : ViewModel() {
     private val _uiState =
         MutableStateFlow(
@@ -68,32 +81,61 @@ class SettingsViewModel(
                 accountAuthRepository.accountState,
                 preferences.settingsFlow,
             ) { tier, source, account, settings ->
-                listOf(tier, source, account, settings)
-            }.collect { values ->
+                SettingsSnapshot(tier, source, account, settings)
+            }.collect { snap ->
                 _uiState.update { state ->
                     state.copy(
-                        tier = values[0] as AppTier,
-                        entitlementSource = values[1] as io.appfactory.inkform.platform.EntitlementSource,
-                        accountState = values[2] as io.appfactory.inkform.platform.AccountState,
+                        tier = snap.tier,
+                        entitlementSource = snap.source,
+                        accountState = snap.account,
                         authCapabilities = accountAuthRepository.capabilities,
-                        settings = values[3] as io.appfactory.inkform.data.prefs.InkFormSettings,
+                        settings = snap.settings,
                     )
                 }
             }
         }
     }
 
+    private data class SettingsSnapshot(
+        val tier: AppTier,
+        val source: EntitlementSource,
+        val account: AccountState,
+        val settings: InkFormSettings,
+    )
+
     fun setPreviewTier(tier: AppTier) {
         viewModelScope.launch {
             runCatching { entitlementRepository.setPreviewTier(tier) }
-                .onFailure { err ->
-                    _uiState.update { it.copy(statusMessage = err.message ?: "Unable to switch tier") }
-                }
+                .onFailure { _uiState.update { it.copy(statusMessage = "Unable to switch plan right now") } }
         }
     }
 
     fun setShowProUpgradeSheet(show: Boolean) {
         _uiState.update { it.copy(showProUpgradeSheet = show) }
+    }
+
+    fun setShowAuthScreen(show: Boolean) {
+        _uiState.update { it.copy(showAuthScreen = show, authError = null, authNotice = null) }
+    }
+
+    fun setShowSubscriptionScreen(show: Boolean) {
+        _uiState.update { it.copy(showSubscriptionScreen = show, showProUpgradeSheet = false) }
+    }
+
+    fun restorePurchasesPreview() {
+        viewModelScope.launch {
+            runCatching { entitlementRepository.refreshEntitlements() }
+                .onSuccess {
+                    val label = if (_uiState.value.tier == AppTier.PRO) {
+                        "Pro Vision entitlement verified"
+                    } else {
+                        "No prior Play purchase found. Try Pro free using Plan Preview."
+                    }
+                    _uiState.update { it.copy(statusMessage = label) }
+                }.onFailure {
+                    _uiState.update { it.copy(statusMessage = "Unable to check purchase status right now") }
+                }
+        }
     }
 
     fun updatePreference(action: SettingsPreferenceAction) {
@@ -107,35 +149,210 @@ class SettingsViewModel(
                     is SettingsPreferenceAction.SetBiometricVaultLock ->
                         preferences.setBiometricVaultLock(action.enabled)
                     is SettingsPreferenceAction.SetAuditChecksum -> preferences.setEmbedAuditChecksum(action.enabled)
+                    is SettingsPreferenceAction.SetHapticsEnabled -> preferences.setHapticsEnabled(action.enabled)
                 }
-            }.onFailure { err ->
-                _uiState.update { it.copy(statusMessage = err.message ?: "Unable to save preference") }
+            }.onFailure {
+                _uiState.update { it.copy(statusMessage = "Unable to save preference") }
             }
         }
     }
 
     fun signInAccount(activity: Activity?) {
         viewModelScope.launch {
+            _uiState.update { it.copy(isAuthBusy = true, authError = null, authNotice = null) }
             accountAuthRepository
                 .signIn(activity)
                 .onSuccess { signed ->
                     _uiState.update {
-                        it.copy(statusMessage = "Signed in as ${signed.displayName} (${signed.provider})")
+                        it.copy(
+                            isAuthBusy = false,
+                            showAuthScreen = false,
+                            statusMessage = "Signed in as ${signed.displayName}",
+                        )
                     }
                 }.onFailure { err ->
                     cloudBackupRepository.recordNonFatal(err)
-                    _uiState.update { it.copy(statusMessage = err.message ?: "Sign-in cancelled") }
+                    _uiState.update {
+                        it.copy(
+                            isAuthBusy = false,
+                            authError = err.message ?: "Google sign-in was cancelled",
+                        )
+                    }
                 }
         }
+    }
+
+    fun signInWithEmail(
+        email: String,
+        password: String,
+    ) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isAuthBusy = true, authError = null, authNotice = null) }
+            accountAuthRepository
+                .signInWithEmail(email, password)
+                .onSuccess { signed ->
+                    _uiState.update {
+                        it.copy(
+                            isAuthBusy = false,
+                            showAuthScreen = false,
+                            statusMessage = "Signed in as ${signed.displayName}",
+                        )
+                    }
+                }.onFailure { err ->
+                    cloudBackupRepository.recordNonFatal(err)
+                    _uiState.update {
+                        it.copy(
+                            isAuthBusy = false,
+                            authError = err.message ?: "Unable to sign in with email",
+                        )
+                    }
+                }
+        }
+    }
+
+    fun signUpWithEmail(
+        displayName: String,
+        email: String,
+        password: String,
+    ) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isAuthBusy = true, authError = null, authNotice = null) }
+            accountAuthRepository
+                .signUpWithEmail(displayName, email, password)
+                .onSuccess { signed ->
+                    _uiState.update {
+                        it.copy(
+                            isAuthBusy = false,
+                            showAuthScreen = false,
+                            statusMessage = "Account ready — welcome, ${signed.displayName}",
+                        )
+                    }
+                }.onFailure { err ->
+                    cloudBackupRepository.recordNonFatal(err)
+                    _uiState.update {
+                        it.copy(
+                            isAuthBusy = false,
+                            authError = err.message ?: "Unable to create account",
+                        )
+                    }
+                }
+        }
+    }
+
+    fun sendPasswordReset(email: String) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isAuthBusy = true, authError = null, authNotice = null) }
+            accountAuthRepository
+                .sendPasswordReset(email)
+                .onSuccess { msg ->
+                    _uiState.update { it.copy(isAuthBusy = false, authNotice = msg) }
+                }.onFailure { err ->
+                    _uiState.update {
+                        it.copy(
+                            isAuthBusy = false,
+                            authError = err.message ?: "Unable to send password reset email",
+                        )
+                    }
+                }
+        }
+    }
+
+    fun requestLogoutConfirm(show: Boolean) {
+        _uiState.update { it.copy(showLogoutConfirm = show) }
     }
 
     fun signOutAccount() {
         viewModelScope.launch {
             runCatching { accountAuthRepository.signOut() }
-                .onSuccess { _uiState.update { it.copy(statusMessage = "Signed out") } }
-                .onFailure { err ->
+                .onSuccess {
+                    _uiState.update {
+                        it.copy(
+                            showLogoutConfirm = false,
+                            statusMessage = "Signed out. Your forms and profiles remain safely on this device.",
+                        )
+                    }
+                }.onFailure { err ->
                     cloudBackupRepository.recordNonFatal(err)
-                    _uiState.update { it.copy(statusMessage = err.message ?: "Sign-out failed") }
+                    _uiState.update {
+                        it.copy(showLogoutConfirm = false, statusMessage = "Unable to sign out right now")
+                    }
+                }
+        }
+    }
+
+    fun startDeleteAccount() {
+        _uiState.update {
+            it.copy(
+                deleteAccountStage = DeleteAccountStage.ConfirmFirst,
+                deleteAccountError = null,
+            )
+        }
+    }
+
+    fun advanceDeleteAccountConfirm() {
+        _uiState.update {
+            it.copy(
+                deleteAccountStage = DeleteAccountStage.ConfirmFinal,
+                deleteAccountError = null,
+            )
+        }
+    }
+
+    fun dismissDeleteAccount() {
+        _uiState.update {
+            it.copy(
+                deleteAccountStage = DeleteAccountStage.Idle,
+                deleteAccountBusy = false,
+                deleteAccountError = null,
+            )
+        }
+    }
+
+    fun executeDeleteAccount(
+        activity: Activity?,
+        passwordForReauth: String? = null,
+    ) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(deleteAccountBusy = true, deleteAccountError = null) }
+            accountAuthRepository
+                .deleteAccount(
+                    activity = activity,
+                    passwordForReauth = passwordForReauth,
+                    wipeCloudData = { uid -> cloudBackupRepository.deleteUserCloudData(uid) },
+                ).onSuccess { outcome ->
+                    when (outcome) {
+                        is DeleteAccountOutcome.Deleted -> {
+                            _uiState.update {
+                                it.copy(
+                                    deleteAccountStage = DeleteAccountStage.Idle,
+                                    deleteAccountBusy = false,
+                                    deleteAccountError = null,
+                                    statusMessage = "Cloud account deleted. Local files remain safely on this device.",
+                                )
+                            }
+                        }
+                        is DeleteAccountOutcome.RequiresReauth -> {
+                            _uiState.update {
+                                it.copy(
+                                    deleteAccountStage =
+                                    DeleteAccountStage.ReauthRequired(
+                                        provider = outcome.provider,
+                                        message = outcome.message,
+                                    ),
+                                    deleteAccountBusy = false,
+                                    deleteAccountError = null,
+                                )
+                            }
+                        }
+                    }
+                }.onFailure { err ->
+                    cloudBackupRepository.recordNonFatal(err)
+                    _uiState.update {
+                        it.copy(
+                            deleteAccountBusy = false,
+                            deleteAccountError = err.message ?: "Unable to verify and delete account right now.",
+                        )
+                    }
                 }
         }
     }
@@ -145,34 +362,86 @@ class SettingsViewModel(
         documentCount: Int,
     ) {
         viewModelScope.launch {
+            _uiState.update { it.copy(isSyncingBackup = true) }
             runCatching {
                 val json = vaultRepository.buildBackupJson()
-                val sync =
-                    cloudBackupRepository
-                        .exportBackupSnapshot(
+                val compact = vaultRepository.buildCompactBackupJson()
+                val prefs = _uiState.value.settings
+                val prefMap =
+                    mapOf(
+                        "themeMode" to prefs.themeMode.name,
+                        "dateFormat" to prefs.dateFormatPreset.name,
+                        "useDynamicColor" to prefs.useDynamicColor,
+                        "embedAuditChecksum" to prefs.embedAuditChecksumOnExport,
+                    )
+                cloudBackupRepository
+                    .exportBackupSnapshot(
+                        CloudBackupSnapshotRequest(
                             authState = _uiState.value.accountState,
                             payloadJson = json,
+                            compactPayloadJson = compact,
                             profileCount = profileCount,
                             documentCount = documentCount,
-                        ).getOrThrow()
-                json to sync
-            }.onSuccess { (json, sync) ->
+                            preferenceMap = prefMap,
+                        ),
+                    ).getOrThrow()
+            }.onSuccess { sync ->
                 runCatching { accountAuthRepository.recordBackupSync(sync.summary) }
                 _uiState.update {
                     it.copy(
-                        backupJsonPreview = json,
+                        isSyncingBackup = false,
+                        backupSummaryDialog =
+                        BackupExportDialogInfo(
+                            summary = sync.summary,
+                            destinationLabel = sync.destinationLabel,
+                            syncedAtMs = sync.syncedAtMs,
+                            profileCount = profileCount,
+                            documentCount = documentCount,
+                        ),
                         statusMessage = "${sync.summary} • ${sync.destinationLabel}",
                     )
                 }
             }.onFailure { err ->
                 cloudBackupRepository.recordNonFatal(err)
-                _uiState.update { it.copy(statusMessage = err.message ?: "Backup failed") }
+                _uiState.update {
+                    it.copy(
+                        isSyncingBackup = false,
+                        statusMessage = err.message ?: "Backup could not be completed",
+                    )
+                }
             }
         }
     }
 
     fun dismissBackupPreview() {
-        _uiState.update { it.copy(backupJsonPreview = null) }
+        _uiState.update { it.copy(backupSummaryDialog = null) }
+    }
+
+    fun requestClearCacheConfirm(show: Boolean) {
+        _uiState.update { it.copy(showClearCacheConfirm = show) }
+    }
+
+    fun confirmClearCache() {
+        viewModelScope.launch {
+            val cleared = runCatching { onClearCache() }.getOrDefault(0)
+            val msg =
+                if (cleared > 0) {
+                    "Cleared temporary scan cache ($cleared item(s))"
+                } else {
+                    "Temporary cache is already clean"
+                }
+            _uiState.update {
+                it.copy(showClearCacheConfirm = false, statusMessage = msg)
+            }
+        }
+    }
+
+    fun openLegalDocument(doc: SettingsLegalDocument?) {
+        _uiState.update { it.copy(activeLegalDocument = doc) }
+    }
+
+    fun reportStatus(message: String) {
+        _uiState.update { it.copy(statusMessage = message) }
     }
 
     fun clearStatusMessage() {

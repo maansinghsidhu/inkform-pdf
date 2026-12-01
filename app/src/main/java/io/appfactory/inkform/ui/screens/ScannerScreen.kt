@@ -20,6 +20,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -35,13 +36,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -70,6 +71,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
@@ -78,6 +80,8 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import io.appfactory.inkform.data.vision.PaperBitmapDecoder
@@ -111,18 +115,8 @@ fun ScannerScreen(
     onCaptureError: (String) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
-    val context = LocalContext.current
     var showDemoBench by rememberSaveable { mutableStateOf(false) }
-    var hasCameraPermission by remember {
-        mutableStateOf(
-            ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
-                PackageManager.PERMISSION_GRANTED,
-        )
-    }
-    val permissionLauncher =
-        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            hasCameraPermission = granted
-        }
+    val (hasCameraPermission, requestCameraPermission) = rememberCameraPermissionState()
 
     val previewBmp = deskState.scannedPreviewBitmap
     val stage =
@@ -177,10 +171,39 @@ fun ScannerScreen(
                 onOpenDemoForm = onOpenDemoForm,
                 onCaptureError = onCaptureError,
                 onOpenBench = { showDemoBench = true },
-                onRequestCamera = { permissionLauncher.launch(Manifest.permission.CAMERA) },
+                onRequestCamera = requestCameraPermission,
             )
         }
     }
+}
+
+@Composable
+private fun rememberCameraPermissionState(): Pair<Boolean, () -> Unit> {
+    val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
+    var hasCameraPermission by remember {
+        mutableStateOf(
+            ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
+                PackageManager.PERMISSION_GRANTED,
+        )
+    }
+    DisposableEffect(lifecycleOwner, context) {
+        val observer =
+            LifecycleEventObserver { _, event ->
+                if (event == Lifecycle.Event.ON_RESUME) {
+                    hasCameraPermission =
+                        ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
+                            PackageManager.PERMISSION_GRANTED
+                }
+            }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+    val permissionLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            hasCameraPermission = granted
+        }
+    return hasCameraPermission to { permissionLauncher.launch(Manifest.permission.CAMERA) }
 }
 
 @Composable
@@ -207,6 +230,7 @@ private fun ScannerStageContent(
                     bitmap = previewBmp,
                     cleanupMode = deskState.selectedCleanupMode,
                     isProcessing = deskState.isProcessingScan,
+                    onSelectCleanupMode = onSetCleanupMode,
                     onConfirm = onConfirmScan,
                     onDiscard = onDiscardScan,
                     modifier = Modifier.fillMaxSize(),
@@ -317,15 +341,7 @@ private fun CameraCaptureView(
     }
 
     DisposableEffect(lifecycleOwner) {
-        val mainExecutor = ContextCompat.getMainExecutor(context)
-        val providerFuture = ProcessCameraProvider.getInstance(context)
-        onDispose {
-            captureExecutor.shutdown()
-            providerFuture.addListener(
-                { runCatching { providerFuture.get().unbindAll() } },
-                mainExecutor,
-            )
-        }
+        onDispose { captureExecutor.shutdown() }
     }
 }
 
@@ -339,9 +355,21 @@ private fun CameraPreviewSurface(
     modifier: Modifier = Modifier,
 ) {
     var boundCamera by remember { mutableStateOf<Camera?>(null) }
+    var boundProvider by remember { mutableStateOf<ProcessCameraProvider?>(null) }
+    var boundPreview by remember { mutableStateOf<Preview?>(null) }
 
     LaunchedEffect(torchEnabled, boundCamera) {
         runCatching { boundCamera?.cameraControl?.enableTorch(torchEnabled) }
+    }
+
+    DisposableEffect(lifecycleOwner, imageCapture) {
+        onDispose {
+            val provider = boundProvider
+            val useCases = listOfNotNull(boundPreview, imageCapture).toTypedArray()
+            if (provider != null && useCases.isNotEmpty()) {
+                runCatching { provider.unbind(*useCases) }
+            }
+        }
     }
 
     Box(modifier = modifier) {
@@ -349,26 +377,16 @@ private fun CameraPreviewSurface(
             modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp)),
             factory = { ctx ->
                 val previewView = PreviewView(ctx)
-                val providerFuture = ProcessCameraProvider.getInstance(ctx)
-                providerFuture.addListener(
-                    {
-                        runCatching {
-                            val provider = providerFuture.get()
-                            val preview =
-                                Preview.Builder().build().also {
-                                    it.surfaceProvider = previewView.surfaceProvider
-                                }
-                            provider.unbindAll()
-                            boundCamera =
-                                provider.bindToLifecycle(
-                                    lifecycleOwner,
-                                    CameraSelector.DEFAULT_BACK_CAMERA,
-                                    preview,
-                                    imageCapture,
-                                )
-                        }
+                bindCameraPreview(
+                    ctx = ctx,
+                    previewView = previewView,
+                    lifecycleOwner = lifecycleOwner,
+                    imageCapture = imageCapture,
+                    onBound = { provider, preview, camera ->
+                        boundProvider = provider
+                        boundPreview = preview
+                        boundCamera = camera
                     },
-                    ContextCompat.getMainExecutor(ctx),
                 )
                 previewView
             },
@@ -386,17 +404,16 @@ private fun CameraPreviewSurface(
         )
         IconButton(
             onClick = onToggleTorch,
-            modifier = Modifier.align(Alignment.TopEnd).padding(12.dp),
+            modifier =
+            Modifier
+                .align(Alignment.TopEnd)
+                .padding(12.dp)
+                .background(color = Color.Black.copy(alpha = 0.55f), shape = CircleShape),
         ) {
             Icon(
                 imageVector = Icons.Outlined.FlashOn,
-                contentDescription = "Toggle flash torch",
-                tint =
-                if (torchEnabled) {
-                    MaterialTheme.colorScheme.tertiary
-                } else {
-                    MaterialTheme.colorScheme.onPrimary
-                },
+                contentDescription = if (torchEnabled) "Turn flash off" else "Turn flash on",
+                tint = if (torchEnabled) Color(0xFFFFD54F) else Color.White,
             )
         }
         if (isProcessing) {
@@ -456,6 +473,7 @@ private fun CleanedScanPreviewCard(
     bitmap: Bitmap,
     cleanupMode: PaperCleanupMode,
     isProcessing: Boolean,
+    onSelectCleanupMode: (PaperCleanupMode) -> Unit,
     onConfirm: (String) -> Unit,
     onDiscard: () -> Unit,
     modifier: Modifier = Modifier,
@@ -471,7 +489,6 @@ private fun CleanedScanPreviewCard(
             modifier =
             Modifier
                 .fillMaxSize()
-                .imePadding()
                 .verticalScroll(rememberScrollState())
                 .padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -480,6 +497,10 @@ private fun CleanedScanPreviewCard(
                 text = "Shadow-Cleaned Preview (${cleanupMode.displayName})",
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.secondary,
+            )
+            CleanupModeSelector(
+                selected = cleanupMode,
+                onSelect = onSelectCleanupMode,
             )
             Image(
                 bitmap = bitmap.asImageBitmap(),
@@ -593,5 +614,39 @@ private fun capturePhotoToBitmap(
                 }
             }
         },
+    )
+}
+
+private fun bindCameraPreview(
+    ctx: Context,
+    previewView: PreviewView,
+    lifecycleOwner: LifecycleOwner,
+    imageCapture: ImageCapture,
+    onBound: (ProcessCameraProvider, Preview, Camera) -> Unit,
+) {
+    val providerFuture = ProcessCameraProvider.getInstance(ctx)
+    providerFuture.addListener(
+        {
+            if (lifecycleOwner.lifecycle.currentState == Lifecycle.State.DESTROYED) {
+                return@addListener
+            }
+            runCatching {
+                val provider = providerFuture.get()
+                val preview =
+                    Preview.Builder().build().also {
+                        it.surfaceProvider = previewView.surfaceProvider
+                    }
+                provider.unbind(preview, imageCapture)
+                val camera =
+                    provider.bindToLifecycle(
+                        lifecycleOwner,
+                        CameraSelector.DEFAULT_BACK_CAMERA,
+                        preview,
+                        imageCapture,
+                    )
+                onBound(provider, preview, camera)
+            }
+        },
+        ContextCompat.getMainExecutor(ctx),
     )
 }

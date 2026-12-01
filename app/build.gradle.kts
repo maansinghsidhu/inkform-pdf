@@ -48,7 +48,7 @@ android {
             buildConfigField(
                 "String",
                 "FIREBASE_TENANT_ID",
-                "\"${project.findProperty("FIREBASE_TENANT_ID") ?: ""}\"",
+                "\"${project.findProperty("FIREBASE_TENANT_ID") ?: "inkform-pdf-jpsxt"}\"",
             )
             buildConfigField(
                 "String",
@@ -176,7 +176,7 @@ dependencies {
 
     // Strict flavor isolation:
     // foss = 100% open-source Apache-2.0 Tesseract 5 OCR + pure Kotlin geometry detector (zero Google blobs)
-    // play = Google ML Kit Text Recognition v2 + Credential Manager + Google ID + Firebase Auth/Config/Crashlytics
+    // play = Google ML Kit Text Recognition v2 + Credential Manager + Google ID + Firebase Auth/Firestore/Config/Crashlytics
     "fossImplementation"(libs.tesseract4android)
     "playImplementation"(libs.mlkit.text.recognition)
     "playImplementation"(libs.androidx.credentials)
@@ -184,6 +184,7 @@ dependencies {
     "playImplementation"(libs.google.identity.googleid)
     "playImplementation"(platform(libs.firebase.bom))
     "playImplementation"(libs.firebase.auth)
+    "playImplementation"(libs.firebase.firestore)
     "playImplementation"(libs.firebase.config)
     "playImplementation"(libs.firebase.crashlytics)
     "playImplementation"(libs.kotlinx.coroutines.play.services)
@@ -200,7 +201,11 @@ dependencies {
     testImplementation(libs.androidx.compose.ui.test.junit4)
 }
 
-if (file("src/play/google-services.json").exists()) {
+val requestedPlayTask =
+    gradle.startParameter.taskNames.isEmpty() ||
+        gradle.startParameter.taskNames.any { it.contains("play", ignoreCase = true) }
+
+if (file("src/play/google-services.json").exists() && requestedPlayTask) {
     apply(plugin = "com.google.gms.google-services")
     tasks.configureEach {
         if (name.contains("Foss", ignoreCase = true) && name.contains("GoogleServices", ignoreCase = true)) {

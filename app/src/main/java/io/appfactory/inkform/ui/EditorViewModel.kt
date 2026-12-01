@@ -287,6 +287,7 @@ class EditorViewModel(
             is EditorAction.DismissDetectedSheet -> _uiState.update { it.copy(showDetectedFieldsSheet = false) }
             is EditorAction.ExportFlattenedPdf -> exportPdf(action.includeAuditFooter)
             is EditorAction.DismissExportDialog -> _uiState.update { it.copy(lastExportInfo = null) }
+            is EditorAction.ReportStatus -> _uiState.update { it.copy(statusMessage = action.message) }
             is EditorAction.ClearStatus -> _uiState.update { it.copy(statusMessage = null) }
             else -> Unit
         }
@@ -409,10 +410,14 @@ private fun FormAnnotation.toPendingPlacement(): PendingTextPlacement = PendingT
 private fun FormAnnotation.movedBy(
     dxNorm: Float,
     dyNorm: Float,
-): FormAnnotation = copy(
-    xNorm = (xNorm.finiteOr(0.1f) + dxNorm.finiteOr(0f)).coerceIn(0.02f, 0.90f),
-    yNorm = (yNorm.finiteOr(0.1f) + dyNorm.finiteOr(0f)).coerceIn(0.02f, 0.92f),
-)
+): FormAnnotation {
+    val maxX = (1f - widthNorm.finiteOr(0.1f)).coerceIn(0.02f, 0.96f)
+    val maxY = (1f - heightNorm.finiteOr(0.05f)).coerceIn(0.02f, 0.96f)
+    return copy(
+        xNorm = (xNorm.finiteOr(0.1f) + dxNorm.finiteOr(0f)).coerceIn(0.02f, maxX),
+        yNorm = (yNorm.finiteOr(0.1f) + dyNorm.finiteOr(0f)).coerceIn(0.02f, maxY),
+    )
+}
 
 private fun buildCommittedText(
     pending: PendingTextPlacement?,

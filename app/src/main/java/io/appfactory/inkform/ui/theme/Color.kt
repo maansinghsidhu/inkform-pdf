@@ -37,6 +37,21 @@ fun highContrastBrassInk(): Color = if (MaterialTheme.colorScheme.background.lum
     BrassInkTextLight
 }
 
+@Composable
+fun adaptInkColorForSurface(argbHex: Long): Color {
+    val isDarkBg = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    return when {
+        !isDarkBg && argbHex == 0xFFB5832AL -> BrassInkTextLight
+        !isDarkBg -> Color(argbHex)
+        argbHex == 0xFF1D3557L -> LuminousPrussianPrimary
+        argbHex == 0xFF161B22L -> IvoryInkOnSurface
+        argbHex == 0xFF8B1E24L -> DarkCrimsonError
+        argbHex == 0xFFB5832AL -> WarmLampBrassTertiary
+        argbHex == 0xFF2B5B4EL -> LuminousVerdigrisSecondary
+        else -> Color(argbHex)
+    }
+}
+
 val WaxSealError = Color(0xFFB42318)
 val WaxSealOnError = Color(0xFFFFFFFF)
 val WaxSealErrorContainer = Color(0xFFFEE4E2)

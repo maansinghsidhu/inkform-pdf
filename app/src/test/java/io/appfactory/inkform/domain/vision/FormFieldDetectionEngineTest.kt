@@ -188,6 +188,55 @@ class FormFieldDetectionEngineTest {
         assertEquals(sampleProfile.phone, matchedUnderline.suggestedValue)
     }
 
+    @Test
+    fun detectFields_preservesSideBySideSameTypeFieldsSeparatedHorizontally() {
+        val leftSig =
+            AcroFormFieldHint(
+                pageIndex = 0,
+                fieldName = "Applicant Signature",
+                fieldType = "Sig",
+                leftNorm = 0.08f,
+                topNorm = 0.72f,
+                rightNorm = 0.42f,
+                bottomNorm = 0.78f,
+            )
+        val rightSig =
+            AcroFormFieldHint(
+                pageIndex = 0,
+                fieldName = "Authorized Signature",
+                fieldType = "Sig",
+                leftNorm = 0.54f,
+                topNorm = 0.72f,
+                rightNorm = 0.88f,
+                bottomNorm = 0.78f,
+            )
+
+        val fields =
+            FormFieldDetectionEngine.detectFields(
+                FieldDetectionRequest(
+                    pageIndex = 0,
+                    ocrObservation =
+                    OcrPageObservation(
+                        pageIndex = 0,
+                        engineName = "TestVision",
+                        rawText = "",
+                        boxes = emptyList(),
+                        confidence = 0.95f,
+                    ),
+                    geometricCandidates = emptyList(),
+                    acroFormHints = listOf(leftSig, rightSig),
+                    profile = sampleProfile,
+                    todayDateFormatted = "11/29/2026",
+                ),
+            )
+
+        assertEquals(2, fields.size)
+        assertEquals(2, fields.count { it.semanticKey == ProfileFieldKey.SIGNATURE })
+        assertEquals("Applicant Signature", fields[0].labelText)
+        assertEquals("Authorized Signature", fields[1].labelText)
+        assertTrue(fields[1].leftNorm - fields[0].leftNorm >= 0.15f)
+    }
+
     private fun extraOcrBoxes(): List<OcrTextBox> = listOf(
         OcrTextBox(
             text = "Employer",

@@ -25,7 +25,6 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
@@ -67,9 +66,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
@@ -78,6 +80,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -120,7 +124,7 @@ fun EditorScreen(
 ) {
     val doc = editorState.activeDocument ?: return
     val haptics = LocalHapticFeedback.current
-    var selectedAnnotationId by remember(doc.id, editorState.currentPageIndex) { mutableStateOf<String?>(null) }
+    var selectedAnnotationId by rememberSaveable(doc.id, editorState.currentPageIndex) { mutableStateOf<String?>(null) }
     val selectedAnnotation =
         editorState.activeAnnotations.firstOrNull {
             it.id == selectedAnnotationId && it.pageIndex == editorState.currentPageIndex
@@ -204,6 +208,7 @@ private fun EditorCanvasViewport(
     Box(
         modifier =
         modifier
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
             .verticalScroll(rememberScrollState())
             .horizontalScroll(rememberScrollState())
             .padding(14.dp),
@@ -460,12 +465,14 @@ private fun AnnotationOverlayItem(
             animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
         )
     }
+    val currentOnMove by rememberUpdatedState(onMove)
+    var dragOffset by remember(annotation.id) { mutableStateOf(Offset.Zero) }
     val safeXNorm = if (annotation.xNorm.isFinite()) annotation.xNorm else 0f
     val safeYNorm = if (annotation.yNorm.isFinite()) annotation.yNorm else 0f
-    val xPx = (safeXNorm * pageWpx).roundToInt()
-    val yPx = (safeYNorm * pageHpx).roundToInt()
-    val widthDp = with(LocalDensity.current) { (annotation.widthNorm * pageWpx).toDp() }.coerceAtLeast(36.dp)
-    val heightDp = with(LocalDensity.current) { (annotation.heightNorm * pageHpx).toDp() }.coerceAtLeast(32.dp)
+    val xPx = (safeXNorm * pageWpx + dragOffset.x).roundToInt()
+    val yPx = (safeYNorm * pageHpx + dragOffset.y).roundToInt()
+    val widthDp = with(LocalDensity.current) { (annotation.widthNorm * pageWpx).toDp() }.coerceAtLeast(48.dp)
+    val heightDp = with(LocalDensity.current) { (annotation.heightNorm * pageHpx).toDp() }.coerceAtLeast(48.dp)
     val inkColor = Color(annotation.inkColorHex)
     val borderColor by animateColorAsState(
         targetValue =
@@ -481,8 +488,9 @@ private fun AnnotationOverlayItem(
         modifier =
         Modifier
             .offset { IntOffset(xPx, yPx) }
-            .sizeIn(minWidth = 36.dp, minHeight = 32.dp)
+            .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
             .size(width = widthDp, height = heightDp)
+            .semantics { contentDescription = annotationSemanticLabel(annotation) }
             .graphicsLayer {
                 scaleX = scaleAnim.value
                 scaleY = scaleAnim.value
@@ -499,10 +507,20 @@ private fun AnnotationOverlayItem(
                 shape = RoundedCornerShape(4.dp),
             )
             .pointerInput(annotation.id) {
-                detectDragGestures { change, dragAmount ->
-                    change.consume()
-                    onMove(dragAmount.x, dragAmount.y)
-                }
+                detectDragGestures(
+                    onDragEnd = {
+                        val pending = dragOffset
+                        if (pending != Offset.Zero) {
+                            currentOnMove(pending.x, pending.y)
+                        }
+                        dragOffset = Offset.Zero
+                    },
+                    onDragCancel = { dragOffset = Offset.Zero },
+                    onDrag = { change, dragAmount ->
+                        change.consume()
+                        dragOffset += dragAmount
+                    },
+                )
             }
             .clickable(onClick = onTap),
     ) {
@@ -530,12 +548,16 @@ private fun EditorSelectionActionBar(
         tonalElevation = 2.dp,
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
+            modifier =
+            Modifier
+                .fillMaxWidth()
+                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+                .padding(horizontal = 12.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
-                text = annotation.text.ifBlank { annotation.type.name }.take(28),
+                text = annotation.text.ifBlank { annotation.type.displayLabel() }.take(28),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                 maxLines = 1,
@@ -552,7 +574,7 @@ private fun EditorSelectionActionBar(
             TextButton(onClick = onDelete) {
                 Icon(
                     Icons.Outlined.DeleteOutline,
-                    contentDescription = "Remove annotation",
+                    contentDescription = null,
                     tint = MaterialTheme.colorScheme.error,
                     modifier = Modifier.size(16.dp),
                 )
@@ -577,7 +599,11 @@ private fun EditorUndoDeleteBar(
         tonalElevation = 3.dp,
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 4.dp),
+            modifier =
+            Modifier
+                .fillMaxWidth()
+                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+                .padding(horizontal = 14.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
@@ -686,7 +712,6 @@ private fun EditorToolDock(
                 .windowInsetsPadding(
                     WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal),
                 )
-                .imePadding()
                 .horizontalScroll(rememberScrollState())
                 .padding(horizontal = 12.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -729,3 +754,18 @@ private fun EditorToolDock(
 
 private val Icons.Outlined.EditNoteCompat
     get() = Icons.Outlined.Draw
+
+private fun FieldAnnotationType.displayLabel(): String =
+    when (this) {
+        FieldAnnotationType.TEXT -> "Text field"
+        FieldAnnotationType.CHECKMARK -> "Checkmark"
+        FieldAnnotationType.CROSS -> "Cross mark"
+        FieldAnnotationType.DATE -> "Date field"
+        FieldAnnotationType.SIGNATURE -> "Signature"
+        FieldAnnotationType.INITIALS -> "Initials"
+        FieldAnnotationType.STAMP -> "Company stamp"
+    }
+
+private fun annotationSemanticLabel(annotation: FormAnnotation): String =
+    annotation.text.trim().takeIf { it.isNotEmpty() }?.let { "${annotation.type.displayLabel()}: $it" }
+        ?: annotation.type.displayLabel()

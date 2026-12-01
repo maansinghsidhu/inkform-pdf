@@ -1,12 +1,10 @@
 package io.appfactory.inkform.platform
 
 import android.content.Context
-import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.preferencesDataStore
 import io.appfactory.inkform.BuildConfig
+import io.appfactory.inkform.data.prefs.createInkFormDataStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -15,20 +13,18 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-
-private val Context.entitlementDataStore by preferencesDataStore(
-    name = "entitlements",
-    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
-)
+import java.io.File
 
 /**
  * Local DataStore-backed EntitlementRepository for pre-Play-Console builds and FOSS builds.
  * Lets users and QA toggle between FREE and PRO_PREVIEW at runtime with zero billing dependency.
  */
 class LocalPreviewEntitlementRepository(
-    private val context: Context,
+    context: Context,
     scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
+    storageDir: File? = null,
 ) : EntitlementRepository {
+    private val dataStore = createInkFormDataStore(context, "entitlements", scope, storageDir)
     private val tierKey = stringPreferencesKey("preview_tier")
     private val _tier = MutableStateFlow(AppTier.FREE)
     private val _source = MutableStateFlow(EntitlementSource.DEFAULT_FREE)
@@ -41,14 +37,14 @@ class LocalPreviewEntitlementRepository(
 
     override suspend fun setPreviewTier(tier: AppTier) {
         refreshJob.cancel()
-        context.entitlementDataStore.edit { prefs ->
+        dataStore.edit { prefs ->
             prefs[tierKey] = tier.name
         }
         applyTier(tier)
     }
 
     override suspend fun refreshEntitlements() {
-        val saved = runCatching { context.entitlementDataStore.data.first()[tierKey] }.getOrNull()
+        val saved = runCatching { dataStore.data.first()[tierKey] }.getOrNull()
         val parsed = runCatching { AppTier.valueOf(saved ?: AppTier.FREE.name) }.getOrDefault(AppTier.FREE)
         applyTier(parsed)
     }

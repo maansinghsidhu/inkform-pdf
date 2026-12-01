@@ -1,9 +1,15 @@
 package io.appfactory.inkform.ui.screens
 
-import android.app.Activity
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -11,19 +17,35 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.CloudUpload
-import androidx.compose.material3.AlertDialog
+import androidx.compose.material.icons.outlined.DeleteForever
+import androidx.compose.material.icons.outlined.DeleteSweep
+import androidx.compose.material.icons.outlined.ExpandLess
+import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material.icons.outlined.Feedback
+import androidx.compose.material.icons.outlined.Gavel
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.PrivacyTip
+import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -32,161 +54,126 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.inkform.BuildConfig
 import io.appfactory.inkform.data.prefs.DateFormatPreset
 import io.appfactory.inkform.data.prefs.ThemeMode
 import io.appfactory.inkform.domain.model.InkColorPreset
 import io.appfactory.inkform.platform.AccountState
 import io.appfactory.inkform.platform.AppTier
 import io.appfactory.inkform.platform.DistributionInfo
+import io.appfactory.inkform.ui.SettingsLegalDocument
 import io.appfactory.inkform.ui.SettingsPreferenceAction
 import io.appfactory.inkform.ui.SettingsUiState
 import io.appfactory.inkform.ui.components.InkColorSwatchButton
 import io.appfactory.inkform.ui.theme.TabularSpecTextStyle
 import io.appfactory.inkform.ui.theme.highContrastBrassInk
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 
 @Composable
 fun SettingsScreen(
     settingsState: SettingsUiState,
     ocrEngineDisplayName: String,
+    onOpenAuthScreen: () -> Unit,
+    onOpenSubscriptionScreen: () -> Unit,
     onToggleProPreview: (Boolean) -> Unit,
-    onOpenProSheet: () -> Unit,
     onPreferenceAction: (SettingsPreferenceAction) -> Unit,
-    onSignIn: (Activity?) -> Unit,
-    onSignOut: () -> Unit,
+    onRequestLogout: () -> Unit,
+    onStartDeleteAccount: () -> Unit,
     onExportBackup: () -> Unit,
-    onDismissBackupPreview: () -> Unit,
+    onRequestClearCache: () -> Unit,
+    onOpenLegal: (SettingsLegalDocument) -> Unit,
+    onReportStatus: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val context = LocalContext.current
+
     LazyColumn(
         modifier = modifier.fillMaxSize().testTag("settings_list"),
         contentPadding = PaddingValues(horizontal = 18.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         item {
-            Text("Desk Settings", style = MaterialTheme.typography.headlineMedium)
+            Text("Settings", style = MaterialTheme.typography.headlineMedium)
             Text(
-                text = "Channel: ${DistributionInfo.CHANNEL}",
-                style = MaterialTheme.typography.labelMedium,
+                text = "Private, offline-first PDF desk preferences",
+                style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         item {
-            TierSwitchCard(
+            AccountAndSyncSection(
                 settingsState = settingsState,
-                onToggleProPreview = onToggleProPreview,
-                onOpenProSheet = onOpenProSheet,
-            )
-        }
-        item {
-            AccountAndBackupCard(
-                settingsState = settingsState,
-                onSignIn = onSignIn,
-                onSignOut = onSignOut,
+                onOpenAuthScreen = onOpenAuthScreen,
+                onRequestLogout = onRequestLogout,
+                onStartDeleteAccount = onStartDeleteAccount,
                 onExportBackup = onExportBackup,
             )
         }
         item {
-            AppearanceAndInkCard(
-                settingsState = settingsState,
-                onPreferenceAction = onPreferenceAction,
+            SubscriptionSummaryCard(
+                tier = settingsState.tier,
+                onOpenSubscription = onOpenSubscriptionScreen,
             )
         }
         item {
-            SecurityAndEngineCard(
+            AppPreferencesCard(
                 settingsState = settingsState,
                 ocrEngineDisplayName = ocrEngineDisplayName,
                 onPreferenceAction = onPreferenceAction,
             )
         }
+        item {
+            DataAndPrivacyCard(
+                supportsCloudBackup = settingsState.authCapabilities.supportsCloudAuth,
+                onExportBackup = onExportBackup,
+                onRequestClearCache = onRequestClearCache,
+                onOpenLegal = onOpenLegal,
+            )
+        }
+        item {
+            AboutAndGrowthCard(
+                onRateApp = { launchPlayListing(context, onReportStatus) },
+                onShareApp = { shareInkFormApp(context, onReportStatus) },
+                onSendFeedback = { sendFeedbackEmail(context, onReportStatus) },
+                onOpenLicenses = { onOpenLegal(SettingsLegalDocument.OPEN_SOURCE_LICENSES) },
+            )
+        }
+        item {
+            DeveloperPreviewSection(
+                tier = settingsState.tier,
+                onToggleProPreview = onToggleProPreview,
+            )
+        }
         item { Spacer(modifier = Modifier.height(16.dp)) }
     }
-
-    settingsState.backupJsonPreview?.let { json ->
-        AlertDialog(
-            onDismissRequest = onDismissBackupPreview,
-            title = { Text("Backup Snapshot Exported", style = MaterialTheme.typography.headlineSmall) },
-            text = {
-                Text(
-                    text = json.take(650) + if (json.length > 650) "\n…" else "",
-                    style = MaterialTheme.typography.labelSmall,
-                )
-            },
-            confirmButton = {
-                TextButton(onClick = onDismissBackupPreview) { Text("Done") }
-            },
-        )
-    }
 }
 
 @Composable
-private fun TierSwitchCard(
+private fun AccountAndSyncSection(
     settingsState: SettingsUiState,
-    onToggleProPreview: (Boolean) -> Unit,
-    onOpenProSheet: () -> Unit,
-) {
-    val isPro = settingsState.tier == AppTier.PRO
-    val haptics = LocalHapticFeedback.current
-    Surface(
-        shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.65f),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.4f)),
-    ) {
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.AutoAwesome,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.tertiary,
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = "Free \u2194 Pro Preview",
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onTertiaryContainer,
-                    )
-                    Text(
-                        text = "Active: ${settingsState.tier.name} (${settingsState.entitlementSource.name})",
-                        style = TabularSpecTextStyle.copy(fontSize = MaterialTheme.typography.labelSmall.fontSize),
-                        color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.85f),
-                    )
-                }
-                Switch(
-                    checked = isPro,
-                    onCheckedChange = {
-                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                        onToggleProPreview(it)
-                    },
-                )
-            }
-            OutlinedButton(onClick = onOpenProSheet, modifier = Modifier.fillMaxWidth()) {
-                Text("Inspect Pro Vision Features")
-            }
-        }
-    }
-}
-
-@Composable
-private fun AccountAndBackupCard(
-    settingsState: SettingsUiState,
-    onSignIn: (Activity?) -> Unit,
-    onSignOut: () -> Unit,
+    onOpenAuthScreen: () -> Unit,
+    onRequestLogout: () -> Unit,
+    onStartDeleteAccount: () -> Unit,
     onExportBackup: () -> Unit,
 ) {
-    val activity = LocalContext.current as? Activity
     val caps = settingsState.authCapabilities
     val account = settingsState.accountState
 
@@ -204,12 +191,7 @@ private fun AccountAndBackupCard(
                 Spacer(modifier = Modifier.width(8.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text =
-                        if (caps.supportsGoogleSignIn) {
-                            "Optional Google Sign-In & Sync"
-                        } else {
-                            "Optional Local Profile & Backup"
-                        },
+                        text = if (caps.supportsCloudAuth) "Account & Cloud Sync" else "Offline Device Vault",
                         style = MaterialTheme.typography.titleMedium,
                     )
                     Text(
@@ -219,43 +201,78 @@ private fun AccountAndBackupCard(
                     )
                 }
             }
+
+            if (!caps.supportsCloudAuth) {
+                Text(
+                    text = caps.modeDescription,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Button(
+                    onClick = onExportBackup,
+                    enabled = !settingsState.isSyncingBackup,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                ) {
+                    Icon(Icons.Outlined.CloudUpload, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text("Export Device Backup", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+            } else {
+                CloudAccountCardContent(
+                    account = account,
+                    description = caps.modeDescription,
+                    isSyncing = settingsState.isSyncingBackup,
+                    onOpenAuthScreen = onOpenAuthScreen,
+                    onExportBackup = onExportBackup,
+                    onRequestLogout = onRequestLogout,
+                    onStartDeleteAccount = onStartDeleteAccount,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun CloudAccountCardContent(
+    account: AccountState,
+    description: String,
+    isSyncing: Boolean,
+    onOpenAuthScreen: () -> Unit,
+    onExportBackup: () -> Unit,
+    onRequestLogout: () -> Unit,
+    onStartDeleteAccount: () -> Unit,
+) {
+    when (account) {
+        AccountState.SignedOut -> {
             Text(
-                text = caps.modeDescription,
+                text = description,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-
-            when (account) {
-                is AccountState.SignedOut -> {
-                    Button(onClick = { onSignIn(activity) }, modifier = Modifier.fillMaxWidth()) {
-                        Text(
-                            if (caps.supportsGoogleSignIn) {
-                                "Sign in with Google (Optional)"
-                            } else {
-                                "Activate Local Desk Profile"
-                            },
-                        )
-                    }
-                }
-                is AccountState.SigningIn -> {
-                    OutlinedButton(onClick = {}, enabled = false, modifier = Modifier.fillMaxWidth()) {
-                        Text("Connecting…")
-                    }
-                }
-                is AccountState.SignedIn -> {
-                    SignedInAccountPanel(
-                        account = account,
-                        onSignOut = onSignOut,
-                        onExportBackup = onExportBackup,
-                    )
-                }
+            Button(
+                onClick = onOpenAuthScreen,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("settings_open_auth_btn"),
+            ) {
+                Text("Sign In / Create Account", maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-
-            if (account !is AccountState.SignedIn) {
-                OutlinedButton(onClick = onExportBackup, modifier = Modifier.fillMaxWidth()) {
-                    Text("Export Local JSON Backup")
-                }
+        }
+        AccountState.SigningIn -> {
+            OutlinedButton(
+                onClick = {},
+                enabled = false,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            ) {
+                Text("Connecting…")
             }
+        }
+        is AccountState.SignedIn -> {
+            SignedInAccountPanel(
+                account = account,
+                isSyncing = isSyncing,
+                onExportBackup = onExportBackup,
+                onRequestLogout = onRequestLogout,
+                onStartDeleteAccount = onStartDeleteAccount,
+            )
         }
     }
 }
@@ -263,49 +280,201 @@ private fun AccountAndBackupCard(
 @Composable
 private fun SignedInAccountPanel(
     account: AccountState.SignedIn,
-    onSignOut: () -> Unit,
+    isSyncing: Boolean,
     onExportBackup: () -> Unit,
+    onRequestLogout: () -> Unit,
+    onStartDeleteAccount: () -> Unit,
 ) {
+    SignedInProfileBanner(account = account)
+    SignedInActionRow(
+        isSyncing = isSyncing,
+        onRequestLogout = onRequestLogout,
+        onExportBackup = onExportBackup,
+    )
+    TextButton(
+        onClick = onStartDeleteAccount,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("settings_delete_account_btn"),
+    ) {
+        Icon(
+            imageVector = Icons.Outlined.DeleteForever,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.error,
+            modifier = Modifier.size(18.dp),
+        )
+        Spacer(modifier = Modifier.width(6.dp))
+        Text(
+            text = "Delete Account",
+            color = MaterialTheme.colorScheme.error,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+@Composable
+private fun SignedInProfileBanner(account: AccountState.SignedIn) {
+    val initials =
+        account.displayName
+            .split(" ")
+            .filter { it.isNotBlank() }
+            .take(2)
+            .joinToString("") { it.first().uppercase() }
+            .ifBlank { "IN" }
+
     Surface(
         shape = RoundedCornerShape(12.dp),
-        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
+        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
     ) {
-        Column(
+        Row(
             modifier = Modifier.fillMaxWidth().padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(account.displayName, style = MaterialTheme.typography.titleSmall)
-            Text(
-                text = "${account.email} • ${account.provider}",
-                style = MaterialTheme.typography.bodySmall,
-            )
-            account.lastBackupSummary?.let { summary ->
+            Box(
+                modifier =
+                Modifier
+                    .size(42.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.primary),
+                contentAlignment = Alignment.Center,
+            ) {
                 Text(
-                    text = summary,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.secondary,
+                    text = initials,
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onPrimary,
                 )
             }
-        }
-    }
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        OutlinedButton(onClick = onSignOut, modifier = Modifier.weight(1f)) {
-            Text("Sign Out")
-        }
-        Button(onClick = onExportBackup, modifier = Modifier.weight(1.3f)) {
-            Icon(Icons.Outlined.CloudUpload, contentDescription = null, modifier = Modifier.size(16.dp))
-            Spacer(modifier = Modifier.width(6.dp))
-            Text("Backup Now")
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    text = account.displayName,
+                    style = MaterialTheme.typography.titleSmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text = "${account.email} • ${account.provider}",
+                    style = MaterialTheme.typography.bodySmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                val syncTimeLabel =
+                    account.lastBackupAtMs?.let { ts ->
+                        val fmt =
+                            Instant
+                                .ofEpochMilli(ts)
+                                .atZone(ZoneId.systemDefault())
+                                .format(DateTimeFormatter.ofPattern("MMM d, HH:mm"))
+                        "Synced $fmt"
+                    } ?: "Ready to sync"
+                Text(
+                    text = account.lastBackupSummary?.let { "$syncTimeLabel • $it" } ?: syncTimeLabel,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.secondary,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
     }
 }
 
 @Composable
-private fun AppearanceAndInkCard(
+private fun SignedInActionRow(
+    isSyncing: Boolean,
+    onRequestLogout: () -> Unit,
+    onExportBackup: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        OutlinedButton(
+            onClick = onRequestLogout,
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("settings_logout_btn"),
+        ) {
+            Text("Log Out", maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        Button(
+            onClick = onExportBackup,
+            enabled = !isSyncing,
+            modifier = Modifier.weight(1.3f).heightIn(min = 48.dp).testTag("settings_sync_now_btn"),
+        ) {
+            if (isSyncing) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(16.dp),
+                    strokeWidth = 2.dp,
+                    color = MaterialTheme.colorScheme.onPrimary,
+                )
+            } else {
+                Icon(Icons.Outlined.CloudUpload, contentDescription = null, modifier = Modifier.size(16.dp))
+            }
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(if (isSyncing) "Syncing…" else "Sync Now", maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+    }
+}
+
+@Composable
+private fun SubscriptionSummaryCard(
+    tier: AppTier,
+    onOpenSubscription: () -> Unit,
+) {
+    val isPro = tier == AppTier.PRO
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.55f),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.4f)),
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.AutoAwesome,
+                    contentDescription = null,
+                    tint = highContrastBrassInk(),
+                )
+                Spacer(modifier = Modifier.width(10.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = if (isPro) "InkForm Pro Vision" else "InkForm Free Plan",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onTertiaryContainer,
+                    )
+                    Text(
+                        text =
+                        if (isPro) {
+                            "Auto-Field Vision, Batch Packets & Biometric Vault unlocked"
+                        } else {
+                            "Upgrade for AI field detection, unlimited profiles & audit seals"
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.85f),
+                    )
+                }
+            }
+            OutlinedButton(
+                onClick = onOpenSubscription,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("settings_open_subscription_btn"),
+            ) {
+                Text(
+                    text = if (isPro) "Manage Plan" else "View Plans & Compare Features",
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun AppPreferencesCard(
     settingsState: SettingsUiState,
+    ocrEngineDisplayName: String,
     onPreferenceAction: (SettingsPreferenceAction) -> Unit,
 ) {
     Surface(
@@ -317,7 +486,7 @@ private fun AppearanceAndInkCard(
             modifier = Modifier.fillMaxWidth().padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("Appearance & Fountain Ink", style = MaterialTheme.typography.titleMedium)
+            Text("App Preferences", style = MaterialTheme.typography.titleMedium)
             Row(
                 modifier = Modifier.horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -326,30 +495,22 @@ private fun AppearanceAndInkCard(
                     FilterChip(
                         selected = settingsState.themeMode == mode,
                         onClick = { onPreferenceAction(SettingsPreferenceAction.SetThemeMode(mode)) },
-                        label = { Text(mode.displayLabel) },
+                        label = { Text(mode.displayLabel, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     )
                 }
             }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text("Material You Dynamic Palette", style = MaterialTheme.typography.bodyMedium)
-                    Text(
-                        text = "Use Android 12+ wallpaper chrome instead of Warm Vellum",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                Switch(
-                    checked = settingsState.settings.useDynamicColor,
-                    onCheckedChange = {
-                        onPreferenceAction(SettingsPreferenceAction.SetDynamicColor(it))
-                    },
-                )
-            }
+            PreferenceSwitchRow(
+                title = "Material You Dynamic Palette",
+                subtitle = "Match system wallpaper palette on Android 12+",
+                checked = settingsState.settings.useDynamicColor,
+                onCheckedChange = { onPreferenceAction(SettingsPreferenceAction.SetDynamicColor(it)) },
+            )
+            PreferenceSwitchRow(
+                title = "Tactile Haptics",
+                subtitle = "Subtle haptic clicks when snapping stamps and marks",
+                checked = settingsState.settings.hapticsEnabled,
+                onCheckedChange = { onPreferenceAction(SettingsPreferenceAction.SetHapticsEnabled(it)) },
+            )
             Text("Default Fountain Ink", style = MaterialTheme.typography.labelLarge)
             DefaultInkSelectorRow(
                 selectedHex = settingsState.settings.defaultInkColorHex,
@@ -364,11 +525,282 @@ private fun AppearanceAndInkCard(
                     FilterChip(
                         selected = settingsState.dateFormatPreset == preset,
                         onClick = { onPreferenceAction(SettingsPreferenceAction.SetDateFormat(preset)) },
-                        label = { Text(preset.sampleLabel) },
+                        label = { Text(preset.sampleLabel, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    )
+                }
+            }
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            PreferenceSwitchRow(
+                title = "Biometric Signature Vault Lock",
+                subtitle = "Require fingerprint or device lock before opening saved seals",
+                checked = settingsState.settings.biometricVaultLockEnabled,
+                onCheckedChange = { onPreferenceAction(SettingsPreferenceAction.SetBiometricVaultLock(it)) },
+                switchModifier = Modifier.testTag("biometric_vault_lock_switch"),
+            )
+            PreferenceSwitchRow(
+                title = "SHA-256 Audit Seal on Export",
+                subtitle = "Embed tamper-evident SHA-256 footer on flattened PDFs (Pro)",
+                checked = settingsState.settings.embedAuditChecksumOnExport,
+                onCheckedChange = { onPreferenceAction(SettingsPreferenceAction.SetAuditChecksum(it)) },
+            )
+            Text(
+                text = "Active On-Device Vision: $ocrEngineDisplayName",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun DataAndPrivacyCard(
+    supportsCloudBackup: Boolean,
+    onExportBackup: () -> Unit,
+    onRequestClearCache: () -> Unit,
+    onOpenLegal: (SettingsLegalDocument) -> Unit,
+) {
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Column(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+            Text(
+                text = "Data & Privacy",
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            )
+            SettingsRowItem(
+                icon = Icons.Outlined.CloudUpload,
+                title = if (supportsCloudBackup) "Export Backup Snapshot" else "Export Device Backup",
+                subtitle = "Save portable backup of profiles, signatures & desk metadata",
+                onClick = onExportBackup,
+            )
+            SettingsRowItem(
+                icon = Icons.Outlined.DeleteSweep,
+                title = "Clear Temporary Cache",
+                subtitle = "Delete temporary scan previews without removing saved forms",
+                onClick = onRequestClearCache,
+                modifier = Modifier.testTag("settings_clear_cache_row"),
+            )
+            SettingsRowItem(
+                icon = Icons.Outlined.PrivacyTip,
+                title = "Privacy Policy",
+                subtitle = "On-device storage, AES-256 vault & optional sync rules",
+                onClick = { onOpenLegal(SettingsLegalDocument.PRIVACY_POLICY) },
+                modifier = Modifier.testTag("settings_privacy_row"),
+            )
+            SettingsRowItem(
+                icon = Icons.Outlined.Gavel,
+                title = "Terms of Service",
+                subtitle = "Usage guidelines and ownership guarantees",
+                onClick = { onOpenLegal(SettingsLegalDocument.TERMS_OF_SERVICE) },
+                modifier = Modifier.testTag("settings_terms_row"),
+            )
+        }
+    }
+}
+
+@Composable
+private fun AboutAndGrowthCard(
+    onRateApp: () -> Unit,
+    onShareApp: () -> Unit,
+    onSendFeedback: () -> Unit,
+    onOpenLicenses: () -> Unit,
+) {
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Column(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+            Text(
+                text = "About & Growth",
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            )
+            SettingsRowItem(
+                icon = Icons.Outlined.StarOutline,
+                title = "Rate InkForm",
+                subtitle = "Support independent offline-first software",
+                onClick = onRateApp,
+            )
+            SettingsRowItem(
+                icon = Icons.Outlined.Share,
+                title = "Share InkForm",
+                subtitle = "Recommend to colleagues or family",
+                onClick = onShareApp,
+            )
+            SettingsRowItem(
+                icon = Icons.Outlined.Feedback,
+                title = "Send Feedback",
+                subtitle = "Report a form layout issue or request a feature",
+                onClick = onSendFeedback,
+            )
+            SettingsRowItem(
+                icon = Icons.Outlined.Info,
+                title = "Version ${BuildConfig.VERSION_NAME} • Open-Source Licenses",
+                subtitle = "View third-party attributions and licenses",
+                onClick = onOpenLicenses,
+            )
+        }
+    }
+}
+
+@Composable
+private fun DeveloperPreviewSection(
+    tier: AppTier,
+    onToggleProPreview: (Boolean) -> Unit,
+) {
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    val isPro = tier == AppTier.PRO
+
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Column(modifier = Modifier.fillMaxWidth()) {
+            Row(
+                modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 52.dp)
+                    .clickable { expanded = !expanded }
+                    .padding(horizontal = 16.dp, vertical = 12.dp)
+                    .testTag("developer_preview_toggle"),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.Lock,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(modifier = Modifier.width(10.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("Developer & Preview Options", style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        text = "QA tier switcher & build diagnostics",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Icon(
+                    imageVector = if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
+                    contentDescription = if (expanded) "Collapse" else "Expand",
+                )
+            }
+            AnimatedVisibility(visible = expanded) {
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    PreferenceSwitchRow(
+                        title = "Preview Pro Tier",
+                        subtitle = "Switch between Free and Pro capabilities for verification",
+                        checked = isPro,
+                        onCheckedChange = onToggleProPreview,
+                        switchModifier = Modifier.testTag("pro_preview_switch"),
+                    )
+                    Text(
+                        text = "Current Plan Mode: ${if (isPro) "Pro Vision" else "Standard Free"}",
+                        style = TabularSpecTextStyle.copy(fontSize = MaterialTheme.typography.labelSmall.fontSize),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun PreferenceSwitchRow(
+    title: String,
+    subtitle: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    switchModifier: Modifier = Modifier,
+) {
+    val haptics = LocalHapticFeedback.current
+    Row(
+        modifier =
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .toggleable(
+                value = checked,
+                role = Role.Switch,
+                onValueChange = {
+                    haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                    onCheckedChange(it)
+                },
+            )
+            .padding(vertical = 4.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
+            Text(title, style = MaterialTheme.typography.bodyMedium)
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Switch(
+            checked = checked,
+            onCheckedChange = null,
+            modifier = switchModifier,
+        )
+    }
+}
+
+@Composable
+private fun SettingsRowItem(
+    icon: ImageVector,
+    title: String,
+    subtitle: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier =
+        modifier
+            .fillMaxWidth()
+            .heightIn(min = 54.dp)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(20.dp),
+        )
+        Spacer(modifier = Modifier.width(12.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Icon(
+            imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 
@@ -393,68 +825,60 @@ private fun DefaultInkSelectorRow(
     }
 }
 
-@Composable
-private fun SecurityAndEngineCard(
-    settingsState: SettingsUiState,
-    ocrEngineDisplayName: String,
-    onPreferenceAction: (SettingsPreferenceAction) -> Unit,
+private fun launchPlayListing(
+    context: Context,
+    onReportStatus: (String) -> Unit,
 ) {
-    Surface(
-        shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-    ) {
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            Text("Security & On-Device Vision", style = MaterialTheme.typography.titleMedium)
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text("Biometric Signature Vault Lock (Pro)", style = MaterialTheme.typography.bodyMedium)
-                    Text(
-                        text = "Require biometric or device credential before opening saved seals",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                Switch(
-                    modifier = Modifier.testTag("biometric_vault_lock_switch"),
-                    checked = settingsState.settings.biometricVaultLockEnabled,
-                    onCheckedChange = {
-                        onPreferenceAction(SettingsPreferenceAction.SetBiometricVaultLock(it))
-                    },
-                )
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text("SHA-256 Audit Seal on Export", style = MaterialTheme.typography.bodyMedium)
-                    Text(
-                        text = "Embed tamper-evident SHA-256 footer on flattened PDFs",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                Switch(
-                    checked = settingsState.settings.embedAuditChecksumOnExport,
-                    onCheckedChange = {
-                        onPreferenceAction(SettingsPreferenceAction.SetAuditChecksum(it))
-                    },
-                )
-            }
-            Text(
-                text = "Active OCR / Vision Engine: $ocrEngineDisplayName",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+    val targetUrl =
+        if (DistributionInfo.IS_FOSS) {
+            "https://github.com/maansinghsidhu/inkform-pdf"
+        } else {
+            "https://play.google.com/store/apps/details?id=${context.packageName}"
         }
+    runCatching {
+        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(targetUrl)))
+    }.onFailure {
+        onReportStatus("Thank you for supporting InkForm PDF!")
+    }
+}
+
+private fun shareInkFormApp(
+    context: Context,
+    onReportStatus: (String) -> Unit,
+) {
+    val shareUrl =
+        if (DistributionInfo.IS_FOSS) {
+            "https://github.com/maansinghsidhu/inkform-pdf"
+        } else {
+            "https://play.google.com/store/apps/details?id=${context.packageName}"
+        }
+    runCatching {
+        val intent =
+            Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(
+                    Intent.EXTRA_TEXT,
+                    "Try InkForm PDF — fill, sign, and scan paperwork 100% offline with zero watermarks: $shareUrl",
+                )
+            }
+        context.startActivity(Intent.createChooser(intent, "Share InkForm PDF"))
+    }.onFailure {
+        onReportStatus("No share target found on this device.")
+    }
+}
+
+private fun sendFeedbackEmail(
+    context: Context,
+    onReportStatus: (String) -> Unit,
+) {
+    runCatching {
+        val intent =
+            Intent(Intent.ACTION_SENDTO).apply {
+                data = Uri.parse("mailto:maanindersinghsidhu@gmail.com")
+                putExtra(Intent.EXTRA_SUBJECT, "InkForm PDF Feedback (v${BuildConfig.VERSION_NAME})")
+            }
+        context.startActivity(intent)
+    }.onFailure {
+        onReportStatus("Send feedback anytime to maanindersinghsidhu@gmail.com")
     }
 }

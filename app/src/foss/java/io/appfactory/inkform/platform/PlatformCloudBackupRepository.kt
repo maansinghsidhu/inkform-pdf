@@ -13,25 +13,24 @@ class PlatformCloudBackupRepository(
     private val context: Context,
 ) : CloudBackupRepository {
     override val supportsCloudDiagnostics: Boolean = false
+    override val supportsCloudSync: Boolean = false
 
-    override suspend fun exportBackupSnapshot(
-        authState: AccountState,
-        payloadJson: String,
-        profileCount: Int,
-        documentCount: Int,
-    ): Result<SyncSnapshotResult> = withContext(Dispatchers.IO) {
-        runCatching {
-            val now = System.currentTimeMillis()
-            val dir = File(context.filesDir, "backups").apply { mkdirs() }
-            val target = File(dir, "inkform-local-backup.json")
-            target.writeText(payloadJson)
-            SyncSnapshotResult(
-                syncedAtMs = now,
-                summary = "Saved $profileCount profile(s) & $documentCount form(s) locally",
-                destinationLabel = "Local Device Backup (${target.name})",
-            )
+    override suspend fun exportBackupSnapshot(request: CloudBackupSnapshotRequest): Result<SyncSnapshotResult> =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                val now = System.currentTimeMillis()
+                val dir = File(context.filesDir, "backups").apply { mkdirs() }
+                val target = File(dir, "inkform-local-backup.json")
+                target.writeText(request.payloadJson, Charsets.UTF_8)
+                SyncSnapshotResult(
+                    syncedAtMs = now,
+                    summary = "Saved ${request.profileCount} profile(s) & ${request.documentCount} form(s) locally",
+                    destinationLabel = "Device storage (${target.name})",
+                )
+            }
         }
-    }
+
+    override suspend fun deleteUserCloudData(uid: String): Result<Unit> = Result.success(Unit)
 
     override fun recordNonFatal(throwable: Throwable) {
         // Intentional no-op in FOSS flavor (zero telemetry).
