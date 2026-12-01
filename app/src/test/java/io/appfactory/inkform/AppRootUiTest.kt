@@ -353,7 +353,10 @@ class AppRootUiTest {
         composeRule.onNodeWithText("InkForm PDF Privacy Policy", substring = true).assertIsDisplayed()
         composeRule.onNodeWithText("Close").performClick()
         composeRule.waitUntil(6_000) {
-            composeRule.onAllNodesWithText("InkForm PDF Privacy Policy", substring = true).fetchSemanticsNodes().isEmpty()
+            composeRule
+                .onAllNodesWithText("InkForm PDF Privacy Policy", substring = true)
+                .fetchSemanticsNodes()
+                .isEmpty()
         }
 
         composeRule
