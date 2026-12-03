@@ -14,4 +14,6 @@ object PlatformProviders {
     fun createCloudBackupRepository(context: Context): CloudBackupRepository = PlatformCloudBackupRepository(context)
 
     fun createFormOcrEngine(context: Context): FormOcrEngine = PlayFormOcrEngine()
+
+    fun createInAppReviewHelper(): InAppReviewHelper = PlatformInAppReviewHelper()
 }

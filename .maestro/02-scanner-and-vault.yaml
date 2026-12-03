@@ -20,6 +20,7 @@ appId: io.appfactory.inkform
     visible: "Residential Lease Renewal & Addendum"
     timeout: 10000
 - assertVisible: "Youth Sports & Medical Release"
+- takeScreenshot: maestro-artifacts/03-scanner-demo-bench
 
 # Navigate to Vault tab and verify Profiles + Signatures & Stamps
 - tapOn: "Vault"
@@ -34,3 +35,4 @@ appId: io.appfactory.inkform
     visible: "New Signature"
     timeout: 10000
 - assertVisible: "New Initials"
+- takeScreenshot: maestro-artifacts/04-vault-signatures

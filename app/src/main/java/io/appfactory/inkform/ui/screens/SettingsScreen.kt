@@ -168,11 +168,13 @@ fun SettingsScreen(
                 onOpenLicenses = { onOpenLegal(SettingsLegalDocument.OPEN_SOURCE_LICENSES) },
             )
         }
-        item {
-            DeveloperPreviewSection(
-                tier = settingsState.tier,
-                onToggleProPreview = onToggleProPreview,
-            )
+        if (BuildConfig.DEBUG || BuildConfig.FLAVOR == "foss") {
+            item {
+                DeveloperPreviewSection(
+                    tier = settingsState.tier,
+                    onToggleProPreview = onToggleProPreview,
+                )
+            }
         }
         item { Spacer(modifier = Modifier.height(16.dp)) }
     }

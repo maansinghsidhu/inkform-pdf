@@ -13,6 +13,7 @@ appId: io.appfactory.inkform
 - assertVisible: "Residential Lease Renewal & Addendum"
 - assertNotVisible: "Sign In / Create Account"
 - assertNotVisible: "InkForm Plans"
+- takeScreenshot: maestro-artifacts/01-desk-home
 
 # Open interactive offline demo form from Desk
 - tapOn: "Residential Lease Renewal & Addendum"
@@ -36,6 +37,7 @@ appId: io.appfactory.inkform
 - extendedWaitUntil:
     visible: "Checkmark"
     timeout: 10000
+- takeScreenshot: maestro-artifacts/02-pdf-editor
 
 # Return to Desk and verify opened document appears on Recent Drafting Desk
 - tapOn: "Back to Desk"
