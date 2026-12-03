@@ -14,6 +14,7 @@ import io.appfactory.inkform.platform.BiometricVaultManager
 import io.appfactory.inkform.platform.CloudBackupRepository
 import io.appfactory.inkform.platform.EntitlementRepository
 import io.appfactory.inkform.platform.FormOcrEngine
+import io.appfactory.inkform.platform.InAppReviewHelper
 import io.appfactory.inkform.platform.LocalPreviewEntitlementRepository
 import io.appfactory.inkform.platform.PlatformProviders
 import kotlinx.coroutines.CoroutineExceptionHandler
@@ -72,6 +73,7 @@ class AppContainer(
         PlatformProviders.createAccountAuthRepository(appContext, appScope, testPrefsDir)
     val cloudBackupRepository: CloudBackupRepository = PlatformProviders.createCloudBackupRepository(appContext)
     val biometricVaultManager: BiometricVaultManager = BiometricVaultManager(appContext)
+    val inAppReviewHelper: InAppReviewHelper = PlatformProviders.createInAppReviewHelper()
 
     fun clearTemporaryCache(): Int {
         var removed = 0

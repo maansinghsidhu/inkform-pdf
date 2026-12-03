@@ -22,6 +22,7 @@ appId: io.appfactory.inkform
     id: "settings_open_auth_btn"
 - assertNotVisible: "Sign In / Create Account"
 - assertNotVisible: "Account & Cloud Sync"
+- takeScreenshot: maestro-artifacts/05-settings-hub
 
 # Open Subscription / Plans screen and return cleanly
 - scrollUntilVisible:
@@ -36,6 +37,7 @@ appId: io.appfactory.inkform
     timeout: 10000
 - assertVisible: "InkForm Plans"
 - assertNotVisible: "BILLING_ENABLED"
+- takeScreenshot: maestro-artifacts/06-inkform-plans
 - tapOn:
     id: "subscription_back_btn"
 - extendedWaitUntil:
