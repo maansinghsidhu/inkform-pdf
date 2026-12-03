@@ -1,0 +1,489 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">InkForm</string>
+    <string name="widget_name">InkForm Çalışma Masası</string>
+    <string name="widget_description">Kağıt form tarayıcısını açın veya son PDF\'ye devam edin</string>
+    <string name="shortcut_snap_short">Çek &amp; İmzala</string>
+    <string name="shortcut_snap_long">Kağıt formu çek ve imzala</string>
+    <string name="shortcut_sign_last_short">Son PDF</string>
+    <string name="shortcut_sign_last_long">Son PDF formuna devam et</string>
+    <string name="shortcut_profiles_short">Profiller</string>
+    <string name="shortcut_profiles_long">Kimlik profillerini aç</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_desk">Masa</string>
+    <string name="nav_scanner">Tara</string>
+    <string name="nav_vault">Kasa</string>
+    <string name="nav_settings">Ayarlar</string>
+
+    <!-- Common Actions -->
+    <string name="action_cancel">İptal</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_delete">Sil</string>
+    <string name="action_done">Tamam</string>
+    <string name="action_edit">Düzenle</string>
+    <string name="action_remove">Kaldır</string>
+    <string name="action_undo">Geri Al</string>
+    <string name="action_dismiss">Kapat</string>
+    <string name="action_clear">Temizle</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_continue">Devam</string>
+    <string name="action_place">Yerleştir</string>
+    <string name="action_restore">Geri Yükle</string>
+    <string name="label_default">Varsayılan</string>
+    <string name="cd_collapse">Daralt</string>
+    <string name="cd_expand">Genişlet</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Sistem Varsayılanı</string>
+    <string name="settings_language_title">Dil</string>
+    <string name="settings_language_change">Değiştir</string>
+    <string name="settings_language_dialog_title">Dil Seçin</string>
+
+    <!-- Widget -->
+    <string name="widget_title">InkForm Masası</string>
+    <string name="widget_subtitle_empty">Çevrimdışı PDF Doldur &amp; İmzala • Filigransız</string>
+    <string name="widget_subtitle_count_format">%1$d/%2$d imzalandı • %3$s</string>
+    <string name="widget_btn_snap">Form Tara</string>
+    <string name="widget_btn_sign_last">Son PDF</string>
+
+    <!-- Domain: Ink Colors & Categories -->
+    <string name="ink_prussian_blue">Prusya Mürekkebi</string>
+    <string name="ink_archival_black">Arşiv Siyahı</string>
+    <string name="ink_crimson_seal">Kızıl Mühür</string>
+    <string name="ink_brass_nib">Pirinç Uç</string>
+    <string name="ink_verdigris">Bakır Yeşili</string>
+
+    <string name="profile_cat_personal">Kişisel</string>
+    <string name="profile_cat_business">İş</string>
+    <string name="profile_cat_family">Aile Üyesi</string>
+
+    <string name="field_key_full_name">Ad Soyad</string>
+    <string name="field_key_first_name">Ad</string>
+    <string name="field_key_last_name">Soyad</string>
+    <string name="field_key_email">E-posta</string>
+    <string name="field_key_phone">Telefon</string>
+    <string name="field_key_dob">Doğum Tarihi</string>
+    <string name="field_key_street_address">Açık Adres</string>
+    <string name="field_key_city">Şehir</string>
+    <string name="field_key_state_region">İl / Bölge</string>
+    <string name="field_key_postal_code">Posta Kodu</string>
+    <string name="field_key_city_state_zip">Şehir, İl Posta Kodu</string>
+    <string name="field_key_country">Ülke</string>
+    <string name="field_key_company">Şirket</string>
+    <string name="field_key_job_title">Unvan</string>
+    <string name="field_key_tax_id">TCKN / Vergi No</string>
+    <string name="field_key_today_date">Bugünün Tarihi</string>
+    <string name="field_key_signature">İmza</string>
+    <string name="field_key_initials">Paraf</string>
+    <string name="field_key_check_yes">Evet Kutusu</string>
+    <string name="field_key_check_no">Hayır Kutusu</string>
+    <string name="field_key_agree_check">Onay Kutusu</string>
+
+    <string name="stamp_style_company_seal">Şirket Mührü</string>
+    <string name="stamp_style_approved">Onaylandı &amp; İmzalandı</string>
+    <string name="stamp_style_confidential">Gizli</string>
+    <string name="stamp_style_audit">Doğrulanmış Özet</string>
+
+    <string name="cleanup_vellum">Temiz Parşömen</string>
+    <string name="cleanup_high_contrast">Yüksek Kontrast S/B</string>
+    <string name="cleanup_original">Orijinal</string>
+
+    <string name="source_type_pdf">PDF Belgesi</string>
+    <string name="source_type_camera">Taranmış Kağıt</string>
+    <string name="source_type_demo">Örnek Form</string>
+
+    <string name="status_signed">İMZALANDI</string>
+    <string name="status_filled">DOLDURULDU</string>
+    <string name="status_draft">TASLAK</string>
+
+    <string name="ann_type_text">Metin alanı</string>
+    <string name="ann_type_checkmark">Onay işareti</string>
+    <string name="ann_type_cross">Çarpı işareti</string>
+    <string name="ann_type_date">Tarih alanı</string>
+    <string name="ann_type_signature">İmza</string>
+    <string name="ann_type_initials">Paraf</string>
+    <string name="ann_type_stamp">Şirket damgası</string>
+
+    <!-- Preferences -->
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Sıcak Parşömen</string>
+    <string name="theme_dark">Çizim Arduvazı</string>
+    <string name="date_sample_iso">2026-11-29</string>
+    <string name="date_sample_us">11/29/2026</string>
+    <string name="date_sample_editorial">29 Kas 2026</string>
+
+    <!-- Demo Form Templates -->
+    <string name="demo_lease_title">Konut Kira Yenileme ve Ek Protokolü</string>
+    <string name="demo_lease_category">Konut</string>
+    <string name="demo_lease_desc">Kiracı bilgileri, beyanlar ve çift imzalı iki sayfalık kira yenileme formu.</string>
+    <string name="demo_medical_title">Gençlik Spor ve Tıbbi İzin Belgesi</string>
+    <string name="demo_medical_category">Sağlık &amp; Gençlik</string>
+    <string name="demo_medical_desc">Acil durum kişisi, veli onayı ve tıbbi yetki içeren tek sayfalık form.</string>
+    <string name="demo_w9_title">Yüklenici W-9 ve Doğrudan Ödeme</string>
+    <string name="demo_w9_category">Vergi &amp; Finans</string>
+    <string name="demo_w9_desc">Bağımsız yüklenici vergi kimliği ve beyan paketi (iki sayfa).</string>
+
+    <!-- Editor Tools -->
+    <string name="tool_text">Metin</string>
+    <string name="tool_check">Onay</string>
+    <string name="tool_cross">Çarpı</string>
+    <string name="tool_date">Tarih</string>
+    <string name="tool_sign">İmzala</string>
+    <string name="tool_initials">Paraf</string>
+    <string name="tool_stamp">Damga</string>
+
+    <!-- AppRoot & Share -->
+    <string name="error_create_profile_autofill">Otomatik doldurma için önce Kasa\'da bir Kimlik Profili oluşturun.</string>
+    <string name="error_create_profile_batch">Toplu doldurma için önce Kasa\'da bir Kimlik Profili oluşturun.</string>
+    <string name="error_exported_pdf_unavailable">Dışa aktarılan PDF dosyası artık kullanılamıyor.</string>
+    <string name="share_signed_pdf_chooser">İmzalı PDF\'yi Paylaş</string>
+    <string name="error_no_pdf_viewer">Cihazda PDF görüntüleyici veya paylaşım uygulaması bulunamadı.</string>
+
+    <!-- Desk Screen -->
+    <string name="desk_tagline">Çevrimdışı PDF Doldur &amp; İmzala • Filigransız</string>
+    <string name="desk_action_title">Çalışma Masası</string>
+    <string name="desk_btn_open_pdf">PDF Aç</string>
+    <string name="desk_btn_snap_paper">Kağıt Çek</string>
+    <string name="desk_batch_pro_title">3 Formluk Paketi Otomatik Doldur</string>
+    <string name="desk_batch_free_title">Pro: Çoklu Form Paketi Otomatik Doldurma</string>
+    <string name="desk_batch_subtitle">Tüm paket formlarına etkin profil + imza + SHA-256 mühür uygula</string>
+    <string name="desk_active_identity">Etkin Otomatik Doldurma Kimliği</string>
+    <string name="desk_profile_chip_format">%1$s (%2$s)</string>
+    <string name="desk_demo_forms_title">Etkileşimli Demo Formlar (Çevrimdışı)</string>
+    <string name="desk_demo_badge_format">%1$s • %2$dS</string>
+    <string name="desk_demo_tap_cta">Doldurmak ve imzalamak için dokunun</string>
+    <string name="desk_recent_title">Son Belgeler</string>
+    <string name="desk_empty_title">Çalışma Masanız Hazır</string>
+    <string name="desk_empty_body">Herhangi bir PDF açın, kağıt form fotoğrafı çekin veya örnek formu tek dokunuşla deneyin.</string>
+    <string name="desk_empty_cta">Örnek Kira Formunu Dene</string>
+    <string name="desk_doc_meta_format">%1$s • %2$d sayfa</string>
+    <string name="desk_btn_fill_sign">Doldur &amp; İmzala</string>
+    <string name="desk_cd_export_pdf">Düzleştirilmiş PDF\'yi dışa aktar</string>
+    <string name="desk_cd_delete_doc">Belgeyi sil</string>
+    <string name="desk_delete_dialog_title">Belge Silinsin mi?</string>
+    <string name="desk_delete_dialog_body">\"%1$s\" ve tüm ek açıklamalar cihazınızdan kaldırılsın mı? Bu işlem geri alınamaz.</string>
+    <string name="desk_batch_complete_title">Toplu Paket Tamamlandı</string>
+    <string name="desk_batch_complete_body">%1$s: %3$d PDF\'de %2$d alan otomatik dolduruldu ve SHA-256 ile mühürlendi.</string>
+
+    <!-- Scanner Screen -->
+    <string name="scanner_title">Kağıt Form Tarayıcı</string>
+    <string name="scanner_subtitle">Çevrimdışı kırpın ve gölgeleri temizleyin ya da Demo Tezgahında deneyin.</string>
+    <string name="scanner_tab_camera">Kamera &amp; Fotoğraf</string>
+    <string name="scanner_tab_demo_bench">Demo Tezgahı</string>
+    <string name="scanner_btn_gallery">Galeri</string>
+    <string name="scanner_btn_snap_clean">Çek &amp; Temizle</string>
+    <string name="scanner_cd_flash_off">Flaşı kapat</string>
+    <string name="scanner_cd_flash_on">Flaşı aç</string>
+    <string name="scanner_perm_title">Çevrimdışı Kağıt Tarayıcı</string>
+    <string name="scanner_perm_body">Fiziksel evrak çekmek için Kamera izni verin, bir fotoğraf seçin veya Demo Tezgahını açın.</string>
+    <string name="scanner_btn_enable_camera">Kamerayı Etkinleştir</string>
+    <string name="scanner_btn_gallery_photo">Galeri Fotoğrafı</string>
+    <string name="scanner_btn_demo_bench">Demo Tezgahı</string>
+    <string name="scanner_default_title">Taranmış Kağıt Form</string>
+    <string name="scanner_preview_title_format">Gölgesiz Önizleme (%1$s)</string>
+    <string name="scanner_cd_preview">Temizlenmiş kağıt form önizlemesi</string>
+    <string name="scanner_field_title">Form Başlığı</string>
+    <string name="scanner_btn_retake">Yeniden Çek</string>
+    <string name="scanner_saving">Kaydediliyor…</string>
+    <string name="scanner_btn_fill_sign">Formu Doldur &amp; İmzala</string>
+    <string name="scanner_demo_badge_format">%1$s • %2$d SAYFA</string>
+    <string name="error_decode_photo">Çekilen form fotoğrafı çözümlenemedi.</string>
+    <string name="error_camera_capture">Kamera çekimi başarısız oldu.</string>
+
+    <!-- Editor Screen -->
+    <string name="editor_cd_back">Masaya Dön</string>
+    <string name="editor_page_subtitle_format">Sayfa %1$d / %2$d • Yerleştirmek için dokunun</string>
+    <string name="editor_cd_prev_page">Önceki sayfa</string>
+    <string name="editor_cd_next_page">Sonraki sayfa</string>
+    <string name="editor_btn_autofill_pro">Yapay Zeka Görüş</string>
+    <string name="editor_btn_autofill_free">Otomatik Doldur (Pro)</string>
+    <string name="editor_btn_export_pdf">PDF Dışa Aktar</string>
+    <string name="editor_cd_form_page">Form sayfası %1$d</string>
+    <string name="editor_cd_deselect">Seçimi kaldır</string>
+    <string name="editor_annotation_removed">Ek açıklama kaldırıldı</string>
+    <string name="editor_tool_pro_format">%1$s (Pro)</string>
+    <string name="editor_btn_draw_sig">İmza Çiz</string>
+    <string name="editor_zoom_format">%1$.1fx</string>
+    <string name="editor_annotation_cd_format">%1$s: %2$s</string>
+
+    <!-- Editor & Vault Dialogs / Components -->
+    <string name="dialog_edit_field_title">Alan Metnini Düzenle</string>
+    <string name="dialog_place_field_title">Form Metni Yerleştir</string>
+    <string name="dialog_field_value_label">Alan değeri</string>
+    <string name="dialog_delete_annotation_cd">Açıklamayı sil</string>
+    <string name="dialog_quick_insert_prefix_format">%1$s profilinden 1-Dokunuş:</string>
+    <string name="quick_chip_profile_fallback">Profil</string>
+    <string name="quick_chip_name">Ad</string>
+    <string name="quick_chip_email">E-posta</string>
+    <string name="quick_chip_phone">Telefon</string>
+    <string name="quick_chip_dob">Doğum Tar.</string>
+    <string name="quick_chip_address">Adres</string>
+    <string name="quick_chip_city_zip">Şehir/PK</string>
+    <string name="quick_chip_company">Şirket</string>
+    <string name="quick_chip_today">Bugün</string>
+    <string name="dialog_ink_label">Mürekkep:</string>
+    <string name="detected_sheet_title">Otomatik Alan Görüş Sonuçları</string>
+    <string name="detected_sheet_subtitle_format">%1$s • Profil: %2$s</string>
+    <string name="detected_sheet_engine_fallback">Cihaz İçi Görüş</string>
+    <string name="detected_sheet_apply_format">%1$d Alanı Doldur</string>
+    <string name="detected_confidence_format">%1$d%%</string>
+    <string name="export_dialog_title">Düzleştirilmiş PDF Hazır</string>
+    <string name="export_dialog_body_single_format">%1$s (%2$d sayfa) filigransız olarak dışa aktarıldı.</string>
+    <string name="export_dialog_body_plural_format">%1$s (%2$d sayfa) filigransız olarak dışa aktarıldı.</string>
+    <string name="export_dialog_btn_share">PDF\'yi Paylaş</string>
+    <string name="profile_dialog_new_title">Yeni Şifreli Profil</string>
+    <string name="profile_dialog_edit_title">Profili Düzenle</string>
+    <string name="profile_dialog_btn_save">Şifrele &amp; Kaydet</string>
+    <string name="profile_field_label">Profil Adı</string>
+    <string name="profile_field_full_name">Resmi Ad Soyad</string>
+    <string name="profile_field_email">E-posta</string>
+    <string name="profile_field_phone">Telefon</string>
+    <string name="profile_field_dob">Doğum Tarihi</string>
+    <string name="profile_field_street">Açık Adres</string>
+    <string name="profile_field_city">Şehir</string>
+    <string name="profile_field_state">İl / Bölge</string>
+    <string name="profile_field_zip">Posta Kodu</string>
+    <string name="profile_field_company">Şirket / Kurum</string>
+    <string name="profile_field_job_title">Unvan</string>
+    <string name="profile_field_tax_id">TCKN / Vergi No</string>
+    <string name="stamp_dialog_title">Yeni Resmi Damga</string>
+    <string name="stamp_default_title">ASLI GİBİDİR</string>
+    <string name="stamp_default_subtitle">ÇEVRİMDIŞI DOĞRULANDI</string>
+    <string name="stamp_fallback_title">DOĞRULANDI</string>
+    <string name="stamp_fallback_subtitle">INKFORM MÜHRÜ</string>
+    <string name="stamp_field_title">Damga Başlığı</string>
+    <string name="stamp_field_subtitle">Alt Başlık / Sicil No</string>
+    <string name="stamp_btn_create">Damga Oluştur</string>
+
+    <!-- Folio Components & Pro Sheet -->
+    <string name="tier_badge_pro">PRO GÖRÜŞ</string>
+    <string name="tier_badge_free">ÜCRETSİZ</string>
+    <string name="cd_signature_preview_format">%1$s imza önizlemesi</string>
+    <string name="cd_audit_verified">SHA-256 Denetimi Doğrulandı</string>
+    <string name="pro_vision_title">InkForm Pro Görüş</string>
+    <string name="free_plan_title">InkForm Ücretsiz Plan</string>
+    <string name="pro_sheet_subtitle" formatted="false">100% cihaz içi yapay zeka alan algılama, toplu paketler &amp; biyometrik mühürler</string>
+    <string name="pro_highlight_vision_title">Kağıt ve Düz PDF\'ler için Tek Dokunuş Görüş</string>
+    <string name="pro_highlight_vision_desc">Boş çizgileri, kutuları ve onay kutularını algılar, etiketler ve profilinizden doldurur.</string>
+    <string name="pro_highlight_batch_title">Toplu Çoklu Form Paketi Doldurma</string>
+    <string name="pro_highlight_batch_desc">Kira, okul veya işe giriş PDF paketlerini tek seferde doldurun ve damgalayın.</string>
+    <string name="pro_highlight_biometric_title">Biyometrik Kilitli İmza &amp; Damga Kasası</string>
+    <string name="pro_highlight_biometric_desc">Damga ve imzaları biyometri ve SHA-256 PDF denetim mühürleriyle koruyun.</string>
+    <string name="pro_toggle_active_title">Pro Görüş Önizlemesi Etkin</string>
+    <string name="pro_toggle_try_title">InkForm Pro\'yu Ücretsiz Deneyin</string>
+    <string name="pro_toggle_live_desc">Pro planınız tüm cihaz içi yapay zeka iş akışlarını açar.</string>
+    <string name="pro_toggle_preview_desc">Otomatik Alan Görüşü, Toplu Paketler ve Biyometrik Mühürleri şimdi keşfedin.</string>
+    <string name="pro_toggle_cd">InkForm Pro Önizlemesini Aç/Kapat</string>
+    <string name="pro_btn_compare_plans">Planları Karşılaştır</string>
+
+    <!-- Signature Pad Dialog -->
+    <string name="sig_default_initials_label">Paraflarım</string>
+    <string name="sig_default_primary_label">Ana İmza</string>
+    <string name="sig_fallback_label">İmza</string>
+    <string name="sig_pad_field_label">Etiket</string>
+    <string name="sig_pad_title_initials">Dolma Kalem Parafı</string>
+    <string name="sig_pad_title_signature">Dolma Kalem İmzası</string>
+    <string name="sig_pad_chip_signature">İmza</string>
+    <string name="sig_pad_chip_initials">Paraf</string>
+    <string name="sig_pad_cd">Dolma kalem imza alanı</string>
+    <string name="sig_pad_hint">Parmak veya kalemle akıcı biçimde imzalayın</string>
+    <string name="sig_pad_nib_format">Uç %1$.1fpt</string>
+
+    <!-- Vault Screen -->
+    <string name="vault_title">Kimlik &amp; İmza Kasası</string>
+    <string name="vault_tab_profiles">Kimlik Profilleri</string>
+    <string name="vault_tab_signatures">İmzalar &amp; Damgalar</string>
+    <string name="vault_encryption_banner">Cihaz İçi AES-256-GCM Şifreli • Telefonunuzdan asla çıkmaz</string>
+    <string name="vault_empty_profiles_title">Kimlik Profili Yok</string>
+    <string name="vault_empty_profiles_body">Tek dokunuşla doldurma için şifreli Kişisel, İş veya Aile profili kaydedin.</string>
+    <string name="vault_empty_profiles_cta">İlk Profili Oluştur</string>
+    <string name="vault_btn_add_profile">Kimlik Profili Ekle</string>
+    <string name="vault_cd_edit_profile">Profili düzenle</string>
+    <string name="vault_cd_delete_profile">Profili sil</string>
+    <string name="vault_cd_active_profile">Etkin profil</string>
+    <string name="vault_decryption_error">Bu cihazda şifreleme anahtarı kullanılamıyor. Bilgileri yeniden girmek için Düzenle\'ye dokunun.</string>
+    <string name="vault_locked_title">Biyometrik Kasa Kilitli</string>
+    <string name="vault_locked_body">Kayıtlı dolma kalem imzalarını ve resmi şirket mühürlerini görmek için kimliğinizi doğrulayın.</string>
+    <string name="vault_btn_unlock">İmza Kasasını Aç</string>
+    <string name="vault_btn_new_signature">Yeni İmza</string>
+    <string name="vault_btn_new_initials">Yeni Paraf</string>
+    <string name="vault_empty_signatures_title">Kayıtlı İmza Yok</string>
+    <string name="vault_empty_signatures_body">Çevrimdışı yeniden kullanmak için akıcı bir imza veya paraf çizin.</string>
+    <string name="vault_empty_signatures_cta">İmza Çiz</string>
+    <string name="vault_empty_stamps_title">Şirket Damgası Yok</string>
+    <string name="vault_empty_stamps_body">Hızlı form damgalama için doğrulanmış, onaylı veya gizli mürekkep damgaları oluşturun.</string>
+    <string name="vault_btn_new_stamp">Yeni Damga</string>
+    <string name="vault_btn_preview_pro">Pro Önizle</string>
+    <string name="vault_stamps_header_pro">Şirket &amp; Denetim Damgaları</string>
+    <string name="vault_stamps_header_free">Şirket Damgaları (Pro)</string>
+    <string name="vault_signature_initials_format">%1$s (Paraf)</string>
+    <string name="vault_cd_delete_signature">İmzayı sil</string>
+    <string name="vault_cd_delete_stamp">Damgayı sil</string>
+    <string name="biometric_prompt_title">İmza &amp; Damga Kasasını Aç</string>
+    <string name="biometric_prompt_subtitle">Kayıtlı mühür ve imzalara erişmek için kimliğinizi doğrulayın</string>
+    <string name="biometric_error_unavailable">Biyometrik kimlik doğrulama kullanılamıyor</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_subtitle">Gizli, çevrimdışı öncelikli PDF masası tercihleri</string>
+    <string name="settings_account_cloud_title">Hesap &amp; Bulut Eşitleme</string>
+    <string name="settings_account_offline_title">Çevrimdışı Cihaz Kasası</string>
+    <string name="settings_btn_export_device_backup">Cihaz Yedeğini Dışa Aktar</string>
+    <string name="settings_btn_sign_in">Giriş Yap / Hesap Oluştur</string>
+    <string name="settings_connecting">Bağlanıyor…</string>
+    <string name="settings_btn_delete_account">Hesabı Sil</string>
+    <string name="settings_synced_format">Eşitlendi: %1$s</string>
+    <string name="settings_ready_to_sync">Eşitlemeye hazır</string>
+    <string name="settings_btn_log_out">Çıkış Yap</string>
+    <string name="settings_syncing">Eşitleniyor…</string>
+    <string name="settings_btn_sync_now">Şimdi Eşitle</string>
+    <string name="settings_sub_pro_desc">Otomatik Alan Görüşü, Toplu Paketler &amp; Biyometrik Kasa açık</string>
+    <string name="settings_sub_free_desc">Yapay zeka alan algılama, sınırsız profil &amp; denetim mühürleri için yükseltin</string>
+    <string name="settings_btn_manage_plan">Planı Yönet</string>
+    <string name="settings_btn_view_plans">Planları Gör &amp; Özellikleri Karşılaştır</string>
+    <string name="settings_prefs_title">Uygulama Tercihleri</string>
+    <string name="settings_dynamic_color_title">Material You Dinamik Palet</string>
+    <string name="settings_dynamic_color_subtitle">Android 12+ cihazlarda sistem duvar kağıdı renkleriyle eşleştir</string>
+    <string name="settings_haptics_title">Dokunsal Titreşim</string>
+    <string name="settings_haptics_subtitle">Damga ve işaret yerleştirirken hafif dokunsal geri bildirim</string>
+    <string name="settings_default_ink_label">Varsayılan Dolma Kalem Mürekkebi</string>
+    <string name="settings_date_format_label">Tarih Damgası Biçimi</string>
+    <string name="settings_security_title">Güvenlik &amp; Dışa Aktarım</string>
+    <string name="settings_biometric_title">Biyometrik İmza Kasası Kilidi</string>
+    <string name="settings_biometric_subtitle">Kayıtlı mühürleri açmadan önce parmak izi veya cihaz kilidi iste</string>
+    <string name="settings_audit_title">Dışa Aktarımda SHA-256 Denetim Mührü</string>
+    <string name="settings_audit_subtitle">Düzleştirilmiş PDF\'lere kurcalamaya karşı SHA-256 altbilgisi ekle (Pro)</string>
+    <string name="settings_active_vision_format">Etkin Cihaz İçi Görüş: %1$s</string>
+    <string name="settings_data_privacy_title">Veri &amp; Gizlilik</string>
+    <string name="settings_btn_export_backup">Yedek Anlık Görüntüsünü Dışa Aktar</string>
+    <string name="settings_export_backup_subtitle">Profiller, imzalar &amp; masa üstverilerinin taşınabilir yedeğini kaydet</string>
+    <string name="settings_clear_cache_title">Geçici Önbelleği Temizle</string>
+    <string name="settings_clear_cache_subtitle">Kayıtlı formları silmeden geçici tarama önizlemelerini kaldır</string>
+    <string name="settings_privacy_subtitle">Cihaz içi depolama, AES-256 kasası &amp; isteğe bağlı eşitleme kuralları</string>
+    <string name="settings_terms_subtitle">Kullanım kuralları ve sahiplik garantileri</string>
+    <string name="settings_about_title">Hakkında &amp; Destek</string>
+    <string name="settings_rate_title">InkForm\'u Değerlendir</string>
+    <string name="settings_rate_subtitle">Bağımsız çevrimdışı öncelikli yazılımı destekleyin</string>
+    <string name="settings_share_title">InkForm\'u Paylaş</string>
+    <string name="settings_share_subtitle">Meslektaşlarınıza veya ailenize önerin</string>
+    <string name="settings_feedback_title">Geri Bildirim Gönder</string>
+    <string name="settings_feedback_subtitle">Form düzeni sorunu bildirin veya özellik isteyin</string>
+    <string name="settings_version_licenses_format">Sürüm %1$s • Açık Kaynak Lisansları</string>
+    <string name="settings_licenses_subtitle">Üçüncü taraf atıflarını ve lisansları görüntüle</string>
+    <string name="settings_dev_title">Geliştirici &amp; Önizleme Seçenekleri</string>
+    <string name="settings_dev_subtitle">QA kademe anahtarı &amp; derleme tanılaması</string>
+    <string name="settings_dev_preview_title">Pro Kademeyi Önizle</string>
+    <string name="settings_dev_preview_subtitle">Doğrulama için Ücretsiz ve Pro yetenekleri arasında geçiş yapın</string>
+    <string name="settings_plan_mode_pro">Pro Görüş</string>
+    <string name="settings_plan_mode_free">Standart Ücretsiz</string>
+    <string name="settings_plan_mode_format">Geçerli Plan Modu: %1$s</string>
+    <string name="status_thanks_support">InkForm PDF\'yi desteklediğiniz için teşekkürler!</string>
+    <string name="share_app_text_format">InkForm PDF\'yi deneyin — belgeleri filigransız ve 100%% çevrimdışı doldurun, imzalayın ve tarayın: %1$s</string>
+    <string name="share_app_chooser">InkForm PDF\'yi Paylaş</string>
+    <string name="error_no_share_target">Bu cihazda paylaşım uygulaması bulunamadı.</string>
+    <string name="feedback_subject_format">InkForm PDF Geri Bildirim (v%1$s)</string>
+    <string name="feedback_fallback_format">Geri bildiriminizi istediğiniz zaman %1$s adresine gönderin</string>
+
+    <!-- Settings Action & Legal Dialogs -->
+    <string name="dialog_logout_title">Bulut Eşitlemeden Çıkılsın mı?</string>
+    <string name="dialog_logout_body">PDF\'leriniz, imzalarınız ve şifreli kimlik profilleriniz bu cihazda güvende kalır. Tekrar giriş yapana kadar bulut eşitlemesi duraklar.</string>
+    <string name="dialog_clear_cache_title">Geçici Önbellek Temizlensin mi?</string>
+    <string name="dialog_clear_cache_body">Önbellekten geçici kamera tarama önizlemelerini kaldırır. Kayıtlı formlara, imzalara ve şifreli profillere dokunulmaz.</string>
+    <string name="dialog_clear_cache_btn">Önbelleği Temizle</string>
+    <string name="dialog_delete_account_title">Bulut Hesabı Silinsin mi?</string>
+    <string name="dialog_delete_account_body">Bu işlem InkForm bulut hesabınızı kalıcı olarak siler ve tüm eşitlenmiş bulut yedeklerini kaldırır. Telefonunuzdaki yerel dosyalar güvende kalır.</string>
+    <string name="dialog_delete_account_keep">Hesabı Koru</string>
+    <string name="dialog_delete_final_title">Kalıcı Silmeyi Onayla</string>
+    <string name="dialog_delete_final_body">Emin misiniz? Silinen bulut yedekleri geri getirilemez.</string>
+    <string name="dialog_delete_final_btn">Hesabı Kalıcı Olarak Sil</string>
+    <string name="dialog_reauth_title">Silmek İçin Kimliği Doğrula</string>
+    <string name="dialog_reauth_password_label">Mevcut Şifre</string>
+    <string name="dialog_reauth_btn_password">Doğrula &amp; Sil</string>
+    <string name="dialog_reauth_btn_google">Google ile Doğrula</string>
+    <string name="cd_hide_password">Şifreyi gizle</string>
+    <string name="cd_show_password">Şifreyi göster</string>
+    <string name="dialog_backup_title">Yedekleme Tamamlandı</string>
+    <string name="dialog_backup_destination_format">Hedef: %1$s</string>
+    <string name="dialog_backup_completed_format">Tamamlandı: %1$s</string>
+    <string name="legal_privacy_title">Gizlilik Politikası</string>
+    <string name="legal_terms_title">Kullanım Koşulları</string>
+    <string name="legal_licenses_title">Açık Kaynak Atıfları</string>
+    <string name="legal_licenses_short_title">Açık Kaynak Lisansları</string>
+    <string name="legal_privacy_body">InkForm PDF Gizlilik Politikası\n\n1. Önce Cihazda\nDoldurma, imzalama, OCR tarama ve PDF dışa aktarımı cihazınızda yerel olarak çalışır.\nİnternet bağlantısı veya hesap gerekmez.\n\n2. Yerel Şifreleme\nKimlik profilleri Android Keystore destekli AES-256-GCM ile cihazda şifrelenir.\nKayıtlı imzalar ve PDF\'ler özel uygulama depolamasında kalır.\n\n3. İsteğe Bağlı Bulut Eşitleme (Google Play Sürümü)\nGoogle veya E-posta ile giriş yapmayı seçerseniz şifreli profil yedekleri\nInkForm\'un izole veritabanında hesabınız altında gizli olarak saklanır.\nİstediğiniz zaman dışa aktarabilir, çıkış yapabilir veya bulut hesabınızı silebilirsiniz.\n\n4. Sıfır Reklam ve Sıfır İzleme\nInkForm reklam SDK\'sı içermez ve belgelerinizi asla satmaz veya paylaşmaz.</string>
+    <string name="legal_terms_body" formatted="false">InkForm PDF Kullanım Koşulları\n\n1. Kişisel &amp; Profesyonel Kullanım\nInkForm, cihazınızda PDF belgeleri ve taranmış formları hazırlamanıza, doldurmanıza ve imzalamanıza yardımcı olur.\nOluşturduğunuz tüm belgelerin ve imzaların %100 mülkiyeti sizde kalır.\n\n2. Doğrulama Sorumluluğu\nLütfen hukuki, mali veya resmi gönderimlerden önce dışa aktarılan PDF\'leri kontrol edin.\nSHA-256 dışa aktarım altbilgileri dosya bütünlüğünü doğrular ve alıcı taraf kabul etmedikçe\nnoter onayı yerine geçmez.\n\n3. Abonelikler &amp; Açık Kaynak\nTemel doldurma ve imzalama araçları ücretsizdir. İsteğe bağlı Pro Görüş özellikleri\ndesteklenen Google Play planlarıyla açılabilir veya yerel olarak önizlenebilir.</string>
+    <string name="legal_licenses_body">Açık Kaynak Atıfları\n\n• InkForm PDF — Apache Lisansı 2.0\n• Jetpack Compose, Material 3, Room, DataStore, CameraX &amp; Glance — Apache Lisansı 2.0\n• Tesseract 5 (`tesseract4android`) &amp; `tessdata_fast` (FOSS sürümü) — Apache Lisansı 2.0\n• Yazı Tipleri: Newsreader, Plus Jakarta Sans &amp; JetBrains Mono — SIL Open Font License 1.1</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_cd_back">Ayarlara Dön</string>
+    <string name="auth_overline">İSTEĞE BAĞLI BULUT EŞİTLEME</string>
+    <string name="auth_title">InkForm Hesabı</string>
+    <string name="auth_hero_create">Eşitleme Masanızı Oluşturun</string>
+    <string name="auth_hero_signin">Çalışma Masanızı Eşitleyin</string>
+    <string name="auth_hero_subtitle">Profilleri ve imzaları cihazlar arasında gizlice yedekleyin.</string>
+    <string name="auth_offline_note">Temel PDF düzenleme, tarama ve imzalama her zaman çevrimdışı çalışır.</string>
+    <string name="auth_btn_google">Google ile Devam Et</string>
+    <string name="auth_or_email">veya e-posta ile</string>
+    <string name="auth_tab_sign_in">Giriş Yap</string>
+    <string name="auth_tab_create_account">Hesap Oluştur</string>
+    <string name="auth_field_name_optional">Adınız (İsteğe bağlı)</string>
+    <string name="auth_field_email">E-posta Adresi</string>
+    <string name="auth_field_password_create">Şifre Oluştur (8+ karakter)</string>
+    <string name="auth_field_password">Şifre</string>
+    <string name="auth_btn_forgot_password">Şifrenizi mi unuttunuz?</string>
+    <string name="auth_btn_sign_in_email">E-posta ile Giriş Yap</string>
+    <string name="auth_btn_continue_offline">Hesapsız Devam Et (Çevrimdışı Mod)</string>
+    <string name="auth_reset_title">Şifreyi Sıfırla</string>
+    <string name="auth_reset_body">Hesap e-postanızı girin, size bir şifre sıfırlama bağlantısı gönderelim.</string>
+    <string name="auth_reset_btn_send">Bağlantı Gönder</string>
+    <string name="auth_err_invalid_email">Lütfen geçerli bir e-posta adresi girin.</string>
+    <string name="auth_err_password_8">Şifre en az 8 karakter olmalıdır.</string>
+    <string name="auth_err_password_6">Şifre en az 6 karakter olmalıdır.</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_title">InkForm Planları</string>
+    <string name="sub_header_pro">InkForm Pro Görüş Etkin</string>
+    <string name="sub_desc_pro">Tüm cihaz içi Yapay Zeka Otomatik Alan Görüşü, Toplu Paketler, Biyometrik Mühürler ve SHA-256 denetimleri açık.</string>
+    <string name="sub_desc_free_live">Temel PDF doldurma, dolma kalem imzaları ve tarama sonsuza dek ücretsizdir. Otomatik algılama ve toplu paketler için yükseltin.</string>
+    <string name="sub_desc_free_preview">Temel PDF doldurma ve imzalama sonsuza dek ücretsizdir. Aşağıdaki tüm Pro Görüş özelliklerini yükümlülüksüz deneyin.</string>
+    <string name="sub_comparison_title">Ücretsiz vs. Pro Görüş</string>
+    <string name="sub_col_capability">Özellik</string>
+    <string name="sub_col_free">Ücretsiz</string>
+    <string name="sub_col_pro">Pro</string>
+    <string name="sub_choose_plan">Bir Plan Seçin</string>
+    <string name="sub_cd_selected_plan">Seçili plan</string>
+    <string name="sub_btn_switch_free">Standart Ücretsiz\'e Dön</string>
+    <string name="sub_btn_enable_foss">Pro Görüş\'ü Etkinleştir (Yerel Sürüm)</string>
+    <string name="sub_btn_continue_format">%1$s ile Devam Et</string>
+    <string name="sub_btn_unlock_preview_format">%1$s Önizlemesini Ücretsiz Aç</string>
+    <string name="sub_btn_manage_play">Play\'de Yönet</string>
+    <string name="sub_play_manage_hint">Planları yönetmek için Google Play Store -&gt; Ödemeler ve abonelikler bölümünü açın.</string>
+
+    <!-- Subscription Plans & Comparison Rows -->
+    <string name="plan_monthly_title">Aylık</string>
+    <string name="plan_monthly_price">$3.99 / ay</string>
+    <string name="plan_monthly_subtitle">Esnek aylık erişim</string>
+    <string name="plan_yearly_title">Yıllık</string>
+    <string name="plan_yearly_price">$24.99 / yıl</string>
+    <string name="plan_yearly_subtitle">Günlük evrak işleri için en iyi değer</string>
+    <string name="plan_yearly_badge" formatted="false">%48 Tasarruf</string>
+    <string name="plan_lifetime_title">Ömür Boyu</string>
+    <string name="plan_lifetime_price">$49.99 tek sefer</string>
+    <string name="plan_lifetime_subtitle">Bir kez öde, çevrimdışı Pro\'yu hep kullan</string>
+    <string name="plan_lifetime_badge">Tek Seferlik</string>
+
+    <string name="comp_included">Dahil</string>
+    <string name="comp_dash">—</string>
+    <string name="comp_studio">Dokun-Doldur PDF &amp; Kağıt Stüdyosu</string>
+    <string name="comp_sig_pad">Dolma Kalem İmza Paneli</string>
+    <string name="comp_sig_wells">3 Mürekkep</string>
+    <string name="comp_scanner">CameraX Kağıt Tarayıcı</string>
+    <string name="comp_watermarks">Filigransız &amp; Sınırsız Sayfa</string>
+    <string name="comp_profiles">AES-256 Şifreli Profiller</string>
+    <string name="comp_profiles_free">1 Profil</string>
+    <string name="comp_profiles_pro">Sınırsız</string>
+    <string name="comp_vision">Otomatik Alan Görüşü Algılama</string>
+    <string name="comp_vision_free">Demo Formlar</string>
+    <string name="comp_vision_pro">Her PDF veya Tarama</string>
+    <string name="comp_batch">Toplu Çoklu Form Paketi Doldurma</string>
+    <string name="comp_biometric">Biyometrik Kasa, Damgalar &amp; SHA-256</string>
+</resources>

@@ -7,6 +7,7 @@ import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
+import io.appfactory.inkform.R
 
 /**
  * Wraps AndroidX BiometricPrompt for unlocking the Pro Signature & Company Stamp Vault.
@@ -64,8 +65,8 @@ class BiometricVaultManager(
             val builder =
                 BiometricPrompt.PromptInfo
                     .Builder()
-                    .setTitle("Unlock Signature & Stamp Vault")
-                    .setSubtitle("Verify your identity to access saved seals and signatures")
+                    .setTitle(context.getString(R.string.biometric_prompt_title))
+                    .setSubtitle(context.getString(R.string.biometric_prompt_subtitle))
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 builder.setAllowedAuthenticators(modernAuthenticators)
             } else {
@@ -75,7 +76,7 @@ class BiometricVaultManager(
             }
             prompt.authenticate(builder.build())
         }.onFailure { err ->
-            onError(err.message ?: "Biometric authentication unavailable")
+            onError(err.message ?: context.getString(R.string.biometric_error_unavailable))
         }
     }
 }

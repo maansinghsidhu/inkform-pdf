@@ -1,0 +1,8 @@
+InkForm v1.0.0 — İlk Sürüm
+
+• Filigransız ve giriş duvarsız çevrimdışı PDF & kağıt form doldurma stüdyosu
+• Dolma kalem Bézier imza paneli (Prusya Mürekkebi, Arşiv Siyahı, Kızıl Mühür)
+• Temiz Parşömen & Yüksek Kontrast S/B özellikli CameraX kağıt tarayıcı
+• AES-256 şifreli Kimlik Profilleri & Biyometrik İmza/Damga Kasası
+• Pro cihaz içi Yapay Zeka Otomatik Alan algılama, toplu paketler & SHA-256 mühürler
+• Ana ekran Glance widget'ı, uygulama kısayolları & PDF paylaşım hedefi

@@ -1,0 +1,8 @@
+InkForm v1.0.0 — Lanzamiento inicial
+
+• Estudio sin conexión para rellenar y firmar PDF y papel sin marcas de agua ni registro
+• Panel de firma estilográfica Bézier (Tinta Prusia, Negro Archivo, Sello Carmesí)
+• Escáner CameraX con limpieza Vitela Limpia y B/N alto contraste
+• Perfiles cifrados AES-256 y bóveda biométrica de firmas y sellos
+• Pro Visión IA local, paquetes por lotes y sellos SHA-256
+• Widget Glance, atajos de app y destino para compartir PDF

@@ -1,0 +1,8 @@
+InkForm v1.0.0 — Rilascio iniziale
+
+• Studio offline per compilare e firmare PDF e carta senza filigrane né login
+• Pannello firma stilografica Bézier (Blu di Prussia, Nero Archivio, Sigillo Cremisi)
+• Scanner CameraX con pulizia Pergamena Pulita e B/N alto contrasto
+• Profili cifrati AES-256 e cassaforte biometrica per firme e timbri
+• Pro Visione IA locale, pacchetti in blocco e sigilli di verifica SHA-256
+• Widget Glance, scorciatoie app e destinazione condivisione PDF

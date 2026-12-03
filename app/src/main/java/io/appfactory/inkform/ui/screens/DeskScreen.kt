@@ -52,13 +52,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.inkform.R
 import io.appfactory.inkform.domain.demo.DemoFormCatalog
 import io.appfactory.inkform.domain.demo.DemoFormTemplate
 import io.appfactory.inkform.domain.model.BatchPacketResult
 import io.appfactory.inkform.domain.model.FormDocument
-import io.appfactory.inkform.domain.model.FormSourceType
 import io.appfactory.inkform.domain.model.IdentityProfile
 import io.appfactory.inkform.platform.AppTier
 import io.appfactory.inkform.ui.DeskUiState
@@ -121,7 +122,7 @@ fun DeskScreen(
         }
         item {
             Text(
-                text = "Recent Drafting Desk",
+                text = stringResource(R.string.desk_recent_title),
                 style = MaterialTheme.typography.headlineSmall,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.padding(top = 4.dp),
@@ -168,16 +169,16 @@ private fun DeleteDocumentDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Delete Document?") },
-        text = { Text("Remove \"${doc.title}\" and all annotations from your device? This cannot be undone.") },
+        title = { Text(stringResource(R.string.desk_delete_dialog_title)) },
+        text = { Text(stringResource(R.string.desk_delete_dialog_body, doc.title)) },
         confirmButton = {
             TextButton(onClick = onConfirm) {
-                Text("Delete", color = MaterialTheme.colorScheme.error)
+                Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error)
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         },
     )
@@ -195,12 +196,12 @@ private fun DeskTopHeader(
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = "InkForm",
+                text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.displaySmall,
                 color = MaterialTheme.colorScheme.primary,
             )
             Text(
-                text = "Offline PDF Fill & Sign • Zero Watermarks",
+                text = stringResource(R.string.desk_tagline),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -227,7 +228,7 @@ private fun DeskActionFolio(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(
-                text = "Drafting Desk",
+                text = stringResource(R.string.desk_action_title),
                 style = MaterialTheme.typography.titleMedium,
             )
             Row(
@@ -241,7 +242,11 @@ private fun DeskActionFolio(
                 ) {
                     Icon(Icons.Outlined.FileOpen, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Open PDF", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        stringResource(R.string.desk_btn_open_pdf),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
                 OutlinedButton(
                     onClick = onOpenScanner,
@@ -250,7 +255,11 @@ private fun DeskActionFolio(
                 ) {
                     Icon(Icons.Outlined.CameraAlt, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Snap Paper", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        stringResource(R.string.desk_btn_snap_paper),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
             BatchPacketBanner(
@@ -292,16 +301,18 @@ private fun BatchPacketBanner(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text =
-                    if (tier == AppTier.PRO) {
-                        "Batch Auto-Fill 3-Form Packet"
-                    } else {
-                        "Pro: Batch Multi-Form Packet Auto-Fill"
-                    },
+                    stringResource(
+                        if (tier == AppTier.PRO) {
+                            R.string.desk_batch_pro_title
+                        } else {
+                            R.string.desk_batch_free_title
+                        },
+                    ),
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.onTertiaryContainer,
                 )
                 Text(
-                    text = "Apply active profile + signature + SHA-256 seals across all packet forms",
+                    text = stringResource(R.string.desk_batch_subtitle),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.8f),
                 )
@@ -332,7 +343,7 @@ private fun ActiveProfileStrip(
             )
             Spacer(modifier = Modifier.width(6.dp))
             Text(
-                text = "Active Auto-Fill Identity",
+                text = stringResource(R.string.desk_active_identity),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -342,11 +353,11 @@ private fun ActiveProfileStrip(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             profiles.forEach { profile ->
-                val subtitle = profile.fullName.ifBlank { profile.category.displayLabel }
+                val subtitle = profile.fullName.ifBlank { stringResource(profile.category.displayLabelRes) }
                 FilterChip(
                     selected = profile.id == activeProfileId,
                     onClick = { onSelectProfile(profile.id) },
-                    label = { Text("${profile.label} ($subtitle)") },
+                    label = { Text(stringResource(R.string.desk_profile_chip_format, profile.label, subtitle)) },
                 )
             }
         }
@@ -357,7 +368,7 @@ private fun ActiveProfileStrip(
 private fun DemoFormsStarterSection(onOpenDemoForm: (DemoFormTemplate) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
-            text = "Interactive Demo Forms (Offline Ready)",
+            text = stringResource(R.string.desk_demo_forms_title),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -380,18 +391,23 @@ private fun DemoFormsStarterSection(onOpenDemoForm: (DemoFormTemplate) -> Unit) 
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         Text(
-                            text = "${template.category.uppercase()} • ${template.pages.size}P",
+                            text =
+                            stringResource(
+                                R.string.desk_demo_badge_format,
+                                stringResource(template.categoryRes).uppercase(),
+                                template.pages.size,
+                            ),
                             style = MaterialTheme.typography.labelSmall,
                             color = highContrastBrassInk(),
                         )
                         Text(
-                            text = template.title,
+                            text = stringResource(template.titleRes),
                             style = MaterialTheme.typography.titleSmall,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                         )
                         Text(
-                            text = "Tap to Fill & Sign",
+                            text = stringResource(R.string.desk_demo_tap_cta),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.primary,
                         )
@@ -420,15 +436,15 @@ private fun EmptyDeskCard(onTryFirstDemo: () -> Unit) {
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(34.dp),
             )
-            Text("Your Drafting Desk is Ready", style = MaterialTheme.typography.headlineSmall)
+            Text(stringResource(R.string.desk_empty_title), style = MaterialTheme.typography.headlineSmall)
             Text(
-                text = "Open any PDF, snap a paper form, or launch a realistic sample form in one tap.",
+                text = stringResource(R.string.desk_empty_body),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(4.dp))
             Button(onClick = onTryFirstDemo) {
-                Text("Try Sample Lease Form")
+                Text(stringResource(R.string.desk_empty_cta))
             }
         }
     }
@@ -464,7 +480,12 @@ private fun DocumentFolioCard(
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        text = "${doc.sourceType.displayLabel()} • ${doc.pageCount} page(s)",
+                        text =
+                        stringResource(
+                            R.string.desk_doc_meta_format,
+                            stringResource(doc.sourceType.displayLabelRes),
+                            doc.pageCount,
+                        ),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -487,20 +508,24 @@ private fun DocumentFolioCard(
                 ) {
                     Icon(Icons.Outlined.EditNote, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Fill & Sign", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        stringResource(R.string.desk_btn_fill_sign),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = onExport) {
                         Icon(
                             imageVector = Icons.Outlined.IosShare,
-                            contentDescription = "Export flattened PDF",
+                            contentDescription = stringResource(R.string.desk_cd_export_pdf),
                             tint = MaterialTheme.colorScheme.primary,
                         )
                     }
                     IconButton(onClick = onDelete) {
                         Icon(
                             imageVector = Icons.Outlined.DeleteOutline,
-                            contentDescription = "Delete document",
+                            contentDescription = stringResource(R.string.desk_cd_delete_doc),
                             tint = MaterialTheme.colorScheme.error,
                         )
                     }
@@ -517,12 +542,19 @@ private fun BatchPacketResultDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Batch Packet Complete", style = MaterialTheme.typography.headlineSmall) },
+        title = {
+            Text(stringResource(R.string.desk_batch_complete_title), style = MaterialTheme.typography.headlineSmall)
+        },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text = "${result.packetName}: auto-filled ${result.totalFieldsApplied} fields across " +
-                        "${result.documentsUpdated} PDFs and stamped SHA-256 seals.",
+                    text =
+                    stringResource(
+                        R.string.desk_batch_complete_body,
+                        result.packetName,
+                        result.totalFieldsApplied,
+                        result.documentsUpdated,
+                    ),
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 result.auditDigests.firstOrNull()?.let { firstDigest ->
@@ -531,13 +563,7 @@ private fun BatchPacketResultDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text("Done") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_done)) }
         },
     )
-}
-
-private fun FormSourceType.displayLabel(): String = when (this) {
-    FormSourceType.PDF -> "PDF Document"
-    FormSourceType.CAMERA_SCAN -> "Scanned Paper"
-    FormSourceType.DEMO_FORM -> "Sample Form"
 }

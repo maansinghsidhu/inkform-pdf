@@ -53,12 +53,14 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import io.appfactory.inkform.R
 import io.appfactory.inkform.domain.model.InkColorPreset
 import io.appfactory.inkform.domain.model.SavedSignature
 import io.appfactory.inkform.domain.model.SignatureStroke
@@ -80,8 +82,11 @@ fun SignaturePadDialog(
 ) {
     val haptics = LocalHapticFeedback.current
     var isInitials by rememberSaveable(initialsMode) { mutableStateOf(initialsMode) }
+    val defaultLabel =
+        stringResource(if (initialsMode) R.string.sig_default_initials_label else R.string.sig_default_primary_label)
+    val fallbackLabel = stringResource(R.string.sig_fallback_label)
     var label by rememberSaveable(initialsMode) {
-        mutableStateOf(if (initialsMode) "My Initials" else "Primary Signature")
+        mutableStateOf(defaultLabel)
     }
     var selectedInk by rememberSaveable { mutableLongStateOf(defaultInkColorHex) }
     var nibWeight by rememberSaveable { mutableFloatStateOf(2.8f) }
@@ -122,7 +127,7 @@ fun SignaturePadDialog(
                 onSave(
                     SavedSignature(
                         id = "sig_${UUID.randomUUID()}",
-                        label = label.trim().ifBlank { "Signature" },
+                        label = label.trim().ifBlank { fallbackLabel },
                         isInitials = isInitials,
                         inkColorHex = selectedInk,
                         strokeWidthDp = nibWeight,
@@ -169,7 +174,7 @@ private fun SignaturePadDialogBody(
             OutlinedTextField(
                 value = label,
                 onValueChange = onLabelChange,
-                label = { Text("Label") },
+                label = { Text(stringResource(R.string.sig_pad_field_label)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -217,12 +222,23 @@ private fun SignaturePadHeader(
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Text(
-            text = if (isInitials) "Fountain Pen Initials" else "Fountain Pen Signature",
+            text =
+            stringResource(
+                if (isInitials) R.string.sig_pad_title_initials else R.string.sig_pad_title_signature,
+            ),
             style = MaterialTheme.typography.headlineSmall,
         )
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            FilterChip(selected = !isInitials, onClick = { onToggleInitials(false) }, label = { Text("Signature") })
-            FilterChip(selected = isInitials, onClick = { onToggleInitials(true) }, label = { Text("Initials") })
+            FilterChip(
+                selected = !isInitials,
+                onClick = { onToggleInitials(false) },
+                label = { Text(stringResource(R.string.sig_pad_chip_signature)) },
+            )
+            FilterChip(
+                selected = isInitials,
+                onClick = { onToggleInitials(true) },
+                label = { Text(stringResource(R.string.sig_pad_chip_initials)) },
+            )
         }
     }
 }
@@ -236,6 +252,7 @@ private fun SignaturePadSurface(
     onStrokeCommitted: () -> Unit,
 ) {
     var canvasSize by remember { mutableStateOf(IntSize(1, 1)) }
+    val padCd = stringResource(R.string.sig_pad_cd)
     Box(
         modifier =
         Modifier
@@ -244,7 +261,7 @@ private fun SignaturePadSurface(
             .clip(RoundedCornerShape(14.dp))
             .background(Color(0xFFFBF9F4))
             .border(1.2.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(14.dp))
-            .semantics { contentDescription = "Fountain pen signature pad" }
+            .semantics { contentDescription = padCd }
             .onSizeChanged { canvasSize = it }
             .pointerInput(Unit) {
                 awaitEachGesture {
@@ -283,7 +300,7 @@ private fun SignaturePadSurface(
         )
         if (strokes.isEmpty() && activePoints.isEmpty()) {
             Text(
-                text = "Sign or tap cleanly with finger or stylus",
+                text = stringResource(R.string.sig_pad_hint),
                 style = MaterialTheme.typography.bodySmall,
                 color = GraphiteAnnotationOnSurfaceVariant,
                 modifier = Modifier.align(Alignment.Center),
@@ -307,12 +324,12 @@ private fun SignaturePadActions(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            TextButton(onClick = onUndo, enabled = hasStrokes) { Text("Undo") }
-            TextButton(onClick = onClear, enabled = hasStrokes) { Text("Clear") }
+            TextButton(onClick = onUndo, enabled = hasStrokes) { Text(stringResource(R.string.action_undo)) }
+            TextButton(onClick = onClear, enabled = hasStrokes) { Text(stringResource(R.string.action_clear)) }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = onDismiss) { Text("Cancel") }
-            Button(onClick = onSave, enabled = hasStrokes) { Text("Save") }
+            OutlinedButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+            Button(onClick = onSave, enabled = hasStrokes) { Text(stringResource(R.string.action_save)) }
         }
     }
 }
@@ -346,7 +363,7 @@ private fun InkWellAndNibRow(
         Spacer(modifier = Modifier.width(6.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = "Nib ${"%.1f".format(nibWeight)}pt",
+                text = stringResource(R.string.sig_pad_nib_format, nibWeight),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

@@ -31,6 +31,7 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import io.appfactory.inkform.InkFormApplication
 import io.appfactory.inkform.MainActivity
+import io.appfactory.inkform.R
 import io.appfactory.inkform.domain.model.FormStatus
 import kotlinx.coroutines.flow.first
 
@@ -87,8 +88,13 @@ private fun InkFormWidgetContent(
     val subtitleText =
         when {
             summary.totalDocs > 0 && summary.latestTitle != null ->
-                "${summary.signedDocs}/${summary.totalDocs} signed • ${summary.latestTitle}"
-            else -> "Offline PDF Fill & Sign • Zero Watermarks"
+                context.getString(
+                    R.string.widget_subtitle_count_format,
+                    summary.signedDocs,
+                    summary.totalDocs,
+                    summary.latestTitle,
+                )
+            else -> context.getString(R.string.widget_subtitle_empty)
         }
 
     Column(
@@ -100,7 +106,7 @@ private fun InkFormWidgetContent(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "InkForm Desk",
+            text = context.getString(R.string.widget_title),
             style =
             TextStyle(
                 color = titleColor,
@@ -117,7 +123,7 @@ private fun InkFormWidgetContent(
         Spacer(modifier = GlanceModifier.height(10.dp))
         Row(modifier = GlanceModifier.fillMaxWidth()) {
             WidgetLaunchButton(
-                label = "Snap Form",
+                label = context.getString(R.string.widget_btn_snap),
                 bg = primaryBg,
                 fg = primaryFg,
                 intent = buildLaunchIntent(context, ACTION_SNAP_FORM),
@@ -125,7 +131,7 @@ private fun InkFormWidgetContent(
             )
             Spacer(modifier = GlanceModifier.width(8.dp))
             WidgetLaunchButton(
-                label = "Sign Last",
+                label = context.getString(R.string.widget_btn_sign_last),
                 bg = accentBg,
                 fg = accentFg,
                 intent = buildLaunchIntent(context, ACTION_SIGN_LAST),

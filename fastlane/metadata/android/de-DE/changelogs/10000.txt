@@ -1,0 +1,8 @@
+InkForm v1.0.0 — Erstveröffentlichung
+
+• Offline-Studio für PDFs & Papierformulare ohne Wasserzeichen und ohne Login-Zwang
+• Füllfeder-Signaturpad mit Bézier-Glättung (Preußisch Blau, Archivschwarz, Karmesinrot)
+• CameraX-Papierscanner mit Pergament-Rein & S/W-Kontrast-Filter
+• AES-256-verschlüsselte Identitätsprofile & biometrischer Signatur-/Stempeltresor
+• Pro KI-Felderkennung auf dem Gerät, Stapelpakete & SHA-256-Prüfsiegel
+• Glance-Startbildschirm-Widget, App-Shortcuts & PDF-Teilen-Ziel

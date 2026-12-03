@@ -1,6 +1,7 @@
 package io.appfactory.inkform.data.prefs
 
 import android.content.Context
+import androidx.annotation.StringRes
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
@@ -11,6 +12,7 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStoreFile
+import io.appfactory.inkform.R
 import io.appfactory.inkform.domain.model.InkColorPreset
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -50,6 +52,16 @@ enum class ThemeMode(
     SYSTEM("System"),
     LIGHT("Warm Vellum"),
     DARK("Drafting Slate"),
+    ;
+
+    @get:StringRes
+    val displayLabelRes: Int
+        get() =
+            when (this) {
+                SYSTEM -> R.string.theme_system
+                LIGHT -> R.string.theme_light
+                DARK -> R.string.theme_dark
+            }
 }
 
 enum class DateFormatPreset(
@@ -60,6 +72,15 @@ enum class DateFormatPreset(
     US("MM/dd/yyyy", "11/29/2026"),
     EDITORIAL("MMM d, yyyy", "Nov 29, 2026"),
     ;
+
+    @get:StringRes
+    val sampleLabelRes: Int
+        get() =
+            when (this) {
+                ISO -> R.string.date_sample_iso
+                US -> R.string.date_sample_us
+                EDITORIAL -> R.string.date_sample_editorial
+            }
 
     fun formatToday(): String = LocalDate.now().format(DateTimeFormatter.ofPattern(pattern))
 }

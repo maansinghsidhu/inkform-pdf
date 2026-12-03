@@ -1,0 +1,31 @@
+Substitua editores pesados por assinatura por um estúdio calmo e 100% offline para PDFs e formulários em papel.
+Preencha PDFs, fotografe papéis com a câmera e assine com um traço natural de caneta-tinteiro — tudo no seu aparelho.
+Sem login obrigatório, sem marcas d'água, sem limite de páginas e nenhum dado sai do seu telefone.
+
+Projetado como uma mesa de desenho de arquiteto com modo claro Velino Quente e modo escuro Ardósia, o InkForm abre direto nos seus documentos para você concluir qualquer papelada em segundos.
+
+RECURSOS PRINCIPAIS (GRÁTIS PARA SEMPRE)
+• Estúdio de toque para PDF e formulários: Insira texto, marcas de seleção (✓), X (✕), datas e iniciais em qualquer ponto de PDFs ou papéis escaneados.
+• Painel de assinatura à tinteiro: Traços Bézier sensíveis à velocidade com seleção de espessura e tintas Azul Prússia, Preto Arquivo ou Selo Carmesim.
+• Scanner de formulários em papel: Capture formulários físicos com CameraX e aplique limpeza Velino Limpo ou P&B Alto Contraste.
+• Perfil de identidade criptografado AES-256: Armazene seus dados pessoais localmente com Android Keystore para reutilização rápida.
+• Modelos de demonstração integrados: Pratique na hora com modelos de renovação de aluguel, autorização médica e W-9.
+• Exportação limpa: Exporte e compartilhe PDFs nítidos, sem marcas d'água nem limites de página.
+
+PRO VISÃO IA NO DISPOSITIVO E AUTOMAÇÃO
+• Detecção automática de campos por IA: Identifica linhas em branco, caixas, caixas de seleção, linhas de assinatura e campos AcroForm, rotula cada campo e preenche com seu perfil em 1 toque — 100% offline.
+• Perfis de identidade ilimitados: Alterne facilmente entre perfis Pessoal, Empresarial e Familiar.
+• Cofre biométrico de assinaturas e carimbos: Proteja assinaturas salvas e carimbos oficiais (Aprovado e Assinado, Carimbo da Empresa, Confidencial, Checksum Verificado) com biometria ou bloqueio do aparelho.
+• Preenchimento em lote e selo SHA-256: Aplique um perfil em pacotes com vários documentos e incorpore resumos SHA-256 verificáveis ao exportar.
+
+FEITO PARA ANDROID
+• Leitor de PDF padrão e destino de compartilhamento: Abra PDFs e fotos direto do e-mail, mensageiros ou gerenciadores de arquivos.
+• Widget Jetpack Glance: Abra o scanner de papel ou retome seu último PDF direto da tela inicial.
+• Atalhos fixados no app: Pressione e segure o ícone para acesso instantâneo a Fotografar, Assinar último PDF ou Perfis.
+• Layout adaptável e acessibilidade: Barra inferior no celular, trilho lateral em tablets, paleta Material You e tipografia legível até escala 1.5x.
+
+GARANTIA DE PRIVACIDADE E CÓDIGO ABERTO
+• Núcleo 100% offline: Tudo roda localmente — sem envio à nuvem para escanear, preencher ou assinar.
+• Zero anúncios, zero rastreadores, zero marcas d'água: Seus documentos nunca são monetizados nem marcados.
+• Compilação FOSS verificável: A versão F-Droid / GitHub remove totalmente Google Play Services e Firebase e não pede permissão de Internet.
+• Sincronização opcional apenas no Play: Login com Google e backup portátil em JSON permanecem estritamente opcionais nos Ajustes.

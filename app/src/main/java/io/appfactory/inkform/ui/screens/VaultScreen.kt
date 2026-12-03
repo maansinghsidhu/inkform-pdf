@@ -51,9 +51,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.inkform.R
 import io.appfactory.inkform.domain.model.CompanyStamp
 import io.appfactory.inkform.domain.model.IdentityProfile
 import io.appfactory.inkform.domain.model.SavedSignature
@@ -100,7 +102,7 @@ fun VaultScreen(
         modifier = modifier.fillMaxSize().padding(horizontal = 18.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Identity & Signature Vault", style = MaterialTheme.typography.headlineMedium)
+        Text(stringResource(R.string.vault_title), style = MaterialTheme.typography.headlineMedium)
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -108,12 +110,12 @@ fun VaultScreen(
             FilterChip(
                 selected = !showSignaturesTab,
                 onClick = { showSignaturesTab = false },
-                label = { Text("Identity Profiles") },
+                label = { Text(stringResource(R.string.vault_tab_profiles)) },
             )
             FilterChip(
                 selected = showSignaturesTab,
                 onClick = { showSignaturesTab = true },
-                label = { Text("Signatures & Stamps") },
+                label = { Text(stringResource(R.string.vault_tab_signatures)) },
             )
         }
 
@@ -187,7 +189,7 @@ private fun ProfilesVaultList(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "AES-256-GCM Encrypted On-Device • Never leaves your phone",
+                        text = stringResource(R.string.vault_encryption_banner),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                     )
@@ -197,9 +199,9 @@ private fun ProfilesVaultList(
         if (profiles.isEmpty()) {
             item {
                 VaultEmptyCard(
-                    title = "No Identity Profiles",
-                    subtitle = "Save an encrypted Personal, Business, or Family profile for 1-tap auto-fill.",
-                    buttonLabel = "Create First Profile",
+                    title = stringResource(R.string.vault_empty_profiles_title),
+                    subtitle = stringResource(R.string.vault_empty_profiles_body),
+                    buttonLabel = stringResource(R.string.vault_empty_profiles_cta),
                     onAction = onAddProfile,
                 )
             }
@@ -222,7 +224,11 @@ private fun ProfilesVaultList(
             Button(onClick = onAddProfile, modifier = Modifier.fillMaxWidth()) {
                 Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("Add Identity Profile", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    stringResource(R.string.vault_btn_add_profile),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }
@@ -260,12 +266,12 @@ private fun ProfileCard(
                 horizontalArrangement = Arrangement.End,
             ) {
                 IconButton(onClick = onEdit) {
-                    Icon(Icons.Outlined.Edit, contentDescription = "Edit profile")
+                    Icon(Icons.Outlined.Edit, contentDescription = stringResource(R.string.vault_cd_edit_profile))
                 }
                 IconButton(onClick = onDelete) {
                     Icon(
                         imageVector = Icons.Outlined.DeleteOutline,
-                        contentDescription = "Delete profile",
+                        contentDescription = stringResource(R.string.vault_cd_delete_profile),
                         tint = MaterialTheme.colorScheme.error,
                     )
                 }
@@ -286,7 +292,7 @@ private fun ProfileCardHeader(
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = "${profile.label} • ${profile.category.displayLabel}",
+                text = "${profile.label} • ${stringResource(profile.category.displayLabelRes)}",
                 style = MaterialTheme.typography.labelSmall,
                 color = highContrastBrassInk(),
             )
@@ -300,7 +306,7 @@ private fun ProfileCardHeader(
         if (isActive) {
             Icon(
                 imageVector = Icons.Outlined.CheckCircle,
-                contentDescription = "Active profile",
+                contentDescription = stringResource(R.string.vault_cd_active_profile),
                 tint = MaterialTheme.colorScheme.primary,
             )
         }
@@ -311,7 +317,7 @@ private fun ProfileCardHeader(
 private fun ProfileCardDetails(profile: IdentityProfile) {
     if (profile.decryptionError) {
         Text(
-            text = "Encryption key unavailable on this device. Tap Edit to re-enter details.",
+            text = stringResource(R.string.vault_decryption_error),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.error,
         )
@@ -387,16 +393,16 @@ private fun LockedSignatureVaultCard(
                 modifier = Modifier.size(40.dp),
             )
             Spacer(modifier = Modifier.height(10.dp))
-            Text("Biometric Vault Locked", style = MaterialTheme.typography.headlineSmall)
+            Text(stringResource(R.string.vault_locked_title), style = MaterialTheme.typography.headlineSmall)
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "Authenticate to inspect saved fountain-pen signatures and official company seals.",
+                text = stringResource(R.string.vault_locked_body),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(16.dp))
             Button(onClick = onUnlock) {
-                Text("Unlock Signature Vault")
+                Text(stringResource(R.string.vault_btn_unlock))
             }
         }
     }
@@ -422,26 +428,14 @@ private fun SignaturesAndStampsList(
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Button(onClick = { onDrawSignature(false) }, modifier = Modifier.weight(1f)) {
-                    Icon(Icons.Outlined.Draw, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text("New Signature", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-                OutlinedButton(onClick = { onDrawSignature(true) }, modifier = Modifier.weight(1f)) {
-                    Text("New Initials", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-            }
+            NewSignatureActionRow(onDrawSignature = onDrawSignature)
         }
         if (vaultState.signatures.isEmpty()) {
             item {
                 VaultEmptyCard(
-                    title = "No Saved Signatures",
-                    subtitle = "Draw a smooth fountain-pen signature or initials to reuse offline.",
-                    buttonLabel = "Draw Signature",
+                    title = stringResource(R.string.vault_empty_signatures_title),
+                    subtitle = stringResource(R.string.vault_empty_signatures_body),
+                    buttonLabel = stringResource(R.string.vault_empty_signatures_cta),
                     onAction = { onDrawSignature(false) },
                 )
             }
@@ -464,9 +458,12 @@ private fun SignaturesAndStampsList(
         if (vaultState.stamps.isEmpty()) {
             item {
                 VaultEmptyCard(
-                    title = "No Company Stamps",
-                    subtitle = "Create verified, approved, or confidential ink stamps for rapid form stamping.",
-                    buttonLabel = if (tier == AppTier.PRO) "New Stamp" else "Preview Pro",
+                    title = stringResource(R.string.vault_empty_stamps_title),
+                    subtitle = stringResource(R.string.vault_empty_stamps_body),
+                    buttonLabel =
+                    stringResource(
+                        if (tier == AppTier.PRO) R.string.vault_btn_new_stamp else R.string.vault_btn_preview_pro,
+                    ),
                     onAction = { if (tier == AppTier.PRO) onAddStamp() else onOpenProSheet() },
                 )
             }
@@ -488,6 +485,31 @@ private fun SignaturesAndStampsList(
 }
 
 @Composable
+private fun NewSignatureActionRow(onDrawSignature: (Boolean) -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Button(onClick = { onDrawSignature(false) }, modifier = Modifier.weight(1f)) {
+            Icon(Icons.Outlined.Draw, contentDescription = null, modifier = Modifier.size(16.dp))
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(
+                stringResource(R.string.vault_btn_new_signature),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        OutlinedButton(onClick = { onDrawSignature(true) }, modifier = Modifier.weight(1f)) {
+            Text(
+                stringResource(R.string.vault_btn_new_initials),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+@Composable
 private fun StampsSectionHeader(
     tier: AppTier,
     onAddStamp: () -> Unit,
@@ -499,7 +521,10 @@ private fun StampsSectionHeader(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = if (tier == AppTier.PRO) "Company & Audit Stamps" else "Company Stamps (Pro)",
+            text =
+            stringResource(
+                if (tier == AppTier.PRO) R.string.vault_stamps_header_pro else R.string.vault_stamps_header_free,
+            ),
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.weight(1f).padding(end = 8.dp),
         )
@@ -511,7 +536,10 @@ private fun StampsSectionHeader(
             )
             Spacer(modifier = Modifier.width(4.dp))
             Text(
-                text = if (tier == AppTier.PRO) "New Stamp" else "Preview Pro",
+                text =
+                stringResource(
+                    if (tier == AppTier.PRO) R.string.vault_btn_new_stamp else R.string.vault_btn_preview_pro,
+                ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -546,7 +574,12 @@ private fun SignatureVaultCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "${signature.label}${if (signature.isInitials) " (Initials)" else ""}",
+                    text =
+                    if (signature.isInitials) {
+                        stringResource(R.string.vault_signature_initials_format, signature.label)
+                    } else {
+                        signature.label
+                    },
                     style = MaterialTheme.typography.titleSmall,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -555,7 +588,7 @@ private fun SignatureVaultCard(
                 IconButton(onClick = onDelete) {
                     Icon(
                         imageVector = Icons.Outlined.DeleteOutline,
-                        contentDescription = "Delete signature",
+                        contentDescription = stringResource(R.string.vault_cd_delete_signature),
                         tint = MaterialTheme.colorScheme.error,
                     )
                 }
@@ -609,7 +642,7 @@ private fun StampVaultCard(
                 IconButton(onClick = onDelete) {
                     Icon(
                         imageVector = Icons.Outlined.DeleteOutline,
-                        contentDescription = "Delete stamp",
+                        contentDescription = stringResource(R.string.vault_cd_delete_stamp),
                         tint = MaterialTheme.colorScheme.error,
                     )
                 }

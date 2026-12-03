@@ -1,0 +1,31 @@
+Remplacez les éditeurs lourds par abonnement par un studio serein et 100 % hors ligne pour PDF et formulaires papier.
+Remplissez des PDF, photographiez vos papiers avec l'appareil photo et signez d'un trait naturel de stylo-plume — directement sur votre appareil.
+Sans mur de connexion, sans filigrane, sans limite de pages et aucune donnée ne quitte votre téléphone.
+
+Conçu comme une table d'architecte avec mode clair Vélin Chaud et mode sombre Ardoise, InkForm s'ouvre directement sur vos documents pour régler vos démarches en quelques secondes.
+
+FONCTIONNALITÉS PRINCIPALES (GRATUITES À VIE)
+• Studio tactile PDF et papier : Placez du texte, des coches (✓), des croix (✕), des dates et des initiales partout sur vos PDF ou documents numérisés.
+• Zone de signature au stylo-plume : Tracés Bézier sensibles à la vitesse avec largeur de plume réglable et encres Encre de Prusse, Noir Archive ou Sceau Cramoisi.
+• Scanner de formulaires papier : Capturez vos papiers avec CameraX et appliquez les filtres Vélin Net ou Noir & Blanc contrasté.
+• Profil d'identité chiffré AES-256 : Enregistrez vos coordonnées localement via Android Keystore pour les réutiliser instantanément.
+• Modèles de démonstration intégrés : Entraînez-vous immédiatement avec des modèles de bail, d'autorisation médicale et de W-9.
+• Exports propres : Exportez et partagez des PDF nets, sans filigrane et sans plafond de pages.
+
+PRO VISION IA LOCALE & AUTOMATISATION
+• Détection automatique des champs par IA : Repère les lignes, cases, cases à cocher, zones de signature et widgets AcroForm, les nomme sémantiquement et les remplit depuis votre profil en un geste — 100 % hors ligne.
+• Profils d'identité illimités : Passez facilement d'un profil Personnel à Entreprise ou Famille.
+• Coffre biométrique de signatures et tampons : Protégez vos signatures et cachets officiels (Approuvé et signé, Cachet d'entreprise, Confidentiel, Empreinte vérifiée) par empreinte ou code.
+• Dossiers par lot et sceau SHA-256 : Appliquez un profil sur tout un dossier multi-documents et intégrez une empreinte SHA-256 infalsifiable à l'export.
+
+PENSÉ POUR ANDROID
+• Visionneuse PDF par défaut et cible de partage : Ouvrez vos PDF et photos depuis vos e-mails, messageries ou gestionnaires de fichiers.
+• Widget d'accueil Jetpack Glance : Lancez le scanner papier ou reprenez votre dernier PDF depuis l'écran d'accueil.
+• Raccourcis d'application : Appui long sur l'icône pour accéder à Scanner, Dernier PDF ou Profils.
+• Interface adaptative et accessibilité : Barre inférieure sur téléphone, rail latéral sur tablette, palette Material You et lisibilité jusqu'à 1.5x.
+
+GARANTIE DE CONFIDENTIALITÉ ET OPEN SOURCE
+• Cœur 100 % hors ligne : Tout s'exécute sur votre appareil — aucun envoi cloud requis pour scanner, remplir ou signer.
+• Zéro pub, zéro traceur, zéro filigrane : Vos documents ne sont jamais monétisés ni marqués.
+• Version FOSS vérifiable : L'édition F-Droid / GitHub supprime totalement Google Play Services et Firebase et ne demande aucune permission Internet.
+• Synchro optionnelle sur Google Play uniquement : La connexion Google et l'export JSON portable restent strictement facultatifs dans Paramètres.

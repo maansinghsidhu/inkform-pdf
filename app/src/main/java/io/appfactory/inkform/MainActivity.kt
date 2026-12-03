@@ -1,5 +1,6 @@
 package io.appfactory.inkform
 
+import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.net.Uri
@@ -16,6 +17,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.fragment.app.FragmentActivity
 import io.appfactory.inkform.data.prefs.InkFormSettings
 import io.appfactory.inkform.data.prefs.ThemeMode
+import io.appfactory.inkform.platform.AppLocaleManager
 import io.appfactory.inkform.ui.AppRoot
 import io.appfactory.inkform.ui.LaunchDirective
 import io.appfactory.inkform.ui.theme.InkFormTheme
@@ -24,6 +26,10 @@ class MainActivity : FragmentActivity() {
     private val container: AppContainer
         get() = (application as InkFormApplication).container
     private val launchDirectiveState = mutableStateOf(LaunchDirective())
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocaleManager.wrapContext(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

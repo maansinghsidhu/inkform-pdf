@@ -1,0 +1,31 @@
+Ersetze überladene Abo-Editoren durch ein ruhiges, 100 % offline arbeitendes Studio für PDFs und Papierformulare.
+Fülle PDFs aus, fotografiere Papierformulare mit der Kamera und unterschreibe mit einem natürlichen Füllfeder-Strich — direkt auf deinem Gerät.
+Kein Anmeldezwang, keine Wasserzeichen, keine Seitenbegrenzung, und keine Daten verlassen dein Smartphone.
+
+Gestaltet wie ein Architekten-Arbeitstisch mit hellem „Warmes Pergament“- und dunklem „Zeichenschiefer“-Design öffnet InkForm direkt deine Dokumente, damit du Papierkram in Sekunden erledigst.
+
+KERNFUNKTIONEN (DAUERHAFT KOSTENLOS)
+• Tipp-Ausfüllstudio für PDF & Papier: Platziere Text, Häkchen (✓), Kreuze (✕), Daten und Initialen beliebig auf PDFs oder gescannten Dokumenten.
+• Füllfeder-Signaturpad: Geschwindigkeitsabhängige Bézier-Striche mit einstellbarer Federbreite und Preußisch Blau, Archivschwarz oder Karmesinrot.
+• Papierformular-Scanner: Erfasse Papierdokumente mit CameraX und reinige Schatten mit „Pergament-Rein“ oder „S/W Kontrast“.
+• AES-256-verschlüsseltes Identitätsprofil: Speichere persönliche Daten lokal mit Android Keystore-Verschlüsselung für schnelle Wiederverwendung.
+• Integrierte Musterformulare: Teste sofort anhand der enthaltenen Vorlagen für Mietvertragsverlängerung, medizinische Einwilligung und W-9.
+• Saubere Exporte: Exportiere und teile gestochen scharfe PDFs ohne Wasserzeichen und Seitenlimits.
+
+PRO LOKALE KI-ERKENNUNG & AUTOMATION
+• KI-Auto-Felderkennung auf dem Gerät: Erkennt leere Linien, Kästchen, Kontrollkästchen, Unterschriftszeilen und PDF-AcroForm-Felder, ordnet Bezeichnungen zu und füllt sie mit einem Tipp aus deinem Profil aus — 100 % offline.
+• Unbegrenzte Identitätsprofile: Wechsle nahtlos zwischen Privat-, Geschäfts- und Familienprofilen.
+• Biometrischer Signatur- & Stempeltresor: Schütze gespeicherte Unterschriften und offizielle Stempel (Geprüft & signiert, Firmensiegel, Vertraulich, Prüfsumme bestätigt) per Fingerabdruck oder Gerätesperre.
+• Stapelpakete & SHA-256-Prüfsiegel: Wende Profile auf mehrteilige Dokumentpakete an und bette fälschungssichere SHA-256-Prüfsummen beim Export ein.
+
+GEMACHT FÜR ANDROID
+• Standard-PDF-Handler & Teilen-Ziel: Öffne PDFs und Formularfotos direkt aus E-Mail, Messenger oder Dateimanager.
+• Jetpack Glance Home-Widget: Starte den Papierscanner oder öffne dein letztes PDF direkt vom Startbildschirm.
+• App-Verknüpfungen: Langes Drücken auf das App-Symbol öffnet direkt Scannen, Letztes PDF oder Profile.
+• Adaptives Layout & Barrierefreiheit: Unten-Leiste auf Smartphones, Seitenleiste auf Tablets, Material You-Farben und hohe Kontraste bis 1,5x Schriftgröße.
+
+DATENSCHUTZ- & OPEN-SOURCE-GARANTIE
+• 100 % Offline-Kern: Alles läuft lokal auf deinem Gerät — kein Cloud-Upload zum Scannen, Ausfüllen oder Signieren nötig.
+• Keine Werbung, keine Tracker, keine Wasserzeichen: Deine Unterlagen werden niemals monetarisiert oder mit Logos versehen.
+• Überprüfbare FOSS-Version: Der F-Droid- / GitHub-Build entfernt Google Play Services und Firebase komplett und fordert keine Internet-Berechtigung an.
+• Optionale Synchronisierung nur im Play-Build: Google-Anmeldung und portabler JSON-Export bleiben in den Einstellungen streng freiwillig.

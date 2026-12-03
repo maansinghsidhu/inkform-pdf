@@ -21,11 +21,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -62,6 +62,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -80,14 +81,18 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.appfactory.inkform.R
 import io.appfactory.inkform.domain.model.CompanyStamp
 import io.appfactory.inkform.domain.model.FieldAnnotationType
 import io.appfactory.inkform.domain.model.FormAnnotation
@@ -284,7 +289,10 @@ private fun EditorTopBar(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back to Desk")
+                    Icon(
+                        Icons.AutoMirrored.Outlined.ArrowBack,
+                        contentDescription = stringResource(R.string.editor_cd_back),
+                    )
                 }
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
@@ -294,17 +302,23 @@ private fun EditorTopBar(
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        text = "Page ${pageIndex + 1} / $pageCount • Tap sheet to place",
+                        text = stringResource(R.string.editor_page_subtitle_format, pageIndex + 1, pageCount),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
                 if (pageCount > 1) {
                     IconButton(onClick = onPrevPage, enabled = pageIndex > 0) {
-                        Icon(Icons.AutoMirrored.Outlined.KeyboardArrowLeft, contentDescription = "Previous page")
+                        Icon(
+                            Icons.AutoMirrored.Outlined.KeyboardArrowLeft,
+                            contentDescription = stringResource(R.string.editor_cd_prev_page),
+                        )
                     }
                     IconButton(onClick = onNextPage, enabled = pageIndex < pageCount - 1) {
-                        Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = "Next page")
+                        Icon(
+                            Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+                            contentDescription = stringResource(R.string.editor_cd_next_page),
+                        )
                     }
                 }
             }
@@ -349,7 +363,10 @@ private fun EditorTopActionRow(
             }
             Spacer(modifier = Modifier.width(6.dp))
             Text(
-                text = if (tier == AppTier.PRO) "Auto-Fill Vision" else "Auto-Fill (Pro)",
+                text =
+                stringResource(
+                    if (tier == AppTier.PRO) R.string.editor_btn_autofill_pro else R.string.editor_btn_autofill_free,
+                ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -370,7 +387,7 @@ private fun EditorTopActionRow(
                 Icon(Icons.Outlined.IosShare, contentDescription = null, modifier = Modifier.size(16.dp))
             }
             Spacer(modifier = Modifier.width(6.dp))
-            Text("Export PDF", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.editor_btn_export_pdf), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -404,44 +421,51 @@ private fun DocumentPageCanvas(
         shadowElevation = 4.dp,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
-        BoxWithConstraints(
-            modifier =
-            Modifier
-                .fillMaxSize()
-                .pointerInput(editorState.selectedTool, editorState.currentPageIndex) {
-                    detectTapGestures { offset ->
-                        val xNorm = (offset.x / size.width.coerceAtLeast(1)).coerceIn(0f, 1f)
-                        val yNorm = (offset.y / size.height.coerceAtLeast(1)).coerceIn(0f, 1f)
-                        onTapCanvas(xNorm, yNorm)
-                    }
-                },
-        ) {
-            val density = LocalDensity.current
-            val pageWpx = with(density) { maxWidth.toPx() }.coerceAtLeast(1f)
-            val pageHpx = with(density) { maxHeight.toPx() }.coerceAtLeast(1f)
+        // Keep physical left-to-right PDF page coordinate space even in RTL locales.
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            BoxWithConstraints(
+                modifier =
+                Modifier
+                    .fillMaxSize()
+                    .pointerInput(editorState.selectedTool, editorState.currentPageIndex) {
+                        detectTapGestures { offset ->
+                            val xNorm = (offset.x / size.width.coerceAtLeast(1)).coerceIn(0f, 1f)
+                            val yNorm = (offset.y / size.height.coerceAtLeast(1)).coerceIn(0f, 1f)
+                            onTapCanvas(xNorm, yNorm)
+                        }
+                    },
+            ) {
+                val density = LocalDensity.current
+                val pageWpx = with(density) { maxWidth.toPx() }.coerceAtLeast(1f)
+                val pageHpx = with(density) { maxHeight.toPx() }.coerceAtLeast(1f)
 
-            if (bmp != null) {
-                Image(
-                    bitmap = bmp.asImageBitmap(),
-                    contentDescription = "Form page ${editorState.currentPageIndex + 1}",
-                    contentScale = ContentScale.FillBounds,
-                    modifier = Modifier.fillMaxSize(),
-                )
-            } else if (editorState.isRenderingPage) {
-                CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
-            }
+                if (bmp != null) {
+                    Image(
+                        bitmap = bmp.asImageBitmap(),
+                        contentDescription =
+                        stringResource(
+                            R.string.editor_cd_form_page,
+                            editorState.currentPageIndex + 1,
+                        ),
+                        contentScale = ContentScale.FillBounds,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                } else if (editorState.isRenderingPage) {
+                    CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+                }
 
-            pageAnnotations.forEach { annotation ->
-                AnnotationOverlayItem(
-                    annotation = annotation,
-                    signature = annotation.signatureId?.let { sigMap[it] },
-                    stamp = annotation.stampId?.let { stampMap[it] },
-                    isSelected = annotation.id == selectedAnnotationId,
-                    pageWpx = pageWpx,
-                    pageHpx = pageHpx,
-                    onTap = { onTapAnnotation(annotation) },
-                    onMove = { dx, dy -> onMoveAnnotation(annotation, dx / pageWpx, dy / pageHpx) },
-                )
+                pageAnnotations.forEach { annotation ->
+                    AnnotationOverlayItem(
+                        annotation = annotation,
+                        signature = annotation.signatureId?.let { sigMap[it] },
+                        stamp = annotation.stampId?.let { stampMap[it] },
+                        isSelected = annotation.id == selectedAnnotationId,
+                        pageWpx = pageWpx,
+                        pageHpx = pageHpx,
+                        onTap = { onTapAnnotation(annotation) },
+                        onMove = { dx, dy -> onMoveAnnotation(annotation, dx / pageWpx, dy / pageHpx) },
+                    )
+                }
             }
         }
     }
@@ -484,13 +508,14 @@ private fun AnnotationOverlayItem(
         label = "annotationBorder",
     )
 
+    val semanticLabel = annotationSemanticLabel(annotation)
     Box(
         modifier =
         Modifier
-            .offset { IntOffset(xPx, yPx) }
+            .absoluteOffset { IntOffset(xPx, yPx) }
             .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
             .size(width = widthDp, height = heightDp)
-            .semantics { contentDescription = annotationSemanticLabel(annotation) }
+            .semantics { contentDescription = semanticLabel }
             .graphicsLayer {
                 scaleX = scaleAnim.value
                 scaleY = scaleAnim.value
@@ -557,7 +582,7 @@ private fun EditorSelectionActionBar(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
-                text = annotation.text.ifBlank { annotation.type.displayLabel() }.take(28),
+                text = annotation.text.ifBlank { stringResource(annotation.type.displayLabelRes) }.take(28),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                 maxLines = 1,
@@ -568,7 +593,7 @@ private fun EditorSelectionActionBar(
                 TextButton(onClick = onEdit) {
                     Icon(Icons.Outlined.Edit, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(4.dp))
-                    Text("Edit")
+                    Text(stringResource(R.string.action_edit))
                 }
             }
             TextButton(onClick = onDelete) {
@@ -579,10 +604,10 @@ private fun EditorSelectionActionBar(
                     modifier = Modifier.size(16.dp),
                 )
                 Spacer(Modifier.width(4.dp))
-                Text("Remove", color = MaterialTheme.colorScheme.error)
+                Text(stringResource(R.string.action_remove), color = MaterialTheme.colorScheme.error)
             }
             IconButton(onClick = onClearSelection) {
-                Icon(Icons.Outlined.Close, contentDescription = "Deselect annotation")
+                Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.editor_cd_deselect))
             }
         }
     }
@@ -607,17 +632,17 @@ private fun EditorUndoDeleteBar(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "Annotation removed",
+                text = stringResource(R.string.editor_annotation_removed),
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.weight(1f),
             )
             TextButton(onClick = onUndo) {
-                Text("Undo", color = MaterialTheme.colorScheme.inversePrimary)
+                Text(stringResource(R.string.action_undo), color = MaterialTheme.colorScheme.inversePrimary)
             }
             IconButton(onClick = onDismiss) {
                 Icon(
                     Icons.Outlined.Close,
-                    contentDescription = "Dismiss",
+                    contentDescription = stringResource(R.string.action_dismiss),
                     tint = MaterialTheme.colorScheme.inverseOnSurface,
                 )
             }
@@ -649,14 +674,14 @@ private fun AnnotationOverlayContent(
         FieldAnnotationType.CHECKMARK ->
             Icon(
                 imageVector = Icons.Outlined.Check,
-                contentDescription = "Checkmark",
+                contentDescription = stringResource(R.string.ann_type_checkmark),
                 tint = inkColor,
                 modifier = modifier.size(20.dp),
             )
         FieldAnnotationType.CROSS ->
             Icon(
                 imageVector = Icons.Outlined.Close,
-                contentDescription = "Cross mark",
+                contentDescription = stringResource(R.string.ann_type_cross),
                 tint = inkColor,
                 modifier = modifier.size(20.dp),
             )
@@ -728,8 +753,13 @@ private fun EditorToolDock(
                         EditorTool.INITIALS -> Icons.Outlined.EditNoteCompat
                         EditorTool.STAMP -> Icons.Outlined.Verified
                     }
+                val toolLabel = stringResource(tool.labelRes)
                 val label =
-                    if (tool.requiresPro && tier != AppTier.PRO) "${tool.label} (Pro)" else tool.label
+                    if (tool.requiresPro && tier != AppTier.PRO) {
+                        stringResource(R.string.editor_tool_pro_format, toolLabel)
+                    } else {
+                        toolLabel
+                    }
                 FilterChip(
                     selected = selectedTool == tool,
                     onClick = { onSelectTool(tool) },
@@ -738,13 +768,13 @@ private fun EditorToolDock(
                 )
             }
             OutlinedButton(onClick = onOpenSignaturePad) {
-                Text("Draw Sig")
+                Text(stringResource(R.string.editor_btn_draw_sig))
             }
             OutlinedButton(onClick = onCycleZoom) {
                 Icon(Icons.Outlined.ZoomIn, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                    text = "${"%.1f".format(zoomScale)}x",
+                    text = stringResource(R.string.editor_zoom_format, zoomScale),
                     style = TabularSpecTextStyle.copy(fontSize = MaterialTheme.typography.labelLarge.fontSize),
                 )
             }
@@ -755,18 +785,13 @@ private fun EditorToolDock(
 private val Icons.Outlined.EditNoteCompat
     get() = Icons.Outlined.Draw
 
-private fun FieldAnnotationType.displayLabel(): String = when (this) {
-    FieldAnnotationType.TEXT -> "Text field"
-    FieldAnnotationType.CHECKMARK -> "Checkmark"
-    FieldAnnotationType.CROSS -> "Cross mark"
-    FieldAnnotationType.DATE -> "Date field"
-    FieldAnnotationType.SIGNATURE -> "Signature"
-    FieldAnnotationType.INITIALS -> "Initials"
-    FieldAnnotationType.STAMP -> "Company stamp"
+@Composable
+private fun annotationSemanticLabel(annotation: FormAnnotation): String {
+    val typeLabel = stringResource(annotation.type.displayLabelRes)
+    val cleanText = annotation.text.trim()
+    return if (cleanText.isNotEmpty()) {
+        stringResource(R.string.editor_annotation_cd_format, typeLabel, cleanText)
+    } else {
+        typeLabel
+    }
 }
-
-private fun annotationSemanticLabel(annotation: FormAnnotation): String = annotation.text
-    .trim()
-    .takeIf { it.isNotEmpty() }
-    ?.let { "${annotation.type.displayLabel()}: $it" }
-    ?: annotation.type.displayLabel()

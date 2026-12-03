@@ -51,6 +51,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
@@ -66,6 +67,7 @@ import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.appfactory.inkform.AppContainer
+import io.appfactory.inkform.R
 import io.appfactory.inkform.domain.model.FieldAnnotationType
 import io.appfactory.inkform.platform.ACTION_PROFILES
 import io.appfactory.inkform.platform.ACTION_SIGN_LAST
@@ -278,6 +280,7 @@ private fun EditorHost(
     vms: AppViewModels,
     modifier: Modifier = Modifier,
 ) {
+    val createProfileMsg = stringResource(R.string.error_create_profile_autofill)
     Scaffold(
         modifier = modifier.fillMaxSize(),
         contentWindowInsets = WindowInsets(0),
@@ -320,7 +323,7 @@ private fun EditorHost(
                     val profile = vaultState.activeProfile
                     if (profile == null) {
                         vms.editorVm.onAction(
-                            EditorAction.ReportStatus("Create an Identity Profile in Vault first to auto-fill."),
+                            EditorAction.ReportStatus(createProfileMsg),
                         )
                     } else {
                         vms.editorVm.onAction(
@@ -360,13 +363,14 @@ private fun MainTabScaffold(
             if (!isExpandedWidth) {
                 NavigationBar {
                     AppTab.entries.forEach { tab ->
+                        val tabLabel = stringResource(tab.labelRes)
                         NavigationBarItem(
                             selected = deskState.currentTab == tab,
                             onClick = { vms.deskVm.onAction(DeskAction.SelectTab(tab)) },
-                            icon = { Icon(tabIcon(tab), contentDescription = tab.label) },
+                            icon = { Icon(tabIcon(tab), contentDescription = tabLabel) },
                             label = {
                                 Text(
-                                    text = tab.label,
+                                    text = tabLabel,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                 )
@@ -381,13 +385,14 @@ private fun MainTabScaffold(
             if (isExpandedWidth) {
                 NavigationRail(windowInsets = WindowInsets(0)) {
                     AppTab.entries.forEach { tab ->
+                        val tabLabel = stringResource(tab.labelRes)
                         NavigationRailItem(
                             selected = deskState.currentTab == tab,
                             onClick = { vms.deskVm.onAction(DeskAction.SelectTab(tab)) },
-                            icon = { Icon(tabIcon(tab), contentDescription = tab.label) },
+                            icon = { Icon(tabIcon(tab), contentDescription = tabLabel) },
                             label = {
                                 Text(
-                                    text = tab.label,
+                                    text = tabLabel,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                 )
@@ -444,6 +449,7 @@ private fun DeskAndScannerHost(
     onPickImage: () -> Unit,
 ) {
     if (tab == AppTab.DESK) {
+        val createProfileBatchMsg = stringResource(R.string.error_create_profile_batch)
         DeskScreen(
             deskState = deskState,
             tier = settingsState.tier,
@@ -465,7 +471,7 @@ private fun DeskAndScannerHost(
                 val profile = vaultState.activeProfile
                 if (profile == null) {
                     vms.deskVm.onAction(
-                        DeskAction.ReportStatus("Create an Identity Profile in Vault first for batch fill."),
+                        DeskAction.ReportStatus(createProfileBatchMsg),
                     )
                 } else {
                     vms.deskVm.onAction(
@@ -616,7 +622,7 @@ private fun EditorModalDialogs(
     if (editorState.showDetectedFieldsSheet) {
         DetectedFieldsReviewSheet(
             engineName = editorState.lastOcrEngineName,
-            profileLabel = vaultState.activeProfile?.label ?: "Default",
+            profileLabel = vaultState.activeProfile?.label ?: stringResource(R.string.label_default),
             fields = editorState.detectedFields,
             onToggleField = { vms.editorVm.onAction(EditorAction.ToggleDetectedField(it)) },
             onUpdateValue = { id, value -> vms.editorVm.onAction(EditorAction.UpdateDetectedFieldValue(id, value)) },
@@ -758,7 +764,9 @@ private fun sharePdfFile(
 ) {
     runCatching {
         val file = File(info.filePath)
-        require(file.exists() && file.length() > 0L) { "Exported PDF file is no longer available." }
+        require(file.exists() && file.length() > 0L) {
+            context.getString(R.string.error_exported_pdf_unavailable)
+        }
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
         val intent =
             Intent(Intent.ACTION_SEND).apply {
@@ -768,9 +776,9 @@ private fun sharePdfFile(
                 putExtra(Intent.EXTRA_SUBJECT, info.documentTitle)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
-        context.startActivity(Intent.createChooser(intent, "Share Signed PDF"))
+        context.startActivity(Intent.createChooser(intent, context.getString(R.string.share_signed_pdf_chooser)))
     }.onFailure { err ->
-        onError(err.message ?: "No PDF viewer or share app found on device.")
+        onError(err.message ?: context.getString(R.string.error_no_pdf_viewer))
     }
 }
 

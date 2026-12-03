@@ -1,5 +1,7 @@
 package io.appfactory.inkform.domain.demo
 
+import androidx.annotation.StringRes
+import io.appfactory.inkform.R
 import io.appfactory.inkform.domain.model.GeometricBlankCandidate
 import io.appfactory.inkform.domain.model.GeometryKind
 import io.appfactory.inkform.domain.model.OcrPageObservation
@@ -42,7 +44,37 @@ data class DemoFormTemplate(
     val category: String,
     val description: String,
     val pages: List<DemoFormPage>,
-)
+) {
+    @get:StringRes
+    val titleRes: Int
+        get() =
+            when (id) {
+                "lease_addendum" -> R.string.demo_lease_title
+                "medical_consent" -> R.string.demo_medical_title
+                "contractor_w9" -> R.string.demo_w9_title
+                else -> R.string.demo_lease_title
+            }
+
+    @get:StringRes
+    val categoryRes: Int
+        get() =
+            when (id) {
+                "lease_addendum" -> R.string.demo_lease_category
+                "medical_consent" -> R.string.demo_medical_category
+                "contractor_w9" -> R.string.demo_w9_category
+                else -> R.string.demo_lease_category
+            }
+
+    @get:StringRes
+    val descriptionRes: Int
+        get() =
+            when (id) {
+                "lease_addendum" -> R.string.demo_lease_desc
+                "medical_consent" -> R.string.demo_medical_desc
+                "contractor_w9" -> R.string.demo_w9_desc
+                else -> R.string.demo_lease_desc
+            }
+}
 
 object DemoFormCatalog {
     val allTemplates: List<DemoFormTemplate> =

@@ -1,0 +1,8 @@
+InkForm v1.0.0 — Première version
+
+• Studio hors ligne pour remplir et signer PDF et papiers sans filigrane ni compte requis
+• Signature Bézier au stylo-plume (Encre de Prusse, Noir Archive, Sceau Cramoisi)
+• Scanner CameraX avec nettoyage Vélin Net et N&B contrasté
+• Profils chiffrés AES-256 et coffre biométrique de signatures et tampons
+• Pro Vision IA locale, dossiers par lot et sceaux d'audit SHA-256
+• Widget Glance, raccourcis d'app et cible de partage PDF

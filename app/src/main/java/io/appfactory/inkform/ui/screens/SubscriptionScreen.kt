@@ -3,6 +3,7 @@ package io.appfactory.inkform.ui.screens
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -46,12 +47,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.inkform.R
 import io.appfactory.inkform.platform.AppTier
 import io.appfactory.inkform.platform.DistributionInfo
 import io.appfactory.inkform.ui.SettingsLegalDocument
@@ -68,24 +71,61 @@ private enum class BillingPlanOption(
     MONTHLY("Monthly", "$3.99 / mo", "Flexible monthly access", null),
     YEARLY("Yearly", "$24.99 / yr", "Best value for everyday paperwork", "Save 48%"),
     LIFETIME("Lifetime", "$49.99 once", "Pay once, keep offline Pro forever", "One-Time"),
+    ;
+
+    @get:StringRes
+    val titleRes: Int
+        get() =
+            when (this) {
+                MONTHLY -> R.string.plan_monthly_title
+                YEARLY -> R.string.plan_yearly_title
+                LIFETIME -> R.string.plan_lifetime_title
+            }
+
+    @get:StringRes
+    val priceLabelRes: Int
+        get() =
+            when (this) {
+                MONTHLY -> R.string.plan_monthly_price
+                YEARLY -> R.string.plan_yearly_price
+                LIFETIME -> R.string.plan_lifetime_price
+            }
+
+    @get:StringRes
+    val subtitleRes: Int
+        get() =
+            when (this) {
+                MONTHLY -> R.string.plan_monthly_subtitle
+                YEARLY -> R.string.plan_yearly_subtitle
+                LIFETIME -> R.string.plan_lifetime_subtitle
+            }
+
+    @get:StringRes
+    val badgeRes: Int?
+        get() =
+            when (this) {
+                MONTHLY -> null
+                YEARLY -> R.string.plan_yearly_badge
+                LIFETIME -> R.string.plan_lifetime_badge
+            }
 }
 
 private data class FeatureComparisonRow(
-    val feature: String,
-    val freeLabel: String,
-    val proLabel: String,
+    @StringRes val featureRes: Int,
+    @StringRes val freeLabelRes: Int,
+    @StringRes val proLabelRes: Int,
 )
 
 private val comparisonRows =
     listOf(
-        FeatureComparisonRow("Tap-to-Fill PDF & Paper Studio", "Included", "Included"),
-        FeatureComparisonRow("Fountain-Pen Signature Pad", "3 Ink Wells", "3 Ink Wells"),
-        FeatureComparisonRow("CameraX Paper Scanner", "Included", "Included"),
-        FeatureComparisonRow("Zero Watermarks & Page Caps", "Included", "Included"),
-        FeatureComparisonRow("AES-256 Encrypted Profiles", "1 Profile", "Unlimited"),
-        FeatureComparisonRow("Auto-Field Vision Detection", "Demo Forms", "Any PDF or Scan"),
-        FeatureComparisonRow("Batch Multi-Form Packet Fill", "—", "Included"),
-        FeatureComparisonRow("Biometric Vault, Stamps & SHA-256", "—", "Included"),
+        FeatureComparisonRow(R.string.comp_studio, R.string.comp_included, R.string.comp_included),
+        FeatureComparisonRow(R.string.comp_sig_pad, R.string.comp_sig_wells, R.string.comp_sig_wells),
+        FeatureComparisonRow(R.string.comp_scanner, R.string.comp_included, R.string.comp_included),
+        FeatureComparisonRow(R.string.comp_watermarks, R.string.comp_included, R.string.comp_included),
+        FeatureComparisonRow(R.string.comp_profiles, R.string.comp_profiles_free, R.string.comp_profiles_pro),
+        FeatureComparisonRow(R.string.comp_vision, R.string.comp_vision_free, R.string.comp_vision_pro),
+        FeatureComparisonRow(R.string.comp_batch, R.string.comp_dash, R.string.comp_included),
+        FeatureComparisonRow(R.string.comp_biometric, R.string.comp_dash, R.string.comp_included),
     )
 
 @Composable
@@ -147,11 +187,11 @@ private fun SubscriptionTopBar(onBack: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconButton(onClick = onBack, modifier = Modifier.testTag("subscription_back_btn")) {
-            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back to Settings")
+            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.auth_cd_back))
         }
         Spacer(modifier = Modifier.width(4.dp))
         Text(
-            text = "InkForm Plans",
+            text = stringResource(R.string.sub_title),
             style = MaterialTheme.typography.headlineSmall,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -195,7 +235,7 @@ private fun PlanStatusHeaderCard(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = if (isPro) "InkForm Pro Vision Active" else "InkForm Free Plan",
+                    text = stringResource(if (isPro) R.string.sub_header_pro else R.string.free_plan_title),
                     style = MaterialTheme.typography.titleLarge,
                     color =
                     if (isPro) {
@@ -207,17 +247,13 @@ private fun PlanStatusHeaderCard(
             }
             Text(
                 text =
-                when {
-                    isPro ->
-                        "All on-device AI Auto-Field Vision, Batch Packets, Biometric Seals, and SHA-256 " +
-                            "audit exports are unlocked."
-                    isBillingLive ->
-                        "Core PDF filling, fountain-pen signatures, and scanning are free forever. " +
-                            "Upgrade for automated field detection and batch packets."
-                    else ->
-                        "Core PDF filling & signing are free forever. Preview every Pro Vision " +
-                            "capability below with zero obligation."
-                },
+                stringResource(
+                    when {
+                        isPro -> R.string.sub_desc_pro
+                        isBillingLive -> R.string.sub_desc_free_live
+                        else -> R.string.sub_desc_free_preview
+                    },
+                ),
                 style = MaterialTheme.typography.bodySmall,
                 color =
                 if (isPro) {
@@ -241,22 +277,22 @@ private fun FreeVsProComparisonCard() {
             modifier = Modifier.fillMaxWidth().padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text("Free vs. Pro Vision", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.sub_comparison_title), style = MaterialTheme.typography.titleMedium)
             Row(modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    text = "Capability",
+                    text = stringResource(R.string.sub_col_capability),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1.4f),
                 )
                 Text(
-                    text = "Free",
+                    text = stringResource(R.string.sub_col_free),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(0.7f),
                 )
                 Text(
-                    text = "Pro",
+                    text = stringResource(R.string.sub_col_pro),
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                     color = highContrastBrassInk(),
                     modifier = Modifier.weight(0.8f),
@@ -269,18 +305,18 @@ private fun FreeVsProComparisonCard() {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = row.feature,
+                        text = stringResource(row.featureRes),
                         style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier.weight(1.4f).padding(end = 6.dp),
                     )
                     Text(
-                        text = row.freeLabel,
+                        text = stringResource(row.freeLabelRes),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.weight(0.7f),
                     )
                     Text(
-                        text = row.proLabel,
+                        text = stringResource(row.proLabelRes),
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.weight(0.8f),
@@ -300,7 +336,7 @@ private fun PlanOptionsCard(
     onSelectPlan: (BillingPlanOption) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("Choose a Plan", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.sub_choose_plan), style = MaterialTheme.typography.titleMedium)
         BillingPlanOption.entries.forEach { plan ->
             PlanOptionItemCard(
                 plan = plan,
@@ -345,14 +381,14 @@ private fun PlanOptionItemCard(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Text(plan.title, style = MaterialTheme.typography.titleSmall)
-                    plan.badge?.let { badge ->
+                    Text(stringResource(plan.titleRes), style = MaterialTheme.typography.titleSmall)
+                    plan.badgeRes?.let { badgeRes ->
                         Surface(
                             shape = RoundedCornerShape(6.dp),
                             color = MaterialTheme.colorScheme.tertiaryContainer,
                         ) {
                             Text(
-                                text = badge,
+                                text = stringResource(badgeRes),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onTertiaryContainer,
                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
@@ -361,14 +397,14 @@ private fun PlanOptionItemCard(
                     }
                 }
                 Text(
-                    text = plan.subtitle,
+                    text = stringResource(plan.subtitleRes),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = plan.priceLabel,
+                text = stringResource(plan.priceLabelRes),
                 style = TabularSpecTextStyle.copy(fontSize = MaterialTheme.typography.titleSmall.fontSize),
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -376,7 +412,7 @@ private fun PlanOptionItemCard(
                 Spacer(modifier = Modifier.width(8.dp))
                 Icon(
                     imageVector = Icons.Outlined.CheckCircle,
-                    contentDescription = "Selected plan",
+                    contentDescription = stringResource(R.string.sub_cd_selected_plan),
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(20.dp),
                 )
@@ -394,6 +430,7 @@ private fun SubscriptionActionsSection(
     onRestorePurchases: () -> Unit,
     onManagePlaySubscription: () -> Unit,
 ) {
+    val planTitle = stringResource(selectedPlan.titleRes)
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Button(
             onClick = { onToggleProPreview(!isPro) },
@@ -402,10 +439,10 @@ private fun SubscriptionActionsSection(
             Text(
                 text =
                 when {
-                    isPro -> "Switch Back to Standard Free"
-                    DistributionInfo.IS_FOSS -> "Enable Pro Vision (Local Edition)"
-                    isBillingLive -> "Continue with ${selectedPlan.title}"
-                    else -> "Unlock ${selectedPlan.title} Preview Free"
+                    isPro -> stringResource(R.string.sub_btn_switch_free)
+                    DistributionInfo.IS_FOSS -> stringResource(R.string.sub_btn_enable_foss)
+                    isBillingLive -> stringResource(R.string.sub_btn_continue_format, planTitle)
+                    else -> stringResource(R.string.sub_btn_unlock_preview_format, planTitle)
                 },
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -422,13 +459,13 @@ private fun SubscriptionActionsSection(
                 ) {
                     Icon(Icons.Outlined.Restore, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Restore", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.action_restore), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 OutlinedButton(
                     onClick = onManagePlaySubscription,
                     modifier = Modifier.weight(1.3f).heightIn(min = 48.dp),
                 ) {
-                    Text("Manage on Play", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.sub_btn_manage_play), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -446,14 +483,14 @@ private fun LegalLinksRow(onOpenLegal: (SettingsLegalDocument) -> Unit) {
             onClick = { onOpenLegal(SettingsLegalDocument.TERMS_OF_SERVICE) },
             modifier = Modifier.heightIn(min = 48.dp),
         ) {
-            Text("Terms of Service")
+            Text(stringResource(R.string.legal_terms_title))
         }
         Text("•", color = MaterialTheme.colorScheme.outline)
         TextButton(
             onClick = { onOpenLegal(SettingsLegalDocument.PRIVACY_POLICY) },
             modifier = Modifier.heightIn(min = 48.dp),
         ) {
-            Text("Privacy Policy")
+            Text(stringResource(R.string.legal_privacy_title))
         }
     }
 }
@@ -466,6 +503,6 @@ private fun openPlaySubscriptions(
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/account/subscriptions"))
         context.startActivity(intent)
     }.onFailure {
-        onReportStatus("Open Google Play Store -> Payments & subscriptions to manage plans.")
+        onReportStatus(context.getString(R.string.sub_play_manage_hint))
     }
 }

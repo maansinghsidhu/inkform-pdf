@@ -1,0 +1,31 @@
+Sostituisci i pesanti editor in abbonamento con uno studio essenziale e 100% offline per PDF e moduli cartacei.
+Compila i PDF, fotografa i moduli cartacei con la fotocamera e firma con un tratto naturale di penna stilografica — tutto sul tuo dispositivo.
+Nessun accesso obbligatorio, nessuna filigrana, nessun limite di pagine e nessun dato lascia il telefono.
+
+Progettato come una scrivania da architetto con tema chiaro Pergamena Calda e scuro Ardesia, InkForm si apre direttamente sui tuoi documenti per completare qualsiasi pratica in pochi secondi.
+
+FUNZIONI PRINCIPALI (GRATIS PER SEMPRE)
+• Studio PDF e moduli al tocco: Inserisci testo, segni di spunta (✓), croci (✕), date e iniziali ovunque su PDF o fogli scansionati.
+• Pannello firma stilografica: Tratti Bézier sensibili alla velocità con regolazione del pennino e inchiostri Blu di Prussia, Nero Archivio o Sigillo Cremisi.
+• Scanner per moduli cartacei: Acquisisci fogli fisici con CameraX e applica pulizia Pergamena Pulita o B/N ad alto contrasto.
+• Profilo identità cifrato AES-256: Salva i tuoi dati personali localmente con Android Keystore per riutilizzarli rapidamente.
+• Moduli demo inclusi: Fai pratica subito con i modelli integrati per rinnovo locazione, liberatoria medica e modulo W-9.
+• Esportazioni pulite: Esporta e condividi PDF nitidi, senza filigrane e senza limiti di pagine.
+
+PRO VISIONE IA SUL DISPOSITIVO E AUTOMAZIONE
+• Rilevamento automatico campi con IA: Individua linee vuote, riquadri, caselle, righe per firma e campi AcroForm, associa l'etichetta semantica e compila dal profilo in un tocco — 100% offline.
+• Profili identità illimitati: Passa facilmente tra profili Personale, Aziendale e Famiglia.
+• Cassaforte biometrica per firme e timbri: Proteggi firme salvate e timbri ufficiali (Approvato e firmato, Timbro aziendale, Riservato, Checksum verificato) con impronta digitale o blocco dispositivo.
+• Compilazione in blocco e sigillo SHA-256: Applica un profilo a interi pacchetti multi-documento e incorpora impronte SHA-256 verificabili all'esportazione.
+
+PROGETTATO PER ANDROID
+• Gestore PDF predefinito e destinazione di condivisione: Apri PDF e foto di moduli da e-mail, chat o file manager.
+• Widget home Jetpack Glance: Avvia lo scanner o riprendi l'ultimo PDF dalla schermata Home.
+• Scorciatoie app: Tieni premuta l'icona per accedere subito a Scansiona e firma, Firma ultimo PDF o Profili.
+• Layout adattivo e accessibilità: Barra inferiore su smartphone, barra laterale su tablet, tavolozza Material You e alta leggibilità fino a scala 1.5x.
+
+GARANZIA DI PRIVACY E OPEN SOURCE
+• Cuore 100% offline: Tutto funziona sul dispositivo — nessun caricamento cloud necessario per scansionare, compilare o firmare.
+• Zero pubblicità, zero tracciamento, zero filigrane: I tuoi documenti non vengono mai monetizzati né marchiati.
+• Build FOSS verificabile: La versione F-Droid / GitHub rimuove completamente Google Play Services e Firebase e non richiede alcun permesso Internet.
+• Sync opzionale solo nella versione Play: L'accesso Google e il backup portatile JSON restano strettamente facoltativi nelle Impostazioni.

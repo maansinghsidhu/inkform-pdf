@@ -50,6 +50,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
@@ -58,6 +59,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import io.appfactory.inkform.R
 import io.appfactory.inkform.domain.model.CompanyStamp
 import io.appfactory.inkform.domain.model.FormStatus
 import io.appfactory.inkform.domain.model.InkColorPreset
@@ -111,7 +113,7 @@ fun TierStampBadge(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = if (isPro) "PRO VISION" else "FREE TIER",
+                    text = stringResource(if (isPro) R.string.tier_badge_pro else R.string.tier_badge_free),
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
                     color = content,
                     maxLines = 1,
@@ -134,21 +136,21 @@ fun FormStatusChip(
                     MaterialTheme.colorScheme.secondaryContainer,
                     MaterialTheme.colorScheme.onSecondaryContainer,
                     Icons.Outlined.CheckCircle,
-                    "SIGNED",
+                    stringResource(status.labelRes),
                 )
             FormStatus.FILLED ->
                 StatusChipStyle(
                     MaterialTheme.colorScheme.primaryContainer,
                     MaterialTheme.colorScheme.onPrimaryContainer,
                     Icons.Outlined.EditNote,
-                    "FILLED",
+                    stringResource(status.labelRes),
                 )
             FormStatus.DRAFT ->
                 StatusChipStyle(
                     MaterialTheme.colorScheme.surfaceContainer,
                     MaterialTheme.colorScheme.onSurfaceVariant,
                     Icons.Outlined.Description,
-                    "DRAFT",
+                    stringResource(status.labelRes),
                 )
         }
 
@@ -176,13 +178,14 @@ fun InkColorSwatchButton(
     modifier: Modifier = Modifier,
     circleSize: Dp = 32.dp,
 ) {
+    val presetDesc = stringResource(preset.displayNameRes)
     Box(
         modifier =
         modifier
             .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
             .clickable(role = Role.RadioButton) { onSelect(preset.argbHex) }
             .semantics {
-                contentDescription = preset.displayName
+                contentDescription = presetDesc
                 this.selected = selected
             },
         contentAlignment = Alignment.Center,
@@ -209,8 +212,9 @@ fun VectorSignaturePreview(
     strokeScale: Float = 1f,
 ) {
     val inkColor = overrideInkColor ?: Color(signature.inkColorHex)
+    val sigCd = stringResource(R.string.cd_signature_preview_format, signature.label)
     Canvas(
-        modifier = modifier.semantics { contentDescription = "${signature.label} signature preview" },
+        modifier = modifier.semantics { contentDescription = sigCd },
     ) {
         val w = size.width
         val h = size.height
@@ -293,19 +297,18 @@ fun ProFeaturePreviewSheet(
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             ProHighlightRow(
                 icon = Icons.Outlined.AutoAwesome,
-                title = "1-Tap Paper & Flat-PDF Auto-Field Vision",
-                subtitle =
-                "Detects blank lines, boxes & checkboxes, infers semantic labels, and fills from your profile.",
+                title = stringResource(R.string.pro_highlight_vision_title),
+                subtitle = stringResource(R.string.pro_highlight_vision_desc),
             )
             ProHighlightRow(
                 icon = Icons.Outlined.Layers,
-                title = "Batch Multi-Form Packet Auto-Fill",
-                subtitle = "Fill and stamp entire lease, school, or onboarding PDF packets in one pass.",
+                title = stringResource(R.string.pro_highlight_batch_title),
+                subtitle = stringResource(R.string.pro_highlight_batch_desc),
             )
             ProHighlightRow(
                 icon = Icons.Outlined.Fingerprint,
-                title = "Biometric-Locked Signature & Stamp Vault",
-                subtitle = "Guard company seals and signatures behind biometrics plus SHA-256 PDF audit seals.",
+                title = stringResource(R.string.pro_highlight_biometric_title),
+                subtitle = stringResource(R.string.pro_highlight_biometric_desc),
             )
             ProPreviewToggleCard(isPro = isPro, isBillingLive = isBillingLive, onTogglePro = onTogglePro)
             Row(
@@ -313,9 +316,13 @@ fun ProFeaturePreviewSheet(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                TextButton(onClick = onDismiss) { Text("Close") }
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_close)) }
                 Button(onClick = onComparePlans) {
-                    Text("Compare Plans", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        stringResource(R.string.pro_btn_compare_plans),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
         }
@@ -339,12 +346,12 @@ private fun ProSheetHeader() {
         Spacer(modifier = Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = "InkForm Pro Vision",
+                text = stringResource(R.string.pro_vision_title),
                 style = MaterialTheme.typography.headlineSmall,
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Text(
-                text = "100% on-device AI field detection, batch packets & biometric seals",
+                text = stringResource(R.string.pro_sheet_subtitle),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -359,6 +366,7 @@ private fun ProPreviewToggleCard(
     onTogglePro: (Boolean) -> Unit,
 ) {
     val haptics = LocalHapticFeedback.current
+    val toggleCd = stringResource(R.string.pro_toggle_cd)
     Surface(
         shape = RoundedCornerShape(14.dp),
         color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.7f),
@@ -370,17 +378,18 @@ private fun ProPreviewToggleCard(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = if (isPro) "Pro Vision Preview Active" else "Try InkForm Pro Free",
+                    text =
+                    stringResource(
+                        if (isPro) R.string.pro_toggle_active_title else R.string.pro_toggle_try_title,
+                    ),
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.onTertiaryContainer,
                 )
                 Text(
                     text =
-                    if (isBillingLive) {
-                        "Your Pro plan unlocks every on-device AI workflow."
-                    } else {
-                        "Explore Auto-Field Vision, Batch Packets, and Biometric Seals now."
-                    },
+                    stringResource(
+                        if (isBillingLive) R.string.pro_toggle_live_desc else R.string.pro_toggle_preview_desc,
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.85f),
                 )
@@ -392,7 +401,7 @@ private fun ProPreviewToggleCard(
                     onTogglePro(checked)
                 },
                 modifier = Modifier.semantics {
-                    contentDescription = "Toggle InkForm Pro Preview"
+                    contentDescription = toggleCd
                 },
             )
         }
@@ -458,7 +467,7 @@ fun AuditHashBanner(
         ) {
             Icon(
                 imageVector = Icons.Outlined.VerifiedUser,
-                contentDescription = "SHA-256 Audit Verified",
+                contentDescription = stringResource(R.string.cd_audit_verified),
                 tint = MaterialTheme.colorScheme.onSecondaryContainer,
                 modifier = Modifier.size(16.dp),
             )

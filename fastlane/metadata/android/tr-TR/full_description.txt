@@ -1,0 +1,31 @@
+Ağır abonelikli form düzenleyicileri, sakin ve %100 çevrimdışı çalışan PDF ve kağıt form stüdyosuyla değiştirin.
+PDF'leri doldurun, kameranızla kağıt formları çekin ve doğal dolma kalem çizgisiyle imzalayın—tümü cihazınızda.
+Giriş duvarı yok, filigran yok, sayfa sınırı yok ve telefonunuzdan tek bir veri bile çıkmaz.
+
+Açık modda Sıcak Parşömen ve koyu modda Çizim Arduvazı temasıyla bir mimarın çalışma masası gibi tasarlanan InkForm, doğrudan belgelerinize açılarak evrak işlerini saniyeler içinde bitirmenizi sağlar.
+
+TEMEL ÖZELLİKLER (SONSUZA DEK ÜCRETSİZ)
+• Dokun-Doldur PDF & Form Stüdyosu: PDF'lerin veya taranmış kağıt formların herhangi bir yerine metin, onay işareti (✓), çarpı (✕), tarih ve paraf ekleyin.
+• Dolma Kalem İmza Paneli: Seçilebilir uç kalınlığı ve Prusya Mürekkebi, Arşiv Siyahı veya Kızıl Mühür mürekkep seçenekleriyle hıza duyarlı Bézier çizgileri.
+• Kağıt Form Tarayıcı: CameraX ile fiziksel formları çekin ve Temiz Parşömen veya Yüksek Kontrastlı Siyah-Beyaz temizliği uygulayın.
+• AES-256 Şifreli Kimlik Profili: Hızlı yeniden kullanım için temel kişisel bilgilerinizi Android Keystore şifrelemesiyle yerel olarak saklayın.
+• Yerleşik Demo Form Tezgahı: Dahil edilen Kira Yenileme, Tıbbi İzin ve Yüklenici W-9 şablonlarıyla hemen pratik yapın.
+• Temiz Dışa Aktarımlar: Sayfa sınırı olmadan net ve filigransız PDF'ler dışa aktarın ve paylaşın.
+
+PRO CİHAZ İÇİ YAPAY ZEKA GÖRÜŞÜ & OTOMASYON
+• Cihaz İçi Yapay Zeka Otomatik Alan Algılama: Boş çizgileri, kutuları, onay kutularını, imza satırlarını ve PDF AcroForm alanlarını otomatik bulur, anlamsal olarak etiketler ve profilinizden tek dokunuşla doldurur—%100 çevrimdışı.
+• Sınırsız Kimlik Profili: Kişisel, İş ve Aile Üyesi profilleri arasında kolayca geçiş yapın.
+• Biyometrik İmza & Damga Kasası: Kayıtlı imzaları ve resmi mühürleri (Onaylandı & İmzalandı, Şirket Mührü, Gizli, Doğrulanmış Özet) parmak izi veya cihaz kilidiyle koruyun.
+• Toplu Paket Doldurma & SHA-256 Denetim Mührü: Çoklu belge paketlerine tek profil uygulayın ve dışa aktarımda kurcalamaya karşı SHA-256 doğrulama özetleri ekleyin.
+
+ANDROID İÇİN TASARLANDI
+• Varsayılan PDF Açıcı & Paylaşım Hedefi: E-posta, mesajlaşma veya dosya yöneticilerinden PDF'leri ve form fotoğraflarını doğrudan açın.
+• Jetpack Glance Ana Ekran Widget'ı: Ana ekranınızdan kağıt tarayıcıyı başlatın veya son PDF'nize dönün.
+• Sabitlenmiş Uygulama Kısayolları: Anında Çek & İmzala, Son PDF'yi İmzala veya Profiller erişimi için uygulama simgesine uzun basın.
+• Uyarlanabilir Düzen & Erişilebilirlik: Telefonlarda alt çubuk, tabletlerde yan panel, Material You paleti ve 1.5x ölçeğe kadar yüksek kontrastlı tipografi.
+
+GİZLİLİK & AÇIK KAYNAK GARANTİSİ
+• %100 Çevrimdışı Çekirdek: Her şey cihazınızda yerel olarak çalışır—taramak, doldurmak veya imzalamak için buluta yükleme gerekmez.
+• Sıfır Reklam, Sıfır İzleyici, Sıfır Filigran: Evraklarınız asla paraya dönüştürülmez veya tanıtım logolarıyla damgalanmaz.
+• Doğrulanabilir FOSS Derlemesi: Açık kaynaklı F-Droid / GitHub sürümü Google Play Hizmetleri ve Firebase'i tamamen çıkarır ve internet izni istemez.
+• İsteğe Bağlı Eşitleme Yalnızca Play Sürümünde: Google girişi ve taşınabilir JSON yedeklemesi Ayarlar'da tamamen isteğe bağlıdır.

@@ -1,0 +1,8 @@
+InkForm v1.0.0 — Lançamento inicial
+
+• Estúdio offline para preencher e assinar PDFs e papéis sem marcas d'água ou login obrigatório
+• Painel de assinatura Bézier à tinteiro (Azul Prússia, Preto Arquivo, Selo Carmesim)
+• Scanner CameraX com limpeza Velino Limpo e P&B Alto Contraste
+• Perfis criptografados AES-256 e cofre biométrico de assinaturas e carimbos
+• Pro Visão IA local, pacotes em lote e selos SHA-256
+• Widget Glance, atalhos do app e compartilhamento de PDF

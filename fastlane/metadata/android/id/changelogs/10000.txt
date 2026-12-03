@@ -1,0 +1,8 @@
+InkForm v1.0.0 — Rilis Perdana
+
+• Studio pengisian & tanda tangan PDF/kertas offline tanpa watermark dan tanpa dinding login
+• Panel tanda tangan Bézier pena tinta (Tinta Prusia, Hitam Arsip, Merah Segel)
+• Pemindai kertas CameraX dengan pembersihan Kertas Bersih & B/W Kontras Tinggi
+• Profil Identitas terenkripsi AES-256 & Brankas Biometrik Tanda Tangan/Stempel
+• Pro Visi AI lokal, paket banyak dokumen & segel audit SHA-256
+• Widget layar utama Glance, pintasan aplikasi & target berbagi PDF

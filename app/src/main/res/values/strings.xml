@@ -9,4 +9,481 @@
     <string name="shortcut_sign_last_long">Resume Last PDF Form</string>
     <string name="shortcut_profiles_short">Profiles</string>
     <string name="shortcut_profiles_long">Open Identity Profiles</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_desk">Desk</string>
+    <string name="nav_scanner">Scan Form</string>
+    <string name="nav_vault">Vault</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Common Actions -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_done">Done</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_dismiss">Dismiss</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_save">Save</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_place">Place</string>
+    <string name="action_restore">Restore</string>
+    <string name="label_default">Default</string>
+    <string name="cd_collapse">Collapse</string>
+    <string name="cd_expand">Expand</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">System Default</string>
+    <string name="settings_language_title">Language</string>
+    <string name="settings_language_change">Change</string>
+    <string name="settings_language_dialog_title">Choose Language</string>
+
+    <!-- Widget -->
+    <string name="widget_title">InkForm Desk</string>
+    <string name="widget_subtitle_empty">Offline PDF Fill &amp; Sign • Zero Watermarks</string>
+    <string name="widget_subtitle_count_format">%1$d/%2$d signed • %3$s</string>
+    <string name="widget_btn_snap">Snap Form</string>
+    <string name="widget_btn_sign_last">Sign Last</string>
+
+    <!-- Domain: Ink Colors & Categories -->
+    <string name="ink_prussian_blue">Prussian Ink</string>
+    <string name="ink_archival_black">Archival Black</string>
+    <string name="ink_crimson_seal">Crimson Seal</string>
+    <string name="ink_brass_nib">Brass Nib</string>
+    <string name="ink_verdigris">Verdigris Green</string>
+
+    <string name="profile_cat_personal">Personal</string>
+    <string name="profile_cat_business">Business</string>
+    <string name="profile_cat_family">Family Member</string>
+
+    <string name="field_key_full_name">Full Name</string>
+    <string name="field_key_first_name">First Name</string>
+    <string name="field_key_last_name">Last Name</string>
+    <string name="field_key_email">Email</string>
+    <string name="field_key_phone">Phone</string>
+    <string name="field_key_dob">Date of Birth</string>
+    <string name="field_key_street_address">Street Address</string>
+    <string name="field_key_city">City</string>
+    <string name="field_key_state_region">State / Region</string>
+    <string name="field_key_postal_code">ZIP / Postal</string>
+    <string name="field_key_city_state_zip">City, State ZIP</string>
+    <string name="field_key_country">Country</string>
+    <string name="field_key_company">Company</string>
+    <string name="field_key_job_title">Job Title</string>
+    <string name="field_key_tax_id">ID / Tax Ref</string>
+    <string name="field_key_today_date">Today\'s Date</string>
+    <string name="field_key_signature">Signature</string>
+    <string name="field_key_initials">Initials</string>
+    <string name="field_key_check_yes">Yes Checkbox</string>
+    <string name="field_key_check_no">No Checkbox</string>
+    <string name="field_key_agree_check">Agreement Checkbox</string>
+
+    <string name="stamp_style_company_seal">Company Seal</string>
+    <string name="stamp_style_approved">Approved &amp; Signed</string>
+    <string name="stamp_style_confidential">Confidential</string>
+    <string name="stamp_style_audit">Verified Checksum</string>
+
+    <string name="cleanup_vellum">Vellum Clean</string>
+    <string name="cleanup_high_contrast">High-Contrast B&amp;W</string>
+    <string name="cleanup_original">Original</string>
+
+    <string name="source_type_pdf">PDF Document</string>
+    <string name="source_type_camera">Scanned Paper</string>
+    <string name="source_type_demo">Sample Form</string>
+
+    <string name="status_signed">SIGNED</string>
+    <string name="status_filled">FILLED</string>
+    <string name="status_draft">DRAFT</string>
+
+    <string name="ann_type_text">Text field</string>
+    <string name="ann_type_checkmark">Checkmark</string>
+    <string name="ann_type_cross">Cross mark</string>
+    <string name="ann_type_date">Date field</string>
+    <string name="ann_type_signature">Signature</string>
+    <string name="ann_type_initials">Initials</string>
+    <string name="ann_type_stamp">Company stamp</string>
+
+    <!-- Preferences -->
+    <string name="theme_system">System</string>
+    <string name="theme_light">Warm Vellum</string>
+    <string name="theme_dark">Drafting Slate</string>
+    <string name="date_sample_iso">2026-11-29</string>
+    <string name="date_sample_us">11/29/2026</string>
+    <string name="date_sample_editorial">Nov 29, 2026</string>
+
+    <!-- Demo Form Templates -->
+    <string name="demo_lease_title">Residential Lease Renewal &amp; Addendum</string>
+    <string name="demo_lease_category">Housing</string>
+    <string name="demo_lease_desc">Two-page tenancy renewal with resident details, disclosures, and dual signatures.</string>
+    <string name="demo_medical_title">Youth Sports &amp; Medical Release</string>
+    <string name="demo_medical_category">Medical &amp; Youth</string>
+    <string name="demo_medical_desc">Single-page emergency contact, guardian consent, and medical authorization release.</string>
+    <string name="demo_w9_title">Contractor W-9 &amp; Direct Deposit</string>
+    <string name="demo_w9_category">Tax &amp; Finance</string>
+    <string name="demo_w9_desc">Two-page independent contractor tax identification and certification packet.</string>
+
+    <!-- Editor Tools -->
+    <string name="tool_text">Text</string>
+    <string name="tool_check">Check</string>
+    <string name="tool_cross">Cross</string>
+    <string name="tool_date">Date</string>
+    <string name="tool_sign">Sign</string>
+    <string name="tool_initials">Initials</string>
+    <string name="tool_stamp">Stamp</string>
+
+    <!-- AppRoot & Share -->
+    <string name="error_create_profile_autofill">Create an Identity Profile in Vault first to auto-fill.</string>
+    <string name="error_create_profile_batch">Create an Identity Profile in Vault first for batch fill.</string>
+    <string name="error_exported_pdf_unavailable">Exported PDF file is no longer available.</string>
+    <string name="share_signed_pdf_chooser">Share Signed PDF</string>
+    <string name="error_no_pdf_viewer">No PDF viewer or share app found on device.</string>
+
+    <!-- Desk Screen -->
+    <string name="desk_tagline">Offline PDF Fill &amp; Sign • Zero Watermarks</string>
+    <string name="desk_action_title">Drafting Desk</string>
+    <string name="desk_btn_open_pdf">Open PDF</string>
+    <string name="desk_btn_snap_paper">Snap Paper</string>
+    <string name="desk_batch_pro_title">Batch Auto-Fill 3-Form Packet</string>
+    <string name="desk_batch_free_title">Pro: Batch Multi-Form Packet Auto-Fill</string>
+    <string name="desk_batch_subtitle">Apply active profile + signature + SHA-256 seals across all packet forms</string>
+    <string name="desk_active_identity">Active Auto-Fill Identity</string>
+    <string name="desk_profile_chip_format">%1$s (%2$s)</string>
+    <string name="desk_demo_forms_title">Interactive Demo Forms (Offline Ready)</string>
+    <string name="desk_demo_badge_format">%1$s • %2$dP</string>
+    <string name="desk_demo_tap_cta">Tap to Fill &amp; Sign</string>
+    <string name="desk_recent_title">Recent Drafting Desk</string>
+    <string name="desk_empty_title">Your Drafting Desk is Ready</string>
+    <string name="desk_empty_body">Open any PDF, snap a paper form, or launch a realistic sample form in one tap.</string>
+    <string name="desk_empty_cta">Try Sample Lease Form</string>
+    <string name="desk_doc_meta_format">%1$s • %2$d page(s)</string>
+    <string name="desk_btn_fill_sign">Fill &amp; Sign</string>
+    <string name="desk_cd_export_pdf">Export flattened PDF</string>
+    <string name="desk_cd_delete_doc">Delete document</string>
+    <string name="desk_delete_dialog_title">Delete Document?</string>
+    <string name="desk_delete_dialog_body">Remove \"%1$s\" and all annotations from your device? This cannot be undone.</string>
+    <string name="desk_batch_complete_title">Batch Packet Complete</string>
+    <string name="desk_batch_complete_body">%1$s: auto-filled %2$d fields across %3$d PDFs and stamped SHA-256 seals.</string>
+
+    <!-- Scanner Screen -->
+    <string name="scanner_title">Paper Form Scanner</string>
+    <string name="scanner_subtitle">Auto-crop &amp; remove shadows offline, or test on the Demo Form Bench.</string>
+    <string name="scanner_tab_camera">Camera &amp; Photo</string>
+    <string name="scanner_tab_demo_bench">Demo Form Bench</string>
+    <string name="scanner_btn_gallery">Gallery</string>
+    <string name="scanner_btn_snap_clean">Snap &amp; Clean</string>
+    <string name="scanner_cd_flash_off">Turn flash off</string>
+    <string name="scanner_cd_flash_on">Turn flash on</string>
+    <string name="scanner_perm_title">Offline Paper Scanner</string>
+    <string name="scanner_perm_body">Grant Camera permission to snap physical paperwork, pick an existing photo, or open the Demo Form Bench right now.</string>
+    <string name="scanner_btn_enable_camera">Enable Camera Scanner</string>
+    <string name="scanner_btn_gallery_photo">Gallery Photo</string>
+    <string name="scanner_btn_demo_bench">Demo Bench</string>
+    <string name="scanner_default_title">Scanned Paper Form</string>
+    <string name="scanner_preview_title_format">Shadow-Cleaned Preview (%1$s)</string>
+    <string name="scanner_cd_preview">Cleaned paper form preview</string>
+    <string name="scanner_field_title">Form Title</string>
+    <string name="scanner_btn_retake">Retake</string>
+    <string name="scanner_saving">Saving…</string>
+    <string name="scanner_btn_fill_sign">Fill &amp; Sign Form</string>
+    <string name="scanner_demo_badge_format">%1$s • %2$d PAGE(S)</string>
+    <string name="error_decode_photo">Unable to decode captured form photo.</string>
+    <string name="error_camera_capture">Camera capture failed.</string>
+
+    <!-- Editor Screen -->
+    <string name="editor_cd_back">Back to Desk</string>
+    <string name="editor_page_subtitle_format">Page %1$d / %2$d • Tap sheet to place</string>
+    <string name="editor_cd_prev_page">Previous page</string>
+    <string name="editor_cd_next_page">Next page</string>
+    <string name="editor_btn_autofill_pro">Auto-Fill Vision</string>
+    <string name="editor_btn_autofill_free">Auto-Fill (Pro)</string>
+    <string name="editor_btn_export_pdf">Export PDF</string>
+    <string name="editor_cd_form_page">Form page %1$d</string>
+    <string name="editor_cd_deselect">Deselect annotation</string>
+    <string name="editor_annotation_removed">Annotation removed</string>
+    <string name="editor_tool_pro_format">%1$s (Pro)</string>
+    <string name="editor_btn_draw_sig">Draw Sig</string>
+    <string name="editor_zoom_format">%1$.1fx</string>
+    <string name="editor_annotation_cd_format">%1$s: %2$s</string>
+
+    <!-- Editor & Vault Dialogs / Components -->
+    <string name="dialog_edit_field_title">Edit Field Text</string>
+    <string name="dialog_place_field_title">Place Form Text</string>
+    <string name="dialog_field_value_label">Field value</string>
+    <string name="dialog_delete_annotation_cd">Delete annotation</string>
+    <string name="dialog_quick_insert_prefix_format">1-Tap from %1$s:</string>
+    <string name="quick_chip_profile_fallback">Profile</string>
+    <string name="quick_chip_name">Name</string>
+    <string name="quick_chip_email">Email</string>
+    <string name="quick_chip_phone">Phone</string>
+    <string name="quick_chip_dob">DOB</string>
+    <string name="quick_chip_address">Address</string>
+    <string name="quick_chip_city_zip">City/ZIP</string>
+    <string name="quick_chip_company">Company</string>
+    <string name="quick_chip_today">Today</string>
+    <string name="dialog_ink_label">Ink:</string>
+    <string name="detected_sheet_title">Auto-Field Vision Results</string>
+    <string name="detected_sheet_subtitle_format">%1$s • Profile: %2$s</string>
+    <string name="detected_sheet_engine_fallback">On-Device Vision</string>
+    <string name="detected_sheet_apply_format">Auto-Fill %1$d Fields</string>
+    <string name="detected_confidence_format">%1$d%%</string>
+    <string name="export_dialog_title">Flattened PDF Ready</string>
+    <string name="export_dialog_body_single_format">%1$s (%2$d page) exported cleanly with zero watermarks.</string>
+    <string name="export_dialog_body_plural_format">%1$s (%2$d pages) exported cleanly with zero watermarks.</string>
+    <string name="export_dialog_btn_share">Share PDF</string>
+    <string name="profile_dialog_new_title">New Encrypted Profile</string>
+    <string name="profile_dialog_edit_title">Edit Profile</string>
+    <string name="profile_dialog_btn_save">Encrypt &amp; Save</string>
+    <string name="profile_field_label">Profile Name</string>
+    <string name="profile_field_full_name">Full Legal Name</string>
+    <string name="profile_field_email">Email</string>
+    <string name="profile_field_phone">Phone</string>
+    <string name="profile_field_dob">Date of Birth</string>
+    <string name="profile_field_street">Street Address</string>
+    <string name="profile_field_city">City</string>
+    <string name="profile_field_state">State</string>
+    <string name="profile_field_zip">ZIP</string>
+    <string name="profile_field_company">Company / Org</string>
+    <string name="profile_field_job_title">Job Title</string>
+    <string name="profile_field_tax_id">ID / Tax Ref</string>
+    <string name="stamp_dialog_title">New Official Stamp</string>
+    <string name="stamp_default_title">CERTIFIED COPY</string>
+    <string name="stamp_default_subtitle">VERIFIED OFFLINE</string>
+    <string name="stamp_fallback_title">VERIFIED</string>
+    <string name="stamp_fallback_subtitle">INKFORM SEAL</string>
+    <string name="stamp_field_title">Stamp Title</string>
+    <string name="stamp_field_subtitle">Subtitle / Reg #</string>
+    <string name="stamp_btn_create">Create Stamp</string>
+
+    <!-- Folio Components & Pro Sheet -->
+    <string name="tier_badge_pro">PRO VISION</string>
+    <string name="tier_badge_free">FREE TIER</string>
+    <string name="cd_signature_preview_format">%1$s signature preview</string>
+    <string name="cd_audit_verified">SHA-256 Audit Verified</string>
+    <string name="pro_vision_title">InkForm Pro Vision</string>
+    <string name="free_plan_title">InkForm Free Plan</string>
+    <string name="pro_sheet_subtitle" formatted="false">100% on-device AI field detection, batch packets &amp; biometric seals</string>
+    <string name="pro_highlight_vision_title">1-Tap Paper &amp; Flat-PDF Auto-Field Vision</string>
+    <string name="pro_highlight_vision_desc">Detects blank lines, boxes &amp; checkboxes, infers semantic labels, and fills from your profile.</string>
+    <string name="pro_highlight_batch_title">Batch Multi-Form Packet Auto-Fill</string>
+    <string name="pro_highlight_batch_desc">Fill and stamp entire lease, school, or onboarding PDF packets in one pass.</string>
+    <string name="pro_highlight_biometric_title">Biometric-Locked Signature &amp; Stamp Vault</string>
+    <string name="pro_highlight_biometric_desc">Guard company seals and signatures behind biometrics plus SHA-256 PDF audit seals.</string>
+    <string name="pro_toggle_active_title">Pro Vision Preview Active</string>
+    <string name="pro_toggle_try_title">Try InkForm Pro Free</string>
+    <string name="pro_toggle_live_desc">Your Pro plan unlocks every on-device AI workflow.</string>
+    <string name="pro_toggle_preview_desc">Explore Auto-Field Vision, Batch Packets, and Biometric Seals now.</string>
+    <string name="pro_toggle_cd">Toggle InkForm Pro Preview</string>
+    <string name="pro_btn_compare_plans">Compare Plans</string>
+
+    <!-- Signature Pad Dialog -->
+    <string name="sig_default_initials_label">My Initials</string>
+    <string name="sig_default_primary_label">Primary Signature</string>
+    <string name="sig_fallback_label">Signature</string>
+    <string name="sig_pad_field_label">Label</string>
+    <string name="sig_pad_title_initials">Fountain Pen Initials</string>
+    <string name="sig_pad_title_signature">Fountain Pen Signature</string>
+    <string name="sig_pad_chip_signature">Signature</string>
+    <string name="sig_pad_chip_initials">Initials</string>
+    <string name="sig_pad_cd">Fountain pen signature pad</string>
+    <string name="sig_pad_hint">Sign or tap cleanly with finger or stylus</string>
+    <string name="sig_pad_nib_format">Nib %1$.1fpt</string>
+
+    <!-- Vault Screen -->
+    <string name="vault_title">Identity &amp; Signature Vault</string>
+    <string name="vault_tab_profiles">Identity Profiles</string>
+    <string name="vault_tab_signatures">Signatures &amp; Stamps</string>
+    <string name="vault_encryption_banner">AES-256-GCM Encrypted On-Device • Never leaves your phone</string>
+    <string name="vault_empty_profiles_title">No Identity Profiles</string>
+    <string name="vault_empty_profiles_body">Save an encrypted Personal, Business, or Family profile for 1-tap auto-fill.</string>
+    <string name="vault_empty_profiles_cta">Create First Profile</string>
+    <string name="vault_btn_add_profile">Add Identity Profile</string>
+    <string name="vault_cd_edit_profile">Edit profile</string>
+    <string name="vault_cd_delete_profile">Delete profile</string>
+    <string name="vault_cd_active_profile">Active profile</string>
+    <string name="vault_decryption_error">Encryption key unavailable on this device. Tap Edit to re-enter details.</string>
+    <string name="vault_locked_title">Biometric Vault Locked</string>
+    <string name="vault_locked_body">Authenticate to inspect saved fountain-pen signatures and official company seals.</string>
+    <string name="vault_btn_unlock">Unlock Signature Vault</string>
+    <string name="vault_btn_new_signature">New Signature</string>
+    <string name="vault_btn_new_initials">New Initials</string>
+    <string name="vault_empty_signatures_title">No Saved Signatures</string>
+    <string name="vault_empty_signatures_body">Draw a smooth fountain-pen signature or initials to reuse offline.</string>
+    <string name="vault_empty_signatures_cta">Draw Signature</string>
+    <string name="vault_empty_stamps_title">No Company Stamps</string>
+    <string name="vault_empty_stamps_body">Create verified, approved, or confidential ink stamps for rapid form stamping.</string>
+    <string name="vault_btn_new_stamp">New Stamp</string>
+    <string name="vault_btn_preview_pro">Preview Pro</string>
+    <string name="vault_stamps_header_pro">Company &amp; Audit Stamps</string>
+    <string name="vault_stamps_header_free">Company Stamps (Pro)</string>
+    <string name="vault_signature_initials_format">%1$s (Initials)</string>
+    <string name="vault_cd_delete_signature">Delete signature</string>
+    <string name="vault_cd_delete_stamp">Delete stamp</string>
+    <string name="biometric_prompt_title">Unlock Signature &amp; Stamp Vault</string>
+    <string name="biometric_prompt_subtitle">Verify your identity to access saved seals and signatures</string>
+    <string name="biometric_error_unavailable">Biometric authentication unavailable</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_subtitle">Private, offline-first PDF desk preferences</string>
+    <string name="settings_account_cloud_title">Account &amp; Cloud Sync</string>
+    <string name="settings_account_offline_title">Offline Device Vault</string>
+    <string name="settings_btn_export_device_backup">Export Device Backup</string>
+    <string name="settings_btn_sign_in">Sign In / Create Account</string>
+    <string name="settings_connecting">Connecting…</string>
+    <string name="settings_btn_delete_account">Delete Account</string>
+    <string name="settings_synced_format">Synced %1$s</string>
+    <string name="settings_ready_to_sync">Ready to sync</string>
+    <string name="settings_btn_log_out">Log Out</string>
+    <string name="settings_syncing">Syncing…</string>
+    <string name="settings_btn_sync_now">Sync Now</string>
+    <string name="settings_sub_pro_desc">Auto-Field Vision, Batch Packets &amp; Biometric Vault unlocked</string>
+    <string name="settings_sub_free_desc">Upgrade for AI field detection, unlimited profiles &amp; audit seals</string>
+    <string name="settings_btn_manage_plan">Manage Plan</string>
+    <string name="settings_btn_view_plans">View Plans &amp; Compare Features</string>
+    <string name="settings_prefs_title">App Preferences</string>
+    <string name="settings_dynamic_color_title">Material You Dynamic Palette</string>
+    <string name="settings_dynamic_color_subtitle">Match system wallpaper palette on Android 12+</string>
+    <string name="settings_haptics_title">Tactile Haptics</string>
+    <string name="settings_haptics_subtitle">Subtle haptic clicks when snapping stamps and marks</string>
+    <string name="settings_default_ink_label">Default Fountain Ink</string>
+    <string name="settings_date_format_label">Date Stamp Format</string>
+    <string name="settings_security_title">Security &amp; Export</string>
+    <string name="settings_biometric_title">Biometric Signature Vault Lock</string>
+    <string name="settings_biometric_subtitle">Require fingerprint or device lock before opening saved seals</string>
+    <string name="settings_audit_title">SHA-256 Audit Seal on Export</string>
+    <string name="settings_audit_subtitle">Embed tamper-evident SHA-256 footer on flattened PDFs (Pro)</string>
+    <string name="settings_active_vision_format">Active On-Device Vision: %1$s</string>
+    <string name="settings_data_privacy_title">Data &amp; Privacy</string>
+    <string name="settings_btn_export_backup">Export Backup Snapshot</string>
+    <string name="settings_export_backup_subtitle">Save portable backup of profiles, signatures &amp; desk metadata</string>
+    <string name="settings_clear_cache_title">Clear Temporary Cache</string>
+    <string name="settings_clear_cache_subtitle">Delete temporary scan previews without removing saved forms</string>
+    <string name="settings_privacy_subtitle">On-device storage, AES-256 vault &amp; optional sync rules</string>
+    <string name="settings_terms_subtitle">Usage guidelines and ownership guarantees</string>
+    <string name="settings_about_title">About &amp; Growth</string>
+    <string name="settings_rate_title">Rate InkForm</string>
+    <string name="settings_rate_subtitle">Support independent offline-first software</string>
+    <string name="settings_share_title">Share InkForm</string>
+    <string name="settings_share_subtitle">Recommend to colleagues or family</string>
+    <string name="settings_feedback_title">Send Feedback</string>
+    <string name="settings_feedback_subtitle">Report a form layout issue or request a feature</string>
+    <string name="settings_version_licenses_format">Version %1$s • Open-Source Licenses</string>
+    <string name="settings_licenses_subtitle">View third-party attributions and licenses</string>
+    <string name="settings_dev_title">Developer &amp; Preview Options</string>
+    <string name="settings_dev_subtitle">QA tier switcher &amp; build diagnostics</string>
+    <string name="settings_dev_preview_title">Preview Pro Tier</string>
+    <string name="settings_dev_preview_subtitle">Switch between Free and Pro capabilities for verification</string>
+    <string name="settings_plan_mode_pro">Pro Vision</string>
+    <string name="settings_plan_mode_free">Standard Free</string>
+    <string name="settings_plan_mode_format">Current Plan Mode: %1$s</string>
+    <string name="status_thanks_support">Thank you for supporting InkForm PDF!</string>
+    <string name="share_app_text_format">Try InkForm PDF — fill, sign, and scan paperwork 100%% offline with zero watermarks: %1$s</string>
+    <string name="share_app_chooser">Share InkForm PDF</string>
+    <string name="error_no_share_target">No share target found on this device.</string>
+    <string name="feedback_subject_format">InkForm PDF Feedback (v%1$s)</string>
+    <string name="feedback_fallback_format">Send feedback anytime to %1$s</string>
+
+    <!-- Settings Action & Legal Dialogs -->
+    <string name="dialog_logout_title">Log Out of Cloud Sync?</string>
+    <string name="dialog_logout_body">Your PDFs, signatures, and encrypted identity profiles stay safely on this device. Cloud backup sync will pause until you sign in again.</string>
+    <string name="dialog_clear_cache_title">Clear Temporary Cache?</string>
+    <string name="dialog_clear_cache_body">Removes temporary camera scan previews from cache. Saved forms, signatures, and encrypted profiles are never touched.</string>
+    <string name="dialog_clear_cache_btn">Clear Cache</string>
+    <string name="dialog_delete_account_title">Delete Cloud Account?</string>
+    <string name="dialog_delete_account_body">This permanently deletes your InkForm cloud account and removes all synced cloud backups. Your local files on this phone will stay untouched.</string>
+    <string name="dialog_delete_account_keep">Keep Account</string>
+    <string name="dialog_delete_final_title">Confirm Permanent Deletion</string>
+    <string name="dialog_delete_final_body">Are you sure? Cloud backup snapshots cannot be recovered once deleted.</string>
+    <string name="dialog_delete_final_btn">Delete Account Forever</string>
+    <string name="dialog_reauth_title">Verify Identity to Delete</string>
+    <string name="dialog_reauth_password_label">Current Password</string>
+    <string name="dialog_reauth_btn_password">Verify &amp; Delete</string>
+    <string name="dialog_reauth_btn_google">Verify with Google</string>
+    <string name="cd_hide_password">Hide password</string>
+    <string name="cd_show_password">Show password</string>
+    <string name="dialog_backup_title">Backup Complete</string>
+    <string name="dialog_backup_destination_format">Destination: %1$s</string>
+    <string name="dialog_backup_completed_format">Completed: %1$s</string>
+    <string name="legal_privacy_title">Privacy Policy</string>
+    <string name="legal_terms_title">Terms of Service</string>
+    <string name="legal_licenses_title">Open-Source Attributions</string>
+    <string name="legal_licenses_short_title">Open-Source Licenses</string>
+    <string name="legal_privacy_body">InkForm PDF Privacy Policy\n\n1. On-Device First\nFilling, signing, OCR scanning, and PDF export run locally on your device.\nNo internet connection or account is required.\n\n2. Local Encryption\nIdentity profiles are encrypted on-device using AES-256-GCM backed by Android Keystore.\nSaved signatures and PDFs remain in private app storage.\n\n3. Optional Cloud Sync (Google Play Edition)\nIf you choose to sign in with Google or Email, encrypted profile backups and desk\npreferences are stored privately under your account in InkForm\'s isolated database.\nYou can export, log out, or permanently delete your cloud account and data anytime.\n\n4. Zero Ads or Behavioral Tracking\nInkForm contains zero advertising SDKs and never sells or shares your documents.</string>
+    <string name="legal_terms_body" formatted="false">InkForm PDF Terms of Service\n\n1. Personal &amp; Professional Use\nInkForm helps you prepare, fill, and sign PDF documents and scanned forms on your device.\nYou retain 100% ownership of all documents and signatures you create.\n\n2. Verification Responsibility\nPlease verify exported PDFs before legal, financial, or official submission.\nSHA-256 export footers confirm file integrity after export and do not constitute\nnotarization unless accepted by the receiving party.\n\n3. Subscriptions &amp; Open Source\nCore PDF fill and sign tools are free. Optional Pro Vision capabilities may be unlocked\nvia supported Google Play plans or previewed locally prior to Play launch.</string>
+    <string name="legal_licenses_body">Open-Source Attributions\n\n• InkForm PDF — Apache License 2.0\n• Jetpack Compose, Material 3, Room, DataStore, CameraX &amp; Glance — Apache License 2.0\n• Tesseract 5 (`tesseract4android`) &amp; `tessdata_fast` (FOSS flavor) — Apache License 2.0\n• Typography: Newsreader, Plus Jakarta Sans &amp; JetBrains Mono — SIL Open Font License 1.1</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_cd_back">Back to Settings</string>
+    <string name="auth_overline">OPTIONAL CLOUD SYNC</string>
+    <string name="auth_title">InkForm Account</string>
+    <string name="auth_hero_create">Create Your Sync Desk</string>
+    <string name="auth_hero_signin">Sync Your Drafting Desk</string>
+    <string name="auth_hero_subtitle">Back up profiles &amp; signatures privately across devices.</string>
+    <string name="auth_offline_note">Core PDF editing, scanning, and signing always work offline.</string>
+    <string name="auth_btn_google">Continue with Google</string>
+    <string name="auth_or_email">or with email</string>
+    <string name="auth_tab_sign_in">Sign In</string>
+    <string name="auth_tab_create_account">Create Account</string>
+    <string name="auth_field_name_optional">Your Name (Optional)</string>
+    <string name="auth_field_email">Email Address</string>
+    <string name="auth_field_password_create">Create Password (8+ chars)</string>
+    <string name="auth_field_password">Password</string>
+    <string name="auth_btn_forgot_password">Forgot password?</string>
+    <string name="auth_btn_sign_in_email">Sign In with Email</string>
+    <string name="auth_btn_continue_offline">Continue Without Account (Offline Mode)</string>
+    <string name="auth_reset_title">Reset Password</string>
+    <string name="auth_reset_body">Enter your account email and we\'ll send a password reset link.</string>
+    <string name="auth_reset_btn_send">Send Link</string>
+    <string name="auth_err_invalid_email">Please enter a valid email address.</string>
+    <string name="auth_err_password_8">Password must be at least 8 characters.</string>
+    <string name="auth_err_password_6">Password must be at least 6 characters.</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_title">InkForm Plans</string>
+    <string name="sub_header_pro">InkForm Pro Vision Active</string>
+    <string name="sub_desc_pro">All on-device AI Auto-Field Vision, Batch Packets, Biometric Seals, and SHA-256 audit exports are unlocked.</string>
+    <string name="sub_desc_free_live">Core PDF filling, fountain-pen signatures, and scanning are free forever. Upgrade for automated field detection and batch packets.</string>
+    <string name="sub_desc_free_preview">Core PDF filling &amp; signing are free forever. Preview every Pro Vision capability below with zero obligation.</string>
+    <string name="sub_comparison_title">Free vs. Pro Vision</string>
+    <string name="sub_col_capability">Capability</string>
+    <string name="sub_col_free">Free</string>
+    <string name="sub_col_pro">Pro</string>
+    <string name="sub_choose_plan">Choose a Plan</string>
+    <string name="sub_cd_selected_plan">Selected plan</string>
+    <string name="sub_btn_switch_free">Switch Back to Standard Free</string>
+    <string name="sub_btn_enable_foss">Enable Pro Vision (Local Edition)</string>
+    <string name="sub_btn_continue_format">Continue with %1$s</string>
+    <string name="sub_btn_unlock_preview_format">Unlock %1$s Preview Free</string>
+    <string name="sub_btn_manage_play">Manage on Play</string>
+    <string name="sub_play_manage_hint">Open Google Play Store -&gt; Payments &amp; subscriptions to manage plans.</string>
+
+    <!-- Subscription Plans & Comparison Rows -->
+    <string name="plan_monthly_title">Monthly</string>
+    <string name="plan_monthly_price">$3.99 / mo</string>
+    <string name="plan_monthly_subtitle">Flexible monthly access</string>
+    <string name="plan_yearly_title">Yearly</string>
+    <string name="plan_yearly_price">$24.99 / yr</string>
+    <string name="plan_yearly_subtitle">Best value for everyday paperwork</string>
+    <string name="plan_yearly_badge" formatted="false">Save 48%</string>
+    <string name="plan_lifetime_title">Lifetime</string>
+    <string name="plan_lifetime_price">$49.99 once</string>
+    <string name="plan_lifetime_subtitle">Pay once, keep offline Pro forever</string>
+    <string name="plan_lifetime_badge">One-Time</string>
+
+    <string name="comp_included">Included</string>
+    <string name="comp_dash">—</string>
+    <string name="comp_studio">Tap-to-Fill PDF &amp; Paper Studio</string>
+    <string name="comp_sig_pad">Fountain-Pen Signature Pad</string>
+    <string name="comp_sig_wells">3 Ink Wells</string>
+    <string name="comp_scanner">CameraX Paper Scanner</string>
+    <string name="comp_watermarks">Zero Watermarks &amp; Page Caps</string>
+    <string name="comp_profiles">AES-256 Encrypted Profiles</string>
+    <string name="comp_profiles_free">1 Profile</string>
+    <string name="comp_profiles_pro">Unlimited</string>
+    <string name="comp_vision">Auto-Field Vision Detection</string>
+    <string name="comp_vision_free">Demo Forms</string>
+    <string name="comp_vision_pro">Any PDF or Scan</string>
+    <string name="comp_batch">Batch Multi-Form Packet Fill</string>
+    <string name="comp_biometric">Biometric Vault, Stamps &amp; SHA-256</string>
 </resources>

@@ -1,0 +1,489 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">インクフォーム</string>
+    <string name="widget_name">インクフォーム 作業デスク</string>
+    <string name="widget_description">紙フォームスキャナーを起動、または最新のPDFを再開します</string>
+    <string name="shortcut_snap_short">撮影して署名</string>
+    <string name="shortcut_snap_long">紙のフォームを撮影して署名</string>
+    <string name="shortcut_sign_last_short">前回のPDF</string>
+    <string name="shortcut_sign_last_long">前回のPDFフォームを再開</string>
+    <string name="shortcut_profiles_short">プロフィール</string>
+    <string name="shortcut_profiles_long">IDプロフィールを開く</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_desk">デスク</string>
+    <string name="nav_scanner">スキャン</string>
+    <string name="nav_vault">保管庫</string>
+    <string name="nav_settings">設定</string>
+
+    <!-- Common Actions -->
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_delete">削除</string>
+    <string name="action_done">完了</string>
+    <string name="action_edit">編集</string>
+    <string name="action_remove">削除</string>
+    <string name="action_undo">元に戻す</string>
+    <string name="action_dismiss">閉じる</string>
+    <string name="action_clear">消去</string>
+    <string name="action_save">保存</string>
+    <string name="action_continue">続行</string>
+    <string name="action_place">配置</string>
+    <string name="action_restore">復元</string>
+    <string name="label_default">デフォルト</string>
+    <string name="cd_collapse">折りたたむ</string>
+    <string name="cd_expand">展開</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">システムのデフォルト</string>
+    <string name="settings_language_title">言語</string>
+    <string name="settings_language_change">変更</string>
+    <string name="settings_language_dialog_title">言語を選択</string>
+
+    <!-- Widget -->
+    <string name="widget_title">インクフォーム デスク</string>
+    <string name="widget_subtitle_empty">オフラインPDF入力・署名 • 透かしゼロ</string>
+    <string name="widget_subtitle_count_format">%1$d/%2$d 署名済み • %3$s</string>
+    <string name="widget_btn_snap">フォーム撮影</string>
+    <string name="widget_btn_sign_last">前回のPDF</string>
+
+    <!-- Domain: Ink Colors & Categories -->
+    <string name="ink_prussian_blue">プルシアンインク</string>
+    <string name="ink_archival_black">アーカイブブラック</string>
+    <string name="ink_crimson_seal">クリムゾンシール</string>
+    <string name="ink_brass_nib">ブラスニブ</string>
+    <string name="ink_verdigris">ヴェルディグリ</string>
+
+    <string name="profile_cat_personal">個人</string>
+    <string name="profile_cat_business">ビジネス</string>
+    <string name="profile_cat_family">家族</string>
+
+    <string name="field_key_full_name">氏名</string>
+    <string name="field_key_first_name">名</string>
+    <string name="field_key_last_name">姓</string>
+    <string name="field_key_email">メール</string>
+    <string name="field_key_phone">電話番号</string>
+    <string name="field_key_dob">生年月日</string>
+    <string name="field_key_street_address">住所</string>
+    <string name="field_key_city">市区町村</string>
+    <string name="field_key_state_region">都道府県</string>
+    <string name="field_key_postal_code">郵便番号</string>
+    <string name="field_key_city_state_zip">都道府県・市区町村・郵便番号</string>
+    <string name="field_key_country">国</string>
+    <string name="field_key_company">会社名</string>
+    <string name="field_key_job_title">役職</string>
+    <string name="field_key_tax_id">個人番号 / 法人番号</string>
+    <string name="field_key_today_date">今日の日付</string>
+    <string name="field_key_signature">署名</string>
+    <string name="field_key_initials">イニシャル</string>
+    <string name="field_key_check_yes">はい（チェック）</string>
+    <string name="field_key_check_no">いいえ（チェック）</string>
+    <string name="field_key_agree_check">同意チェック</string>
+
+    <string name="stamp_style_company_seal">社印</string>
+    <string name="stamp_style_approved">承認・署名済</string>
+    <string name="stamp_style_confidential">社外秘</string>
+    <string name="stamp_style_audit">検証済みチェックサム</string>
+
+    <string name="cleanup_vellum">ベラム補正</string>
+    <string name="cleanup_high_contrast">高コントラスト白黒</string>
+    <string name="cleanup_original">オリジナル</string>
+
+    <string name="source_type_pdf">PDF文書</string>
+    <string name="source_type_camera">スキャン用紙</string>
+    <string name="source_type_demo">サンプルフォーム</string>
+
+    <string name="status_signed">署名済</string>
+    <string name="status_filled">入力済</string>
+    <string name="status_draft">下書き</string>
+
+    <string name="ann_type_text">テキスト欄</string>
+    <string name="ann_type_checkmark">チェックマーク</string>
+    <string name="ann_type_cross">バツ印</string>
+    <string name="ann_type_date">日付欄</string>
+    <string name="ann_type_signature">署名</string>
+    <string name="ann_type_initials">イニシャル</string>
+    <string name="ann_type_stamp">社印・スタンプ</string>
+
+    <!-- Preferences -->
+    <string name="theme_system">システム</string>
+    <string name="theme_light">ウォームベラム</string>
+    <string name="theme_dark">スレートダーク</string>
+    <string name="date_sample_iso">2026-11-29</string>
+    <string name="date_sample_us">11/29/2026</string>
+    <string name="date_sample_editorial">2026年11月29日</string>
+
+    <!-- Demo Form Templates -->
+    <string name="demo_lease_title">賃貸契約更新・覚書フォーム</string>
+    <string name="demo_lease_category">住居</string>
+    <string name="demo_lease_desc">入居者情報、開示事項、双方の署名欄を備えた2ページの契約更新書。</string>
+    <string name="demo_medical_title">スポーツ・医療同意書</string>
+    <string name="demo_medical_category">医療・青少年</string>
+    <string name="demo_medical_desc">緊急連絡先、保護者同意、医療許可を含む1ページの申請書。</string>
+    <string name="demo_w9_title">業務委託 W-9・振込先届出</string>
+    <string name="demo_w9_category">税務・経理</string>
+    <string name="demo_w9_desc">納税者番号確認と宣誓署名を行う2ページの業務委託書類セット。</string>
+
+    <!-- Editor Tools -->
+    <string name="tool_text">文字</string>
+    <string name="tool_check">チェック</string>
+    <string name="tool_cross">バツ</string>
+    <string name="tool_date">日付</string>
+    <string name="tool_sign">署名</string>
+    <string name="tool_initials">頭文字</string>
+    <string name="tool_stamp">印鑑</string>
+
+    <!-- AppRoot & Share -->
+    <string name="error_create_profile_autofill">自動入力するには、先に保管庫でIDプロフィールを作成してください。</string>
+    <string name="error_create_profile_batch">一括入力するには、先に保管庫でIDプロフィールを作成してください。</string>
+    <string name="error_exported_pdf_unavailable">書き出したPDFファイルが見つかりません。</string>
+    <string name="share_signed_pdf_chooser">署名済みPDFを共有</string>
+    <string name="error_no_pdf_viewer">PDFビューアーまたは共有アプリが見つかりません。</string>
+
+    <!-- Desk Screen -->
+    <string name="desk_tagline">オフラインPDF入力・署名 • 透かしゼロ</string>
+    <string name="desk_action_title">作業デスク</string>
+    <string name="desk_btn_open_pdf">PDFを開く</string>
+    <string name="desk_btn_snap_paper">紙を撮影</string>
+    <string name="desk_batch_pro_title">3書類セットを一括自動入力</string>
+    <string name="desk_batch_free_title">Pro: 複数書類パケットの一括自動入力</string>
+    <string name="desk_batch_subtitle">選択中のプロフィール＋署名＋SHA-256封印をすべての書類に適用</string>
+    <string name="desk_active_identity">自動入力用アクティブID</string>
+    <string name="desk_profile_chip_format">%1$s (%2$s)</string>
+    <string name="desk_demo_forms_title">体験デモフォーム（オフライン対応）</string>
+    <string name="desk_demo_badge_format">%1$s • %2$dP</string>
+    <string name="desk_demo_tap_cta">タップして入力・署名</string>
+    <string name="desk_recent_title">最近の作業ファイル</string>
+    <string name="desk_empty_title">作業デスクの準備が整いました</string>
+    <string name="desk_empty_body">PDFを開く、紙の書類を撮影する、またはサンプルフォームをワンタップで試せます。</string>
+    <string name="desk_empty_cta">賃貸サンプルを試す</string>
+    <string name="desk_doc_meta_format">%1$s • %2$d ページ</string>
+    <string name="desk_btn_fill_sign">入力・署名</string>
+    <string name="desk_cd_export_pdf">フラット化PDFを書き出す</string>
+    <string name="desk_cd_delete_doc">文書を削除</string>
+    <string name="desk_delete_dialog_title">文書を削除しますか？</string>
+    <string name="desk_delete_dialog_body">「%1$s」とすべての注釈を端末から削除しますか？この操作は取り消せません。</string>
+    <string name="desk_batch_complete_title">一括入力が完了しました</string>
+    <string name="desk_batch_complete_body">%1$s: %3$d件のPDFに合計%2$d項目を自動入力し、SHA-256封印を付与しました。</string>
+
+    <!-- Scanner Screen -->
+    <string name="scanner_title">紙フォームスキャナー</string>
+    <string name="scanner_subtitle">オフラインで自動トリミング＆影除去、またはデモフォームでテスト。</string>
+    <string name="scanner_tab_camera">カメラ・写真</string>
+    <string name="scanner_tab_demo_bench">デモベンチ</string>
+    <string name="scanner_btn_gallery">ギャラリー</string>
+    <string name="scanner_btn_snap_clean">撮影して補正</string>
+    <string name="scanner_cd_flash_off">フラッシュをオフ</string>
+    <string name="scanner_cd_flash_on">フラッシュをオン</string>
+    <string name="scanner_perm_title">オフライン紙スキャナー</string>
+    <string name="scanner_perm_body">カメラ権限を許可して書類を撮影するか、画像を選択、またはデモベンチを開いてください。</string>
+    <string name="scanner_btn_enable_camera">カメラを有効にする</string>
+    <string name="scanner_btn_gallery_photo">写真を選ぶ</string>
+    <string name="scanner_btn_demo_bench">デモベンチ</string>
+    <string name="scanner_default_title">スキャン済みフォーム</string>
+    <string name="scanner_preview_title_format">影除去プレビュー (%1$s)</string>
+    <string name="scanner_cd_preview">補正済みフォームのプレビュー</string>
+    <string name="scanner_field_title">フォーム名</string>
+    <string name="scanner_btn_retake">撮り直す</string>
+    <string name="scanner_saving">保存中…</string>
+    <string name="scanner_btn_fill_sign">入力して署名</string>
+    <string name="scanner_demo_badge_format">%1$s • %2$d ページ</string>
+    <string name="error_decode_photo">撮影した画像を読み込めませんでした。</string>
+    <string name="error_camera_capture">カメラ撮影に失敗しました。</string>
+
+    <!-- Editor Screen -->
+    <string name="editor_cd_back">デスクに戻る</string>
+    <string name="editor_page_subtitle_format">ページ %1$d / %2$d • タップして配置</string>
+    <string name="editor_cd_prev_page">前のページ</string>
+    <string name="editor_cd_next_page">次のページ</string>
+    <string name="editor_btn_autofill_pro">AI自動入力</string>
+    <string name="editor_btn_autofill_free">自動入力 (Pro)</string>
+    <string name="editor_btn_export_pdf">PDF書き出し</string>
+    <string name="editor_cd_form_page">フォームページ %1$d</string>
+    <string name="editor_cd_deselect">選択解除</string>
+    <string name="editor_annotation_removed">注釈を削除しました</string>
+    <string name="editor_tool_pro_format">%1$s (Pro)</string>
+    <string name="editor_btn_draw_sig">署名を描く</string>
+    <string name="editor_zoom_format">%1$.1fx</string>
+    <string name="editor_annotation_cd_format">%1$s: %2$s</string>
+
+    <!-- Editor & Vault Dialogs / Components -->
+    <string name="dialog_edit_field_title">テキストを編集</string>
+    <string name="dialog_place_field_title">テキストを配置</string>
+    <string name="dialog_field_value_label">入力内容</string>
+    <string name="dialog_delete_annotation_cd">注釈を削除</string>
+    <string name="dialog_quick_insert_prefix_format">%1$s からワンタップ入力:</string>
+    <string name="quick_chip_profile_fallback">プロフィール</string>
+    <string name="quick_chip_name">氏名</string>
+    <string name="quick_chip_email">メール</string>
+    <string name="quick_chip_phone">電話</string>
+    <string name="quick_chip_dob">生年月日</string>
+    <string name="quick_chip_address">住所</string>
+    <string name="quick_chip_city_zip">市区/郵便</string>
+    <string name="quick_chip_company">会社</string>
+    <string name="quick_chip_today">今日</string>
+    <string name="dialog_ink_label">インク:</string>
+    <string name="detected_sheet_title">AIフィールド認識結果</string>
+    <string name="detected_sheet_subtitle_format">%1$s • プロフィール: %2$s</string>
+    <string name="detected_sheet_engine_fallback">端末内ビジョン</string>
+    <string name="detected_sheet_apply_format">%1$d 項目を自動入力</string>
+    <string name="detected_confidence_format">%1$d%%</string>
+    <string name="export_dialog_title">書き出しPDFの準備完了</string>
+    <string name="export_dialog_body_single_format">%1$s（%2$dページ）を透かしなしで綺麗に書き出しました。</string>
+    <string name="export_dialog_body_plural_format">%1$s（%2$dページ）を透かしなしで綺麗に書き出しました。</string>
+    <string name="export_dialog_btn_share">PDFを共有</string>
+    <string name="profile_dialog_new_title">新しい暗号化プロフィール</string>
+    <string name="profile_dialog_edit_title">プロフィール編集</string>
+    <string name="profile_dialog_btn_save">暗号化して保存</string>
+    <string name="profile_field_label">プロフィール名</string>
+    <string name="profile_field_full_name">氏名（正式名称）</string>
+    <string name="profile_field_email">メール</string>
+    <string name="profile_field_phone">電話番号</string>
+    <string name="profile_field_dob">生年月日</string>
+    <string name="profile_field_street">番地・建物名</string>
+    <string name="profile_field_city">市区町村</string>
+    <string name="profile_field_state">都道府県</string>
+    <string name="profile_field_zip">郵便番号</string>
+    <string name="profile_field_company">会社・団体名</string>
+    <string name="profile_field_job_title">役職</string>
+    <string name="profile_field_tax_id">ID / 税務番号</string>
+    <string name="stamp_dialog_title">新しい公式スタンプ</string>
+    <string name="stamp_default_title">原本証明済</string>
+    <string name="stamp_default_subtitle">オフライン検証済</string>
+    <string name="stamp_fallback_title">確認済</string>
+    <string name="stamp_fallback_subtitle">INKFORM 印</string>
+    <string name="stamp_field_title">スタンプ名</string>
+    <string name="stamp_field_subtitle">サブテキスト / 登録番号</string>
+    <string name="stamp_btn_create">スタンプ作成</string>
+
+    <!-- Folio Components & Pro Sheet -->
+    <string name="tier_badge_pro">PRO ビジョン</string>
+    <string name="tier_badge_free">無料プラン</string>
+    <string name="cd_signature_preview_format">%1$s の署名プレビュー</string>
+    <string name="cd_audit_verified">SHA-256 検証済み</string>
+    <string name="pro_vision_title">InkForm Pro ビジョン</string>
+    <string name="free_plan_title">InkForm 無料プラン</string>
+    <string name="pro_sheet_subtitle" formatted="false">100%端末内AI項目認識・一括書類入力・生体認証スタンプ保管庫</string>
+    <string name="pro_highlight_vision_title">紙＆フラットPDF ワンタップAI項目認識</string>
+    <string name="pro_highlight_vision_desc">空欄の下線・枠・チェックボックスを検出し、意味を推測してプロフィールから自動入力します。</string>
+    <string name="pro_highlight_batch_title">複数書類パケット一括入力</string>
+    <string name="pro_highlight_batch_desc">賃貸・学校・入社手続きの複数PDFをまとめて自動入力・押印します。</string>
+    <string name="pro_highlight_biometric_title">生体認証ロック付き署名・印鑑保管庫</string>
+    <string name="pro_highlight_biometric_desc">署名や社印を生体認証で保護し、書き出しPDFにSHA-256検証シールを付与します。</string>
+    <string name="pro_toggle_active_title">Pro ビジョンプレビュー有効</string>
+    <string name="pro_toggle_try_title">InkForm Proを無料で試す</string>
+    <string name="pro_toggle_live_desc">Proプランにより端末内AIワークフローがすべて利用可能です。</string>
+    <string name="pro_toggle_preview_desc">AI項目認識、一括入力、生体認証保管庫を今すぐ体験できます。</string>
+    <string name="pro_toggle_cd">InkForm Pro プレビュー切り替え</string>
+    <string name="pro_btn_compare_plans">プランを比較</string>
+
+    <!-- Signature Pad Dialog -->
+    <string name="sig_default_initials_label">マイ・イニシャル</string>
+    <string name="sig_default_primary_label">メイン署名</string>
+    <string name="sig_fallback_label">署名</string>
+    <string name="sig_pad_field_label">ラベル</string>
+    <string name="sig_pad_title_initials">万年筆イニシャル</string>
+    <string name="sig_pad_title_signature">万年筆サイン</string>
+    <string name="sig_pad_chip_signature">署名</string>
+    <string name="sig_pad_chip_initials">イニシャル</string>
+    <string name="sig_pad_cd">万年筆署名パッド</string>
+    <string name="sig_pad_hint">指またはスタイラスで滑らかに署名してください</string>
+    <string name="sig_pad_nib_format">ペン先 %1$.1fpt</string>
+
+    <!-- Vault Screen -->
+    <string name="vault_title">ID・署名保管庫</string>
+    <string name="vault_tab_profiles">IDプロフィール</string>
+    <string name="vault_tab_signatures">署名・スタンプ</string>
+    <string name="vault_encryption_banner">AES-256-GCM 端末内暗号化 • 外部送信なし</string>
+    <string name="vault_empty_profiles_title">IDプロフィールがありません</string>
+    <string name="vault_empty_profiles_body">個人・仕事・家族の暗号化プロフィールを保存してワンタップで入力しましょう。</string>
+    <string name="vault_empty_profiles_cta">最初のプロフィールを作成</string>
+    <string name="vault_btn_add_profile">IDプロフィールを追加</string>
+    <string name="vault_cd_edit_profile">プロフィール編集</string>
+    <string name="vault_cd_delete_profile">プロフィール削除</string>
+    <string name="vault_cd_active_profile">使用中のプロフィール</string>
+    <string name="vault_decryption_error">この端末で暗号鍵を利用できません。編集から再入力してください。</string>
+    <string name="vault_locked_title">生体認証ロック中</string>
+    <string name="vault_locked_body">保存済みの万年筆署名や公式スタンプを表示するには認証してください。</string>
+    <string name="vault_btn_unlock">署名保管庫をロック解除</string>
+    <string name="vault_btn_new_signature">新しい署名</string>
+    <string name="vault_btn_new_initials">新しいイニシャル</string>
+    <string name="vault_empty_signatures_title">保存済みの署名はありません</string>
+    <string name="vault_empty_signatures_body">オフラインで再利用できる滑らかな署名やイニシャルを描きましょう。</string>
+    <string name="vault_empty_signatures_cta">署名を描く</string>
+    <string name="vault_empty_stamps_title">社印・スタンプはありません</string>
+    <string name="vault_empty_stamps_body">承認済・検証済・社外秘などのスタンプを作成して素早く押印できます。</string>
+    <string name="vault_btn_new_stamp">新しいスタンプ</string>
+    <string name="vault_btn_preview_pro">Proを試す</string>
+    <string name="vault_stamps_header_pro">社印・監査スタンプ</string>
+    <string name="vault_stamps_header_free">社印・スタンプ (Pro)</string>
+    <string name="vault_signature_initials_format">%1$s (イニシャル)</string>
+    <string name="vault_cd_delete_signature">署名を削除</string>
+    <string name="vault_cd_delete_stamp">スタンプを削除</string>
+    <string name="biometric_prompt_title">署名・スタンプ保管庫を解除</string>
+    <string name="biometric_prompt_subtitle">保存されたスタンプや署名を開くには本人確認が必要です</string>
+    <string name="biometric_error_unavailable">生体認証を利用できません</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_subtitle">プライベートでオフライン優先のPDF設定</string>
+    <string name="settings_account_cloud_title">アカウント・クラウド同期</string>
+    <string name="settings_account_offline_title">オフライン端末保管庫</string>
+    <string name="settings_btn_export_device_backup">端末バックアップを書き出す</string>
+    <string name="settings_btn_sign_in">ログイン / アカウント作成</string>
+    <string name="settings_connecting">接続中…</string>
+    <string name="settings_btn_delete_account">アカウントを削除</string>
+    <string name="settings_synced_format">同期済 %1$s</string>
+    <string name="settings_ready_to_sync">同期の準備完了</string>
+    <string name="settings_btn_log_out">ログアウト</string>
+    <string name="settings_syncing">同期中…</string>
+    <string name="settings_btn_sync_now">今すぐ同期</string>
+    <string name="settings_sub_pro_desc">AI項目認識・一括入力・生体認証保管庫が有効</string>
+    <string name="settings_sub_free_desc">AI項目認識・無制限プロフィール・監査シールを解放</string>
+    <string name="settings_btn_manage_plan">プラン管理</string>
+    <string name="settings_btn_view_plans">プランを比較・確認</string>
+    <string name="settings_prefs_title">アプリ設定</string>
+    <string name="settings_dynamic_color_title">Material You ダイナミックカラー</string>
+    <string name="settings_dynamic_color_subtitle">Android 12+ で壁紙の色に合わせてテーマを調整</string>
+    <string name="settings_haptics_title">触覚フィードバック</string>
+    <string name="settings_haptics_subtitle">スタンプやチェック配置時に繊細な振動を鳴らす</string>
+    <string name="settings_default_ink_label">標準の万年筆インク</string>
+    <string name="settings_date_format_label">日付スタンプ形式</string>
+    <string name="settings_security_title">セキュリティ・書き出し</string>
+    <string name="settings_biometric_title">署名保管庫の生体認証ロック</string>
+    <string name="settings_biometric_subtitle">保存済み署名やスタンプを開く際に指紋や端末ロックを要求</string>
+    <string name="settings_audit_title">書き出し時にSHA-256監査シールを付与</string>
+    <string name="settings_audit_subtitle">改ざん検知用のSHA-256フッターをPDFに埋め込み (Pro)</string>
+    <string name="settings_active_vision_format">使用中の端末内認識: %1$s</string>
+    <string name="settings_data_privacy_title">データ・プライバシー</string>
+    <string name="settings_btn_export_backup">バックアップを書き出す</string>
+    <string name="settings_export_backup_subtitle">プロフィール、署名、メタデータの持ち運び用バックアップを保存</string>
+    <string name="settings_clear_cache_title">一時キャッシュを消去</string>
+    <string name="settings_clear_cache_subtitle">保存済みフォームを残したまま一時スキャン画像を削除</string>
+    <string name="settings_privacy_subtitle">端末内保存、AES-256暗号化、任意同期の規約</string>
+    <string name="settings_terms_subtitle">利用規約および所有権の保証</string>
+    <string name="settings_about_title">アプリ情報・サポート</string>
+    <string name="settings_rate_title">インクフォームを評価</string>
+    <string name="settings_rate_subtitle">独立系オフラインソフトウェアを応援する</string>
+    <string name="settings_share_title">インクフォームを共有</string>
+    <string name="settings_share_subtitle">同僚やご家族に紹介する</string>
+    <string name="settings_feedback_title">フィードバックを送信</string>
+    <string name="settings_feedback_subtitle">レイアウト不具合の報告や機能リクエスト</string>
+    <string name="settings_version_licenses_format">バージョン %1$s • オープンソースライセンス</string>
+    <string name="settings_licenses_subtitle">サードパーティの著作権表示とライセンス</string>
+    <string name="settings_dev_title">開発者・プレビュー設定</string>
+    <string name="settings_dev_subtitle">QAティア切替とビルド診断</string>
+    <string name="settings_dev_preview_title">Proティアをプレビュー</string>
+    <string name="settings_dev_preview_subtitle">検証用に無料版とPro版の機能を切り替えます</string>
+    <string name="settings_plan_mode_pro">Pro ビジョン</string>
+    <string name="settings_plan_mode_free">標準無料</string>
+    <string name="settings_plan_mode_format">現在のプランモード: %1$s</string>
+    <string name="status_thanks_support">インクフォーム PDFをご支援いただきありがとうございます！</string>
+    <string name="share_app_text_format">インクフォーム PDFを試してみよう — 透かしなし・100%%オフラインでPDFや紙書類に入力・署名できます: %1$s</string>
+    <string name="share_app_chooser">インクフォーム PDFを共有</string>
+    <string name="error_no_share_target">この端末に共有可能なアプリが見つかりません。</string>
+    <string name="feedback_subject_format">インクフォーム PDF フィードバック (v%1$s)</string>
+    <string name="feedback_fallback_format">ご意見は %1$s までお送りください</string>
+
+    <!-- Settings Action & Legal Dialogs -->
+    <string name="dialog_logout_title">クラウド同期からログアウトしますか？</string>
+    <string name="dialog_logout_body">PDF、署名、暗号化プロフィールはこの端末に安全に保持されます。再ログインするまでクラウド同期は停止します。</string>
+    <string name="dialog_clear_cache_title">一時キャッシュを消去しますか？</string>
+    <string name="dialog_clear_cache_body">一時的なカメラプレビュー画像を削除します。保存済みのフォーム、署名、暗号化プロフィールは削除されません。</string>
+    <string name="dialog_clear_cache_btn">キャッシュ消去</string>
+    <string name="dialog_delete_account_title">クラウドアカウントを削除しますか？</string>
+    <string name="dialog_delete_account_body">InkFormクラウドアカウントと同期済みバックアップをすべて完全削除します。端末内のローカルファイルはそのまま残ります。</string>
+    <string name="dialog_delete_account_keep">アカウントを残す</string>
+    <string name="dialog_delete_final_title">完全削除の確認</string>
+    <string name="dialog_delete_final_body">本当によろしいですか？削除したクラウドバックアップは復元できません。</string>
+    <string name="dialog_delete_final_btn">アカウントを完全削除</string>
+    <string name="dialog_reauth_title">削除のための本人確認</string>
+    <string name="dialog_reauth_password_label">現在のパスワード</string>
+    <string name="dialog_reauth_btn_password">確認して削除</string>
+    <string name="dialog_reauth_btn_google">Googleで確認</string>
+    <string name="cd_hide_password">パスワードを隠す</string>
+    <string name="cd_show_password">パスワードを表示</string>
+    <string name="dialog_backup_title">バックアップ完了</string>
+    <string name="dialog_backup_destination_format">保存先: %1$s</string>
+    <string name="dialog_backup_completed_format">完了日時: %1$s</string>
+    <string name="legal_privacy_title">プライバシーポリシー</string>
+    <string name="legal_terms_title">利用規約</string>
+    <string name="legal_licenses_title">オープンソースライセンス</string>
+    <string name="legal_licenses_short_title">オープンソースライセンス</string>
+    <string name="legal_privacy_body">インクフォーム PDF プライバシーポリシー\n\n1. 端末内処理優先\n入力、署名、OCRスキャン、PDF書き出しは端末内でローカル実行されます。\nインターネット接続やアカウントは不要です。\n\n2. ローカル暗号化\nIDプロフィールはAndroid Keystoreを用いたAES-256-GCMで暗号化されます。\n保存された署名やPDFはアプリのプライベート領域に保存されます。\n\n3. 任意のクラウド同期（Google Play版）\nGoogleまたはメールでログインした場合、暗号化プロフィールと設定は\nInkFormの分離されたデータベースに安全に保存されます。\nいつでも書き出し、ログアウト、またはクラウドデータの完全削除が可能です。\n\n4. 広告・追跡ゼロ\n広告SDKは一切含まれず、書類データを販売・共有することはありません。</string>
+    <string name="legal_terms_body" formatted="false">インクフォーム PDF 利用規約\n\n1. 個人・業務利用\n本アプリは端末上でPDF文書や紙フォームの準備・入力・署名を支援します。\n作成したすべての文書と署名の権利は100%お客様に帰属します。\n\n2. 確認責任\n法的・金融・公的機関への提出前に、書き出したPDFの内容を必ずご確認ください。\nSHA-256フッターは出力後の完全性を示すものであり、提出先が認めない限り公証にはなりません。\n\n3. プランとオープンソース\n基本の入力・署名機能は無料です。Pro ビジョン機能はGoogle Playプランまたは\nローカルプレビューで体験できます。</string>
+    <string name="legal_licenses_body">オープンソースライセンス\n\n• InkForm PDF — Apache License 2.0\n• Jetpack Compose, Material 3, Room, DataStore, CameraX &amp; Glance — Apache License 2.0\n• Tesseract 5 (`tesseract4android`) &amp; `tessdata_fast` (FOSS版) — Apache License 2.0\n• フォント: Newsreader, Plus Jakarta Sans &amp; JetBrains Mono — SIL Open Font License 1.1</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_cd_back">設定に戻る</string>
+    <string name="auth_overline">任意クラウド同期</string>
+    <string name="auth_title">InkForm アカウント</string>
+    <string name="auth_hero_create">同期デスクを作成</string>
+    <string name="auth_hero_signin">作業デスクを同期</string>
+    <string name="auth_hero_subtitle">プロフィールと署名を端末間でプライベートにバックアップ。</string>
+    <string name="auth_offline_note">PDF編集・スキャン・署名は常にオフラインで動作します。</string>
+    <string name="auth_btn_google">Googleで続行</string>
+    <string name="auth_or_email">またはメールで</string>
+    <string name="auth_tab_sign_in">ログイン</string>
+    <string name="auth_tab_create_account">アカウント作成</string>
+    <string name="auth_field_name_optional">お名前（任意）</string>
+    <string name="auth_field_email">メールアドレス</string>
+    <string name="auth_field_password_create">パスワード作成（8文字以上）</string>
+    <string name="auth_field_password">パスワード</string>
+    <string name="auth_btn_forgot_password">パスワードをお忘れですか？</string>
+    <string name="auth_btn_sign_in_email">メールでログイン</string>
+    <string name="auth_btn_continue_offline">アカウントなしで続行（オフライン）</string>
+    <string name="auth_reset_title">パスワード再設定</string>
+    <string name="auth_reset_body">ご登録のメールアドレスを入力すると、再設定リンクを送信します。</string>
+    <string name="auth_reset_btn_send">リンクを送信</string>
+    <string name="auth_err_invalid_email">有効なメールアドレスを入力してください。</string>
+    <string name="auth_err_password_8">パスワードは8文字以上で入力してください。</string>
+    <string name="auth_err_password_6">パスワードは6文字以上で入力してください。</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_title">InkForm プラン</string>
+    <string name="sub_header_pro">InkForm Pro ビジョン有効</string>
+    <string name="sub_desc_pro">端末内AI自動項目認識、一括書類入力、生体認証シール、SHA-256監査出力がすべて利用可能です。</string>
+    <string name="sub_desc_free_live">PDF入力・万年筆署名・スキャンは永久無料です。AI自動認識と一括入力にはアップグレードしてください。</string>
+    <string name="sub_desc_free_preview">PDF入力と署名は永久無料です。下のPro ビジョン機能を義務なしでプレビューできます。</string>
+    <string name="sub_comparison_title">無料 vs. Pro ビジョン</string>
+    <string name="sub_col_capability">機能</string>
+    <string name="sub_col_free">無料</string>
+    <string name="sub_col_pro">Pro</string>
+    <string name="sub_choose_plan">プランを選択</string>
+    <string name="sub_cd_selected_plan">選択中のプラン</string>
+    <string name="sub_btn_switch_free">標準無料プランに戻る</string>
+    <string name="sub_btn_enable_foss">Pro ビジョンを有効化（ローカル版）</string>
+    <string name="sub_btn_continue_format">%1$s で続行</string>
+    <string name="sub_btn_unlock_preview_format">%1$s プレビューを無料で試す</string>
+    <string name="sub_btn_manage_play">Playで管理</string>
+    <string name="sub_play_manage_hint">Google Playストア -&gt; お支払いと定期購入 からプランを管理できます。</string>
+
+    <!-- Subscription Plans & Comparison Rows -->
+    <string name="plan_monthly_title">月額プラン</string>
+    <string name="plan_monthly_price">$3.99 / 月</string>
+    <string name="plan_monthly_subtitle">柔軟な月単位アクセス</string>
+    <string name="plan_yearly_title">年額プラン</string>
+    <string name="plan_yearly_price">$24.99 / 年</string>
+    <string name="plan_yearly_subtitle">毎日の書類作業に最適</string>
+    <string name="plan_yearly_badge" formatted="false">48%お得</string>
+    <string name="plan_lifetime_title">買い切り版</string>
+    <string name="plan_lifetime_price">$49.99 一回払い</string>
+    <string name="plan_lifetime_subtitle">一度の支払いでずっとオフラインPro</string>
+    <string name="plan_lifetime_badge">一回払い</string>
+
+    <string name="comp_included">利用可</string>
+    <string name="comp_dash">—</string>
+    <string name="comp_studio">タップ入力 PDF＆紙スタジオ</string>
+    <string name="comp_sig_pad">万年筆署名パッド</string>
+    <string name="comp_sig_wells">3色インク</string>
+    <string name="comp_scanner">CameraX 紙スキャナー</string>
+    <string name="comp_watermarks">透かしゼロ・ページ制限なし</string>
+    <string name="comp_profiles">AES-256 暗号化プロフィール</string>
+    <string name="comp_profiles_free">1件</string>
+    <string name="comp_profiles_pro">無制限</string>
+    <string name="comp_vision">AI 自動項目認識</string>
+    <string name="comp_vision_free">デモ書式</string>
+    <string name="comp_vision_pro">任意のPDF・スキャン</string>
+    <string name="comp_batch">複数書類一括入力</string>
+    <string name="comp_biometric">生体保管庫・社印・SHA-256</string>
+</resources>

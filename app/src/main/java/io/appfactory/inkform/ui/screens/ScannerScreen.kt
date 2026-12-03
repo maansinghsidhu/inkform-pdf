@@ -77,6 +77,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
@@ -84,6 +85,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import io.appfactory.inkform.R
 import io.appfactory.inkform.data.vision.PaperBitmapDecoder
 import io.appfactory.inkform.domain.demo.DemoFormCatalog
 import io.appfactory.inkform.domain.demo.DemoFormTemplate
@@ -131,9 +133,9 @@ fun ScannerScreen(
         modifier = modifier.fillMaxSize().padding(horizontal = 18.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Paper Form Scanner", style = MaterialTheme.typography.headlineMedium)
+        Text(stringResource(R.string.scanner_title), style = MaterialTheme.typography.headlineMedium)
         Text(
-            text = "Auto-crop & remove shadows offline, or test on the Demo Form Bench.",
+            text = stringResource(R.string.scanner_subtitle),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -145,12 +147,12 @@ fun ScannerScreen(
             FilterChip(
                 selected = !showDemoBench,
                 onClick = { showDemoBench = false },
-                label = { Text("Camera & Photo") },
+                label = { Text(stringResource(R.string.scanner_tab_camera)) },
             )
             FilterChip(
                 selected = showDemoBench,
                 onClick = { showDemoBench = true },
-                label = { Text("Demo Form Bench") },
+                label = { Text(stringResource(R.string.scanner_tab_demo_bench)) },
             )
         }
 
@@ -271,7 +273,7 @@ private fun CleanupModeSelector(
             FilterChip(
                 selected = selected == mode,
                 onClick = { onSelect(mode) },
-                label = { Text(mode.displayName) },
+                label = { Text(stringResource(mode.displayNameRes)) },
             )
         }
     }
@@ -314,7 +316,7 @@ private fun CameraCaptureView(
                 OutlinedButton(onClick = onPickPhoto, modifier = Modifier.weight(1f)) {
                     Icon(Icons.Outlined.PhotoLibrary, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Gallery")
+                    Text(stringResource(R.string.scanner_btn_gallery))
                 }
                 Button(
                     enabled = !isProcessing,
@@ -332,7 +334,7 @@ private fun CameraCaptureView(
                 ) {
                     Icon(Icons.Outlined.CameraAlt, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Snap & Clean")
+                    Text(stringResource(R.string.scanner_btn_snap_clean))
                 }
             }
         }
@@ -414,7 +416,10 @@ private fun CameraPreviewSurface(
         ) {
             Icon(
                 imageVector = Icons.Outlined.FlashOn,
-                contentDescription = if (torchEnabled) "Turn flash off" else "Turn flash on",
+                contentDescription =
+                stringResource(
+                    if (torchEnabled) R.string.scanner_cd_flash_off else R.string.scanner_cd_flash_on,
+                ),
                 tint = if (torchEnabled) Color(0xFFFFD54F) else Color.White,
             )
         }
@@ -449,22 +454,25 @@ private fun CameraFallbackCard(
                 modifier = Modifier.size(44.dp),
             )
             Spacer(modifier = Modifier.height(10.dp))
-            Text("Offline Paper Scanner", style = MaterialTheme.typography.headlineSmall)
+            Text(stringResource(R.string.scanner_perm_title), style = MaterialTheme.typography.headlineSmall)
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "Grant Camera permission to snap physical paperwork, pick an existing photo, " +
-                    "or open the Demo Form Bench right now.",
+                text = stringResource(R.string.scanner_perm_body),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(16.dp))
             Button(onClick = onRequestPermission, modifier = Modifier.fillMaxWidth()) {
-                Text("Enable Camera Scanner")
+                Text(stringResource(R.string.scanner_btn_enable_camera))
             }
             Spacer(modifier = Modifier.height(8.dp))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = onPickPhoto, modifier = Modifier.weight(1f)) { Text("Gallery Photo") }
-                OutlinedButton(onClick = onOpenBench, modifier = Modifier.weight(1f)) { Text("Demo Bench") }
+                OutlinedButton(onClick = onPickPhoto, modifier = Modifier.weight(1f)) {
+                    Text(stringResource(R.string.scanner_btn_gallery_photo))
+                }
+                OutlinedButton(onClick = onOpenBench, modifier = Modifier.weight(1f)) {
+                    Text(stringResource(R.string.scanner_btn_demo_bench))
+                }
             }
         }
     }
@@ -480,7 +488,8 @@ private fun CleanedScanPreviewCard(
     onDiscard: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var title by rememberSaveable { mutableStateOf("Scanned Paper Form") }
+    val defaultTitle = stringResource(R.string.scanner_default_title)
+    var title by rememberSaveable { mutableStateOf(defaultTitle) }
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
@@ -496,7 +505,11 @@ private fun CleanedScanPreviewCard(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(
-                text = "Shadow-Cleaned Preview (${cleanupMode.displayName})",
+                text =
+                stringResource(
+                    R.string.scanner_preview_title_format,
+                    stringResource(cleanupMode.displayNameRes),
+                ),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.secondary,
             )
@@ -506,7 +519,7 @@ private fun CleanedScanPreviewCard(
             )
             Image(
                 bitmap = bitmap.asImageBitmap(),
-                contentDescription = "Cleaned paper form preview",
+                contentDescription = stringResource(R.string.scanner_cd_preview),
                 contentScale = ContentScale.Fit,
                 modifier =
                 Modifier
@@ -517,7 +530,7 @@ private fun CleanedScanPreviewCard(
             OutlinedTextField(
                 value = title,
                 onValueChange = { if (it.length <= MAX_SCAN_TITLE_CHARS) title = it },
-                label = { Text("Form Title") },
+                label = { Text(stringResource(R.string.scanner_field_title)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -526,14 +539,18 @@ private fun CleanedScanPreviewCard(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 OutlinedButton(onClick = onDiscard, enabled = !isProcessing, modifier = Modifier.weight(1f)) {
-                    Text("Retake")
+                    Text(stringResource(R.string.scanner_btn_retake))
                 }
                 Button(
                     onClick = { onConfirm(title) },
                     enabled = !isProcessing,
                     modifier = Modifier.weight(1.4f),
                 ) {
-                    Text(if (isProcessing) "Saving…" else "Fill & Sign Form")
+                    Text(
+                        stringResource(
+                            if (isProcessing) R.string.scanner_saving else R.string.scanner_btn_fill_sign,
+                        ),
+                    )
                 }
             }
         }
@@ -570,13 +587,18 @@ private fun DemoFormBenchList(
                     Spacer(modifier = Modifier.width(12.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "${template.category.uppercase()} • ${template.pages.size} PAGE(S)",
+                            text =
+                            stringResource(
+                                R.string.scanner_demo_badge_format,
+                                stringResource(template.categoryRes).uppercase(),
+                                template.pages.size,
+                            ),
                             style = MaterialTheme.typography.labelSmall,
                             color = highContrastBrassInk(),
                         )
-                        Text(template.title, style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(template.titleRes), style = MaterialTheme.typography.titleMedium)
                         Text(
-                            text = template.description,
+                            text = stringResource(template.descriptionRes),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -605,14 +627,14 @@ private fun capturePhotoToBitmap(
                     if (bmp != null) {
                         onBitmap(bmp)
                     } else {
-                        onError("Unable to decode captured form photo.")
+                        onError(context.getString(R.string.error_decode_photo))
                     }
                 }
             }
 
             override fun onError(exception: ImageCaptureException) {
                 mainExecutor.execute {
-                    onError(exception.message ?: "Camera capture failed.")
+                    onError(exception.message ?: context.getString(R.string.error_camera_capture))
                 }
             }
         },

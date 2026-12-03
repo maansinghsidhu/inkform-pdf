@@ -1,0 +1,31 @@
+Gantikan editor formulir berlangganan yang berat dengan studio PDF dan formulir kertas yang tenang dan 100% offline.
+Isi PDF, foto dokumen kertas dengan kamera, dan tanda tangani dengan goresan pena tinta yang natural—semuanya langsung di perangkat Anda.
+Tanpa kewajiban login, tanpa watermark, tanpa batas halaman, dan nol data yang keluar dari ponsel Anda.
+
+Dirancang layaknya meja kerja arsitek dengan mode terang Kertas Hangat dan mode gelap Batu Tulis, InkForm langsung membuka dokumen Anda agar urusan administrasi selesai dalam hitungan detik.
+
+FITUR INTI (GRATIS SELAMANYA)
+• Studio PDF & Formulir Ketuk-Isi: Tempatkan teks ketikan, tanda centang (✓), silang (✕), tanggal, dan paraf di mana saja pada PDF atau hasil pindaian.
+• Panel Tanda Tangan Pena Tinta: Goresan Bézier sensitif kecepatan dengan pengatur ketebalan pena serta warna Tinta Prusia, Hitam Arsip, atau Merah Segel.
+• Pemindai Formulir Kertas: Tangkap formulir fisik dengan CameraX dan terapkan pembersihan Kertas Bersih atau Hitam Putih Kontras Tinggi.
+• Profil Identitas Terenkripsi AES-256: Simpan detail pribadi Anda secara lokal menggunakan enkripsi Android Keystore untuk pengisian cepat.
+• Meja Demo Bawaan: Berlatih langsung pada templat Perpanjangan Sewa, Izin Medis, dan W-9 yang sudah tersedia.
+• Ekspor Bersih: Ekspor dan bagikan PDF tajam bebas watermark tanpa batasan jumlah halaman.
+
+PRO VISI AI LOKAL & OTOMATISASI
+• Deteksi Kolom Otomatis AI di Perangkat: Mengenali garis kosong, kotak isian, kotak centang, garis tanda tangan, dan widget AcroForm PDF, memberi label semantik, lalu mengisinya dari profil Anda dalam sekali ketuk—100% offline.
+• Profil Identitas Tak Terbatas: Beralih dengan rapi antara profil Pribadi, Bisnis, dan Anggota Keluarga.
+• Brankas Biometrik Tanda Tangan & Stempel: Lindungi tanda tangan dan stempel resmi (Disetujui & Ditandatangani, Stempel Perusahaan, Rahasia, Checksum Terverifikasi) dengan sidik jari atau kunci perangkat.
+• Isi Paket Massal & Segel Audit SHA-256: Terapkan profil ke seluruh berkas multi-dokumen dan sematkan verifikasi SHA-256 saat ekspor.
+
+DIBUAT KHUSUS UNTUK ANDROID
+• Penampil PDF Default & Target Berbagi: Buka PDF dan foto formulir langsung dari email, aplikasi pesan, atau pengelola berkas.
+• Widget Layar Utama Jetpack Glance: Buka pemindai kertas atau lanjutkan PDF terakhir langsung dari layar utama.
+• Pintasan Aplikasi: Tekan lama ikon aplikasi untuk akses instan ke Foto & Tanda, PDF Terakhir, atau Profil.
+• Tata Letak Adaptif & Aksesibilitas: Bilah bawah di ponsel, bilah samping di tablet, palet Material You, dan tipografi kontras tinggi hingga skala 1.5x.
+
+JAMINAN PRIVASI & SUMBER TERBUKA
+• Inti 100% Offline: Semua berjalan lokal di perangkat Anda—tidak perlu unggah ke cloud untuk memindai, mengisi, atau menandatangani.
+• Tanpa Iklan, Tanpa Pelacak, Tanpa Watermark: Dokumen Anda tidak pernah dimonetisasi atau diberi logo promosi.
+• Build FOSS Terverifikasi: Versi sumber terbuka F-Droid / GitHub menghapus Google Play Services dan Firebase sepenuhnya serta tidak meminta izin internet.
+• Sinkronisasi Opsional Hanya di Build Play: Login Google dan ekspor snapshot JSON portabel tetap bersifat opsional di Setelan.

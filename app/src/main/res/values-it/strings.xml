@@ -1,0 +1,489 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">InkForm</string>
+    <string name="widget_name">Scrivania InkForm</string>
+    <string name="widget_description">Avvia lo scanner di moduli o riprendi l\'ultimo PDF</string>
+    <string name="shortcut_snap_short">Scatta</string>
+    <string name="shortcut_snap_long">Scatta e firma modulo cartaceo</string>
+    <string name="shortcut_sign_last_short">Ultimo PDF</string>
+    <string name="shortcut_sign_last_long">Riprendi ultimo modulo PDF</string>
+    <string name="shortcut_profiles_short">Profili</string>
+    <string name="shortcut_profiles_long">Apri profili identità</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_desk">Scrivania</string>
+    <string name="nav_scanner">Scansiona</string>
+    <string name="nav_vault">Cassaforte</string>
+    <string name="nav_settings">Impostazioni</string>
+
+    <!-- Common Actions -->
+    <string name="action_cancel">Annulla</string>
+    <string name="action_close">Chiudi</string>
+    <string name="action_delete">Elimina</string>
+    <string name="action_done">Fatto</string>
+    <string name="action_edit">Modifica</string>
+    <string name="action_remove">Rimuovi</string>
+    <string name="action_undo">Annulla</string>
+    <string name="action_dismiss">Ignora</string>
+    <string name="action_clear">Pulisci</string>
+    <string name="action_save">Salva</string>
+    <string name="action_continue">Continua</string>
+    <string name="action_place">Inserisci</string>
+    <string name="action_restore">Ripristina</string>
+    <string name="label_default">Predefinito</string>
+    <string name="cd_collapse">Comprimi</string>
+    <string name="cd_expand">Espandi</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Predefinito di sistema</string>
+    <string name="settings_language_title">Lingua</string>
+    <string name="settings_language_change">Cambia</string>
+    <string name="settings_language_dialog_title">Scegli lingua</string>
+
+    <!-- Widget -->
+    <string name="widget_title">Scrivania InkForm</string>
+    <string name="widget_subtitle_empty">Compila e firma PDF offline • Zero filigrane</string>
+    <string name="widget_subtitle_count_format">%1$d/%2$d firmati • %3$s</string>
+    <string name="widget_btn_snap">Scansiona</string>
+    <string name="widget_btn_sign_last">Firma ultimo</string>
+
+    <!-- Domain: Ink Colors & Categories -->
+    <string name="ink_prussian_blue">Blu di Prussia</string>
+    <string name="ink_archival_black">Nero Archivio</string>
+    <string name="ink_crimson_seal">Sigillo Cremisi</string>
+    <string name="ink_brass_nib">Pennino Ottone</string>
+    <string name="ink_verdigris">Verde Rame</string>
+
+    <string name="profile_cat_personal">Personale</string>
+    <string name="profile_cat_business">Aziendale</string>
+    <string name="profile_cat_family">Famiglia</string>
+
+    <string name="field_key_full_name">Nome completo</string>
+    <string name="field_key_first_name">Nome</string>
+    <string name="field_key_last_name">Cognome</string>
+    <string name="field_key_email">E-mail</string>
+    <string name="field_key_phone">Telefono</string>
+    <string name="field_key_dob">Data di nascita</string>
+    <string name="field_key_street_address">Indirizzo</string>
+    <string name="field_key_city">Città</string>
+    <string name="field_key_state_region">Provincia / Regione</string>
+    <string name="field_key_postal_code">CAP</string>
+    <string name="field_key_city_state_zip">Città, Prov. CAP</string>
+    <string name="field_key_country">Paese</string>
+    <string name="field_key_company">Azienda</string>
+    <string name="field_key_job_title">Qualifica</string>
+    <string name="field_key_tax_id">CF / P.IVA / ID</string>
+    <string name="field_key_today_date">Data odierna</string>
+    <string name="field_key_signature">Firma</string>
+    <string name="field_key_initials">Iniziali</string>
+    <string name="field_key_check_yes">Casella Sì</string>
+    <string name="field_key_check_no">Casella No</string>
+    <string name="field_key_agree_check">Casella consenso</string>
+
+    <string name="stamp_style_company_seal">Timbro aziendale</string>
+    <string name="stamp_style_approved">Approvato e firmato</string>
+    <string name="stamp_style_confidential">Riservato</string>
+    <string name="stamp_style_audit">Checksum verificato</string>
+
+    <string name="cleanup_vellum">Pergamena pulita</string>
+    <string name="cleanup_high_contrast">B/N alto contrasto</string>
+    <string name="cleanup_original">Originale</string>
+
+    <string name="source_type_pdf">Documento PDF</string>
+    <string name="source_type_camera">Carta scansionata</string>
+    <string name="source_type_demo">Modulo di esempio</string>
+
+    <string name="status_signed">FIRMATO</string>
+    <string name="status_filled">COMPILATO</string>
+    <string name="status_draft">BOZZA</string>
+
+    <string name="ann_type_text">Campo testo</string>
+    <string name="ann_type_checkmark">Segno di spunta</string>
+    <string name="ann_type_cross">Croce</string>
+    <string name="ann_type_date">Campo data</string>
+    <string name="ann_type_signature">Firma</string>
+    <string name="ann_type_initials">Iniziali</string>
+    <string name="ann_type_stamp">Timbro</string>
+
+    <!-- Preferences -->
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Pergamena calda</string>
+    <string name="theme_dark">Ardesia</string>
+    <string name="date_sample_iso">2026-11-29</string>
+    <string name="date_sample_us">11/29/2026</string>
+    <string name="date_sample_editorial">29 nov 2026</string>
+
+    <!-- Demo Form Templates -->
+    <string name="demo_lease_title">Rinnovo e integrazione contratto di locazione</string>
+    <string name="demo_lease_category">Casa</string>
+    <string name="demo_lease_desc">Rinnovo di due pagine con dati dell\'inquilino, dichiarazioni e doppia firma.</string>
+    <string name="demo_medical_title">Liberatoria medica e sportiva minori</string>
+    <string name="demo_medical_category">Salute e giovani</string>
+    <string name="demo_medical_desc">Pagina singola con contatto di emergenza, consenso dei genitori e autorizzazione medica.</string>
+    <string name="demo_w9_title">Modulo fiscale W-9 e accredito diretto</string>
+    <string name="demo_w9_category">Fisco e finanza</string>
+    <string name="demo_w9_desc">Pacchetto di due pagine con identificazione fiscale e certificazione collaboratore.</string>
+
+    <!-- Editor Tools -->
+    <string name="tool_text">Testo</string>
+    <string name="tool_check">Spunta</string>
+    <string name="tool_cross">Croce</string>
+    <string name="tool_date">Data</string>
+    <string name="tool_sign">Firma</string>
+    <string name="tool_initials">Iniziali</string>
+    <string name="tool_stamp">Timbro</string>
+
+    <!-- AppRoot & Share -->
+    <string name="error_create_profile_autofill">Crea prima un profilo identità nella Cassaforte per la compilazione automatica.</string>
+    <string name="error_create_profile_batch">Crea prima un profilo identità nella Cassaforte per il riempimento in blocco.</string>
+    <string name="error_exported_pdf_unavailable">Il file PDF esportato non è più disponibile.</string>
+    <string name="share_signed_pdf_chooser">Condividi PDF firmato</string>
+    <string name="error_no_pdf_viewer">Nessun visualizzatore PDF o app di condivisione trovata.</string>
+
+    <!-- Desk Screen -->
+    <string name="desk_tagline">Compila e firma PDF offline • Zero filigrane</string>
+    <string name="desk_action_title">Scrivania</string>
+    <string name="desk_btn_open_pdf">Apri PDF</string>
+    <string name="desk_btn_snap_paper">Scansiona carta</string>
+    <string name="desk_batch_pro_title">Compila pacchetto di 3 moduli</string>
+    <string name="desk_batch_free_title">Pro: Compilazione multi-modulo in blocco</string>
+    <string name="desk_batch_subtitle">Applica profilo attivo + firma + sigilli SHA-256 a tutti i moduli</string>
+    <string name="desk_active_identity">Identità attiva per autocompilazione</string>
+    <string name="desk_profile_chip_format">%1$s (%2$s)</string>
+    <string name="desk_demo_forms_title">Moduli demo interattivi (offline)</string>
+    <string name="desk_demo_badge_format">%1$s • %2$dP</string>
+    <string name="desk_demo_tap_cta">Tocca per compilare e firmare</string>
+    <string name="desk_recent_title">Documenti recenti</string>
+    <string name="desk_empty_title">La tua scrivania è pronta</string>
+    <string name="desk_empty_body">Apri un PDF, fotografa un modulo cartaceo o prova un modulo di esempio.</string>
+    <string name="desk_empty_cta">Prova modulo locazione</string>
+    <string name="desk_doc_meta_format">%1$s • %2$d pagina/e</string>
+    <string name="desk_btn_fill_sign">Compila e firma</string>
+    <string name="desk_cd_export_pdf">Esporta PDF appiattito</string>
+    <string name="desk_cd_delete_doc">Elimina documento</string>
+    <string name="desk_delete_dialog_title">Eliminare documento?</string>
+    <string name="desk_delete_dialog_body">Rimuovere \"%1$s\" e tutte le annotazioni dal dispositivo? L\'azione è irreversibile.</string>
+    <string name="desk_batch_complete_title">Pacchetto completato</string>
+    <string name="desk_batch_complete_body">%1$s: compilati %2$d campi in %3$d PDF con sigilli SHA-256.</string>
+
+    <!-- Scanner Screen -->
+    <string name="scanner_title">Scanner moduli cartacei</string>
+    <string name="scanner_subtitle">Ritaglia e rimuovi ombre offline, o prova i moduli demo.</string>
+    <string name="scanner_tab_camera">Fotocamera e foto</string>
+    <string name="scanner_tab_demo_bench">Moduli demo</string>
+    <string name="scanner_btn_gallery">Galleria</string>
+    <string name="scanner_btn_snap_clean">Scatta e pulisci</string>
+    <string name="scanner_cd_flash_off">Spegni flash</string>
+    <string name="scanner_cd_flash_on">Accendi flash</string>
+    <string name="scanner_perm_title">Scanner cartaceo offline</string>
+    <string name="scanner_perm_body">Consenti l\'accesso alla fotocamera per acquisire documenti, scegli una foto o apri i moduli demo.</string>
+    <string name="scanner_btn_enable_camera">Attiva fotocamera</string>
+    <string name="scanner_btn_gallery_photo">Foto galleria</string>
+    <string name="scanner_btn_demo_bench">Moduli demo</string>
+    <string name="scanner_default_title">Modulo scansionato</string>
+    <string name="scanner_preview_title_format">Anteprima pulita (%1$s)</string>
+    <string name="scanner_cd_preview">Anteprima del modulo pulito</string>
+    <string name="scanner_field_title">Titolo del modulo</string>
+    <string name="scanner_btn_retake">Ripeti</string>
+    <string name="scanner_saving">Salvataggio…</string>
+    <string name="scanner_btn_fill_sign">Compila e firma</string>
+    <string name="scanner_demo_badge_format">%1$s • %2$d PAG.</string>
+    <string name="error_decode_photo">Impossibile decodificare la foto acquisita.</string>
+    <string name="error_camera_capture">Acquisizione fotocamera non riuscita.</string>
+
+    <!-- Editor Screen -->
+    <string name="editor_cd_back">Torna alla scrivania</string>
+    <string name="editor_page_subtitle_format">Pagina %1$d / %2$d • Tocca il foglio per inserire</string>
+    <string name="editor_cd_prev_page">Pagina precedente</string>
+    <string name="editor_cd_next_page">Pagina successiva</string>
+    <string name="editor_btn_autofill_pro">Visione IA</string>
+    <string name="editor_btn_autofill_free">Autocompila (Pro)</string>
+    <string name="editor_btn_export_pdf">Esporta PDF</string>
+    <string name="editor_cd_form_page">Pagina modulo %1$d</string>
+    <string name="editor_cd_deselect">Deseleziona annotazione</string>
+    <string name="editor_annotation_removed">Annotazione rimossa</string>
+    <string name="editor_tool_pro_format">%1$s (Pro)</string>
+    <string name="editor_btn_draw_sig">Disegna firma</string>
+    <string name="editor_zoom_format">%1$.1fx</string>
+    <string name="editor_annotation_cd_format">%1$s: %2$s</string>
+
+    <!-- Editor & Vault Dialogs / Components -->
+    <string name="dialog_edit_field_title">Modifica testo</string>
+    <string name="dialog_place_field_title">Inserisci testo</string>
+    <string name="dialog_field_value_label">Valore campo</string>
+    <string name="dialog_delete_annotation_cd">Elimina annotazione</string>
+    <string name="dialog_quick_insert_prefix_format">1 tocco da %1$s:</string>
+    <string name="quick_chip_profile_fallback">Profilo</string>
+    <string name="quick_chip_name">Nome</string>
+    <string name="quick_chip_email">E-mail</string>
+    <string name="quick_chip_phone">Tel.</string>
+    <string name="quick_chip_dob">Nascita</string>
+    <string name="quick_chip_address">Indirizzo</string>
+    <string name="quick_chip_city_zip">Città/CAP</string>
+    <string name="quick_chip_company">Azienda</string>
+    <string name="quick_chip_today">Oggi</string>
+    <string name="dialog_ink_label">Inchiostro:</string>
+    <string name="detected_sheet_title">Risultati Visione IA</string>
+    <string name="detected_sheet_subtitle_format">%1$s • Profilo: %2$s</string>
+    <string name="detected_sheet_engine_fallback">Visione su dispositivo</string>
+    <string name="detected_sheet_apply_format">Compila %1$d campi</string>
+    <string name="detected_confidence_format">%1$d%%</string>
+    <string name="export_dialog_title">PDF appiattito pronto</string>
+    <string name="export_dialog_body_single_format">%1$s (%2$d pagina) esportato senza filigrane.</string>
+    <string name="export_dialog_body_plural_format">%1$s (%2$d pagine) esportato senza filigrane.</string>
+    <string name="export_dialog_btn_share">Condividi PDF</string>
+    <string name="profile_dialog_new_title">Nuovo profilo cifrato</string>
+    <string name="profile_dialog_edit_title">Modifica profilo</string>
+    <string name="profile_dialog_btn_save">Cifra e salva</string>
+    <string name="profile_field_label">Nome profilo</string>
+    <string name="profile_field_full_name">Nome legale completo</string>
+    <string name="profile_field_email">E-mail</string>
+    <string name="profile_field_phone">Telefono</string>
+    <string name="profile_field_dob">Data di nascita</string>
+    <string name="profile_field_street">Indirizzo</string>
+    <string name="profile_field_city">Città</string>
+    <string name="profile_field_state">Provincia</string>
+    <string name="profile_field_zip">CAP</string>
+    <string name="profile_field_company">Azienda / Ente</string>
+    <string name="profile_field_job_title">Qualifica</string>
+    <string name="profile_field_tax_id">CF / P.IVA / ID</string>
+    <string name="stamp_dialog_title">Nuovo timbro ufficiale</string>
+    <string name="stamp_default_title">COPIA CONFORME</string>
+    <string name="stamp_default_subtitle">VERIFICATO OFFLINE</string>
+    <string name="stamp_fallback_title">VERIFICATO</string>
+    <string name="stamp_fallback_subtitle">SIGILLO INKFORM</string>
+    <string name="stamp_field_title">Titolo timbro</string>
+    <string name="stamp_field_subtitle">Sottotitolo / Reg. #</string>
+    <string name="stamp_btn_create">Crea timbro</string>
+
+    <!-- Folio Components & Pro Sheet -->
+    <string name="tier_badge_pro">PRO VISION</string>
+    <string name="tier_badge_free">PIANO FREE</string>
+    <string name="cd_signature_preview_format">Anteprima firma %1$s</string>
+    <string name="cd_audit_verified">Verifica SHA-256 completata</string>
+    <string name="pro_vision_title">InkForm Pro Vision</string>
+    <string name="free_plan_title">Piano Gratuito InkForm</string>
+    <string name="pro_sheet_subtitle" formatted="false">Rilevamento IA locale, pacchetti in blocco e sigilli biometrici</string>
+    <string name="pro_highlight_vision_title">Visione IA 1-tap per carta e PDF</string>
+    <string name="pro_highlight_vision_desc">Rileva righe, caselle e spunte, deduce le etichette e compila dal tuo profilo.</string>
+    <string name="pro_highlight_batch_title">Compilazione multi-modulo in blocco</string>
+    <string name="pro_highlight_batch_desc">Compila e timbra interi pacchetti di affitto, scuola o assunzione in un passaggio.</string>
+    <string name="pro_highlight_biometric_title">Cassaforte biometrica per firme e timbri</string>
+    <string name="pro_highlight_biometric_desc">Proteggi firme e timbri con biometria e sigilli di verifica SHA-256.</string>
+    <string name="pro_toggle_active_title">Anteprima Pro Vision attiva</string>
+    <string name="pro_toggle_try_title">Prova InkForm Pro gratis</string>
+    <string name="pro_toggle_live_desc">Il tuo piano Pro sblocca tutti i flussi IA locali.</string>
+    <string name="pro_toggle_preview_desc">Esplora Visione IA, pacchetti in blocco e sigilli biometrici.</string>
+    <string name="pro_toggle_cd">Attiva/disattiva anteprima InkForm Pro</string>
+    <string name="pro_btn_compare_plans">Confronta piani</string>
+
+    <!-- Signature Pad Dialog -->
+    <string name="sig_default_initials_label">Le mie iniziali</string>
+    <string name="sig_default_primary_label">Firma principale</string>
+    <string name="sig_fallback_label">Firma</string>
+    <string name="sig_pad_field_label">Etichetta</string>
+    <string name="sig_pad_title_initials">Iniziali stilografiche</string>
+    <string name="sig_pad_title_signature">Firma stilografica</string>
+    <string name="sig_pad_chip_signature">Firma</string>
+    <string name="sig_pad_chip_initials">Iniziali</string>
+    <string name="sig_pad_cd">Area firma stilografica</string>
+    <string name="sig_pad_hint">Firma con il dito o con lo stilo</string>
+    <string name="sig_pad_nib_format">Pennino %1$.1fpt</string>
+
+    <!-- Vault Screen -->
+    <string name="vault_title">Cassaforte identità e firme</string>
+    <string name="vault_tab_profiles">Profili identità</string>
+    <string name="vault_tab_signatures">Firme e timbri</string>
+    <string name="vault_encryption_banner">Cifratura AES-256-GCM locale • Non lascia mai il telefono</string>
+    <string name="vault_empty_profiles_title">Nessun profilo identità</string>
+    <string name="vault_empty_profiles_body">Salva un profilo cifrato Personale, Aziendale o Familiare per compilare in 1 tocco.</string>
+    <string name="vault_empty_profiles_cta">Crea primo profilo</string>
+    <string name="vault_btn_add_profile">Aggiungi profilo identità</string>
+    <string name="vault_cd_edit_profile">Modifica profilo</string>
+    <string name="vault_cd_delete_profile">Elimina profilo</string>
+    <string name="vault_cd_active_profile">Profilo attivo</string>
+    <string name="vault_decryption_error">Chiave di cifratura non disponibile. Tocca Modifica per reinserire i dettagli.</string>
+    <string name="vault_locked_title">Cassaforte biometrica bloccata</string>
+    <string name="vault_locked_body">Autenticati per visualizzare firme stilografiche e timbri ufficiali salvati.</string>
+    <string name="vault_btn_unlock">Sblocca cassaforte firme</string>
+    <string name="vault_btn_new_signature">Nuova firma</string>
+    <string name="vault_btn_new_initials">Nuove iniziali</string>
+    <string name="vault_empty_signatures_title">Nessuna firma salvata</string>
+    <string name="vault_empty_signatures_body">Traccia una firma fluida o le iniziali da riutilizzare offline.</string>
+    <string name="vault_empty_signatures_cta">Disegna firma</string>
+    <string name="vault_empty_stamps_title">Nessun timbro aziendale</string>
+    <string name="vault_empty_stamps_body">Crea timbri verificati, approvati o riservati per timbrare al volo.</string>
+    <string name="vault_btn_new_stamp">Nuovo timbro</string>
+    <string name="vault_btn_preview_pro">Anteprima Pro</string>
+    <string name="vault_stamps_header_pro">Timbri aziendali e di audit</string>
+    <string name="vault_stamps_header_free">Timbri aziendali (Pro)</string>
+    <string name="vault_signature_initials_format">%1$s (Iniziali)</string>
+    <string name="vault_cd_delete_signature">Elimina firma</string>
+    <string name="vault_cd_delete_stamp">Elimina timbro</string>
+    <string name="biometric_prompt_title">Sblocca cassaforte firme e timbri</string>
+    <string name="biometric_prompt_subtitle">Verifica la tua identità per accedere a sigilli e firme</string>
+    <string name="biometric_error_unavailable">Autenticazione biometrica non disponibile</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_subtitle">Preferenze private e offline per i tuoi PDF</string>
+    <string name="settings_account_cloud_title">Account e sync cloud</string>
+    <string name="settings_account_offline_title">Cassaforte locale offline</string>
+    <string name="settings_btn_export_device_backup">Esporta backup locale</string>
+    <string name="settings_btn_sign_in">Accedi / Crea account</string>
+    <string name="settings_connecting">Connessione…</string>
+    <string name="settings_btn_delete_account">Elimina account</string>
+    <string name="settings_synced_format">Sincronizzato %1$s</string>
+    <string name="settings_ready_to_sync">Pronto per la sincronizzazione</string>
+    <string name="settings_btn_log_out">Esci</string>
+    <string name="settings_syncing">Sincronizzazione…</string>
+    <string name="settings_btn_sync_now">Sincronizza ora</string>
+    <string name="settings_sub_pro_desc">Visione IA, pacchetti in blocco e cassaforte biometrica sbloccati</string>
+    <string name="settings_sub_free_desc">Passa a Pro per rilevamento IA, profili illimitati e sigilli</string>
+    <string name="settings_btn_manage_plan">Gestisci piano</string>
+    <string name="settings_btn_view_plans">Vedi piani e confronta funzioni</string>
+    <string name="settings_prefs_title">Preferenze app</string>
+    <string name="settings_dynamic_color_title">Tavolozza dinamica Material You</string>
+    <string name="settings_dynamic_color_subtitle">Adatta i colori allo sfondo su Android 12+</string>
+    <string name="settings_haptics_title">Feedback aptico</string>
+    <string name="settings_haptics_subtitle">Leggere vibrazioni al posizionamento di timbri e spunte</string>
+    <string name="settings_default_ink_label">Inchiostro predefinito</string>
+    <string name="settings_date_format_label">Formato data</string>
+    <string name="settings_security_title">Sicurezza ed esportazione</string>
+    <string name="settings_biometric_title">Blocco biometrico cassaforte</string>
+    <string name="settings_biometric_subtitle">Richiedi impronta o blocco dispositivo per aprire i sigilli salvati</string>
+    <string name="settings_audit_title">Sigillo SHA-256 all\'esportazione</string>
+    <string name="settings_audit_subtitle">Incorpora piè di pagina SHA-256 verificabile nei PDF (Pro)</string>
+    <string name="settings_active_vision_format">Visione locale attiva: %1$s</string>
+    <string name="settings_data_privacy_title">Dati e privacy</string>
+    <string name="settings_btn_export_backup">Esporta snapshot di backup</string>
+    <string name="settings_export_backup_subtitle">Salva backup portatile di profili, firme e metadati</string>
+    <string name="settings_clear_cache_title">Svuota cache temporanea</string>
+    <string name="settings_clear_cache_subtitle">Elimina anteprime temporanee senza toccare i moduli salvati</string>
+    <string name="settings_privacy_subtitle">Archiviazione locale, cassaforte AES-256 e regole di sync</string>
+    <string name="settings_terms_subtitle">Linee guida d\'uso e garanzie di proprietà</string>
+    <string name="settings_about_title">Informazioni</string>
+    <string name="settings_rate_title">Valuta InkForm</string>
+    <string name="settings_rate_subtitle">Sostieni il software indipendente offline</string>
+    <string name="settings_share_title">Condividi InkForm</string>
+    <string name="settings_share_subtitle">Consiglialo a colleghi o familiari</string>
+    <string name="settings_feedback_title">Invia feedback</string>
+    <string name="settings_feedback_subtitle">Segnala un problema di layout o richiedi una funzione</string>
+    <string name="settings_version_licenses_format">Versione %1$s • Licenze open source</string>
+    <string name="settings_licenses_subtitle">Vedi attribuzioni e licenze di terze parti</string>
+    <string name="settings_dev_title">Opzioni sviluppatore e anteprima</string>
+    <string name="settings_dev_subtitle">Selettore piano QA e diagnostica</string>
+    <string name="settings_dev_preview_title">Anteprima livello Pro</string>
+    <string name="settings_dev_preview_subtitle">Alterna tra funzioni Free e Pro per la verifica</string>
+    <string name="settings_plan_mode_pro">Pro Vision</string>
+    <string name="settings_plan_mode_free">Standard Free</string>
+    <string name="settings_plan_mode_format">Modalità attuale: %1$s</string>
+    <string name="status_thanks_support">Grazie per supportare InkForm PDF!</string>
+    <string name="share_app_text_format">Prova InkForm PDF — compila, firma e scansiona documenti 100%% offline senza filigrane: %1$s</string>
+    <string name="share_app_chooser">Condividi InkForm PDF</string>
+    <string name="error_no_share_target">Nessuna app di condivisione trovata sul dispositivo.</string>
+    <string name="feedback_subject_format">Feedback InkForm PDF (v%1$s)</string>
+    <string name="feedback_fallback_format">Invia feedback quando vuoi a %1$s</string>
+
+    <!-- Settings Action & Legal Dialogs -->
+    <string name="dialog_logout_title">Disconnettersi dal cloud?</string>
+    <string name="dialog_logout_body">I tuoi PDF, firme e profili cifrati restano al sicuro su questo dispositivo. La sincronizzazione cloud si fermerà fino al prossimo accesso.</string>
+    <string name="dialog_clear_cache_title">Svuotare la cache temporanea?</string>
+    <string name="dialog_clear_cache_body">Rimuove le anteprime temporanee della fotocamera. Moduli salvati, firme e profili non vengono mai toccati.</string>
+    <string name="dialog_clear_cache_btn">Svuota cache</string>
+    <string name="dialog_delete_account_title">Eliminare account cloud?</string>
+    <string name="dialog_delete_account_body">Elimina definitivamente il tuo account cloud InkForm e tutti i backup sincronizzati. I file locali sul telefono restano intatti.</string>
+    <string name="dialog_delete_account_keep">Mantieni account</string>
+    <string name="dialog_delete_final_title">Conferma eliminazione permanente</string>
+    <string name="dialog_delete_final_body">Sei sicuro? I backup cloud non possono essere recuperati dopo l\'eliminazione.</string>
+    <string name="dialog_delete_final_btn">Elimina account per sempre</string>
+    <string name="dialog_reauth_title">Verifica l\'identità per eliminare</string>
+    <string name="dialog_reauth_password_label">Password attuale</string>
+    <string name="dialog_reauth_btn_password">Verifica ed elimina</string>
+    <string name="dialog_reauth_btn_google">Verifica con Google</string>
+    <string name="cd_hide_password">Nascondi password</string>
+    <string name="cd_show_password">Mostra password</string>
+    <string name="dialog_backup_title">Backup completato</string>
+    <string name="dialog_backup_destination_format">Destinazione: %1$s</string>
+    <string name="dialog_backup_completed_format">Completato: %1$s</string>
+    <string name="legal_privacy_title">Informativa sulla privacy</string>
+    <string name="legal_terms_title">Termini di servizio</string>
+    <string name="legal_licenses_title">Attribuzioni open source</string>
+    <string name="legal_licenses_short_title">Licenze open source</string>
+    <string name="legal_privacy_body">Informativa sulla privacy di InkForm PDF\n\n1. Prima sul dispositivo\nCompilazione, firma, scansione OCR ed esportazione PDF avvengono localmente.\nNon sono richiesti Internet né account.\n\n2. Cifratura locale\nI profili identità sono cifrati con AES-256-GCM tramite Android Keystore.\nFirme e PDF restano nell\'archivio privato dell\'app.\n\n3. Sync cloud opzionale (Edizione Google Play)\nSe scegli di accedere con Google o E-mail, i backup cifrati vengono salvati\nprivatamente nel database isolato di InkForm.\nPuoi esportare, disconnetterti o eliminare account e dati cloud in qualsiasi momento.\n\n4. Zero pubblicità e zero tracciamento\nInkForm non contiene SDK pubblicitari e non vende né condivide i tuoi documenti.</string>
+    <string name="legal_terms_body" formatted="false">Termini di servizio di InkForm PDF\n\n1. Uso personale e professionale\nInkForm ti aiuta a preparare, compilare e firmare PDF e moduli scansionati sul dispositivo.\nConservi il 100% della proprietà di tutti i documenti e le firme creati.\n\n2. Responsabilità di verifica\nVerifica i PDF esportati prima di inviarli per scopi legali, finanziari o ufficiali.\nI piè di pagina SHA-256 confermano l\'integrità del file dopo l\'esportazione e non sostituiscono\nla notarizzazione se non accettati dal destinatario.\n\n3. Abbonamenti e Open Source\nGli strumenti principali sono gratuiti. Le funzioni Pro Vision possono essere sbloccate\ntramite piani Google Play supportati o provate localmente.</string>
+    <string name="legal_licenses_body">Attribuzioni open source\n\n• InkForm PDF — Licenza Apache 2.0\n• Jetpack Compose, Material 3, Room, DataStore, CameraX &amp; Glance — Licenza Apache 2.0\n• Tesseract 5 (`tesseract4android`) &amp; `tessdata_fast` (versione FOSS) — Licenza Apache 2.0\n• Font: Newsreader, Plus Jakarta Sans &amp; JetBrains Mono — SIL Open Font License 1.1</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_cd_back">Torna alle Impostazioni</string>
+    <string name="auth_overline">SYNC CLOUD OPZIONALE</string>
+    <string name="auth_title">Account InkForm</string>
+    <string name="auth_hero_create">Crea la tua scrivania sync</string>
+    <string name="auth_hero_signin">Sincronizza la tua scrivania</string>
+    <string name="auth_hero_subtitle">Esegui backup privati di profili e firme tra dispositivi.</string>
+    <string name="auth_offline_note">Modifica, scansione e firma funzionano sempre offline.</string>
+    <string name="auth_btn_google">Continua con Google</string>
+    <string name="auth_or_email">oppure con e-mail</string>
+    <string name="auth_tab_sign_in">Accedi</string>
+    <string name="auth_tab_create_account">Crea account</string>
+    <string name="auth_field_name_optional">Il tuo nome (opzionale)</string>
+    <string name="auth_field_email">Indirizzo e-mail</string>
+    <string name="auth_field_password_create">Crea password (8+ car.)</string>
+    <string name="auth_field_password">Password</string>
+    <string name="auth_btn_forgot_password">Password dimenticata?</string>
+    <string name="auth_btn_sign_in_email">Accedi con e-mail</string>
+    <string name="auth_btn_continue_offline">Continua senza account (Offline)</string>
+    <string name="auth_reset_title">Reimposta password</string>
+    <string name="auth_reset_body">Inserisci l\'e-mail del tuo account per ricevere un link di ripristino.</string>
+    <string name="auth_reset_btn_send">Invia link</string>
+    <string name="auth_err_invalid_email">Inserisci un indirizzo e-mail valido.</string>
+    <string name="auth_err_password_8">La password deve contenere almeno 8 caratteri.</string>
+    <string name="auth_err_password_6">La password deve contenere almeno 6 caratteri.</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_title">Piani InkForm</string>
+    <string name="sub_header_pro">InkForm Pro Vision attivo</string>
+    <string name="sub_desc_pro">Tutte le funzioni locali di Visione IA, pacchetti in blocco, sigilli biometrici e audit SHA-256 sono sbloccate.</string>
+    <string name="sub_desc_free_live">Compilazione PDF, firme e scansioni sono gratis per sempre. Passa a Pro per rilevamento automatico e pacchetti.</string>
+    <string name="sub_desc_free_preview">Compilazione e firma PDF sono gratis per sempre. Prova ogni funzione Pro Vision qui sotto senza impegno.</string>
+    <string name="sub_comparison_title">Free vs. Pro Vision</string>
+    <string name="sub_col_capability">Funzionalità</string>
+    <string name="sub_col_free">Free</string>
+    <string name="sub_col_pro">Pro</string>
+    <string name="sub_choose_plan">Scegli un piano</string>
+    <string name="sub_cd_selected_plan">Piano selezionato</string>
+    <string name="sub_btn_switch_free">Torna a Standard Free</string>
+    <string name="sub_btn_enable_foss">Attiva Pro Vision (Edizione locale)</string>
+    <string name="sub_btn_continue_format">Continua con %1$s</string>
+    <string name="sub_btn_unlock_preview_format">Prova %1$s gratis</string>
+    <string name="sub_btn_manage_play">Gestisci su Play</string>
+    <string name="sub_play_manage_hint">Apri Google Play Store -&gt; Pagamenti e abbonamenti per gestire i piani.</string>
+
+    <!-- Subscription Plans & Comparison Rows -->
+    <string name="plan_monthly_title">Mensile</string>
+    <string name="plan_monthly_price">$3.99 / mese</string>
+    <string name="plan_monthly_subtitle">Accesso mensile flessibile</string>
+    <string name="plan_yearly_title">Annuale</string>
+    <string name="plan_yearly_price">$24.99 / anno</string>
+    <string name="plan_yearly_subtitle">Miglior valore per l\'uso quotidiano</string>
+    <string name="plan_yearly_badge" formatted="false">Risparmia 48%</string>
+    <string name="plan_lifetime_title">A vita</string>
+    <string name="plan_lifetime_price">$49.99 una tantum</string>
+    <string name="plan_lifetime_subtitle">Paga una volta, Pro offline per sempre</string>
+    <string name="plan_lifetime_badge">Una tantum</string>
+
+    <string name="comp_included">Incluso</string>
+    <string name="comp_dash">—</string>
+    <string name="comp_studio">Studio PDF e carta al tocco</string>
+    <string name="comp_sig_pad">Firma a penna stilografica</string>
+    <string name="comp_sig_wells">3 inchiostri</string>
+    <string name="comp_scanner">Scanner carta CameraX</string>
+    <string name="comp_watermarks">Zero filigrane e limiti</string>
+    <string name="comp_profiles">Profili cifrati AES-256</string>
+    <string name="comp_profiles_free">1 profilo</string>
+    <string name="comp_profiles_pro">Illimitati</string>
+    <string name="comp_vision">Rilevamento campi IA automatico</string>
+    <string name="comp_vision_free">Moduli demo</string>
+    <string name="comp_vision_pro">Ogni PDF o scan</string>
+    <string name="comp_batch">Compilazione pacchetti in blocco</string>
+    <string name="comp_biometric">Cassaforte biometrica, timbri &amp; SHA-256</string>
+</resources>

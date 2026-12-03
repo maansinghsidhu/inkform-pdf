@@ -1,0 +1,489 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">墨印表单</string>
+    <string name="widget_name">墨印表单工作台</string>
+    <string name="widget_description">快速启动纸质表单扫描器或继续编辑最近的 PDF</string>
+    <string name="shortcut_snap_short">拍照签字</string>
+    <string name="shortcut_snap_long">拍照并签署纸质表单</string>
+    <string name="shortcut_sign_last_short">签上次PDF</string>
+    <string name="shortcut_sign_last_long">继续编辑上次的 PDF 表单</string>
+    <string name="shortcut_profiles_short">身份档案</string>
+    <string name="shortcut_profiles_long">打开身份信息档案</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_desk">工作台</string>
+    <string name="nav_scanner">扫描</string>
+    <string name="nav_vault">保险箱</string>
+    <string name="nav_settings">设置</string>
+
+    <!-- Common Actions -->
+    <string name="action_cancel">取消</string>
+    <string name="action_close">关闭</string>
+    <string name="action_delete">删除</string>
+    <string name="action_done">完成</string>
+    <string name="action_edit">编辑</string>
+    <string name="action_remove">移除</string>
+    <string name="action_undo">撤销</string>
+    <string name="action_dismiss">关闭</string>
+    <string name="action_clear">清空</string>
+    <string name="action_save">保存</string>
+    <string name="action_continue">继续</string>
+    <string name="action_place">放置</string>
+    <string name="action_restore">恢复</string>
+    <string name="label_default">默认</string>
+    <string name="cd_collapse">收起</string>
+    <string name="cd_expand">展开</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">跟随系统</string>
+    <string name="settings_language_title">语言</string>
+    <string name="settings_language_change">更改</string>
+    <string name="settings_language_dialog_title">选择语言</string>
+
+    <!-- Widget -->
+    <string name="widget_title">墨印表单工作台</string>
+    <string name="widget_subtitle_empty">离线填写并签署 PDF • 零水印</string>
+    <string name="widget_subtitle_count_format">已签 %1$d/%2$d • %3$s</string>
+    <string name="widget_btn_snap">拍摄表单</string>
+    <string name="widget_btn_sign_last">上次 PDF</string>
+
+    <!-- Domain: Ink Colors & Categories -->
+    <string name="ink_prussian_blue">普鲁士蓝</string>
+    <string name="ink_archival_black">档案黑</string>
+    <string name="ink_crimson_seal">朱砂印红</string>
+    <string name="ink_brass_nib">黄铜金</string>
+    <string name="ink_verdigris">铜绿</string>
+
+    <string name="profile_cat_personal">个人</string>
+    <string name="profile_cat_business">商务</string>
+    <string name="profile_cat_family">家庭成员</string>
+
+    <string name="field_key_full_name">全名</string>
+    <string name="field_key_first_name">名</string>
+    <string name="field_key_last_name">姓</string>
+    <string name="field_key_email">电子邮箱</string>
+    <string name="field_key_phone">电话</string>
+    <string name="field_key_dob">出生日期</string>
+    <string name="field_key_street_address">详细地址</string>
+    <string name="field_key_city">城市</string>
+    <string name="field_key_state_region">省 / 州</string>
+    <string name="field_key_postal_code">邮政编码</string>
+    <string name="field_key_city_state_zip">城市、省/州与邮编</string>
+    <string name="field_key_country">国家/地区</string>
+    <string name="field_key_company">公司</string>
+    <string name="field_key_job_title">职位</string>
+    <string name="field_key_tax_id">证件 / 税号</string>
+    <string name="field_key_today_date">今日日期</string>
+    <string name="field_key_signature">签名</string>
+    <string name="field_key_initials">姓名缩写</string>
+    <string name="field_key_check_yes">“是”勾选框</string>
+    <string name="field_key_check_no">“否”勾选框</string>
+    <string name="field_key_agree_check">同意勾选框</string>
+
+    <string name="stamp_style_company_seal">公司印章</string>
+    <string name="stamp_style_approved">已批准并签署</string>
+    <string name="stamp_style_confidential">机密文件</string>
+    <string name="stamp_style_audit">已验证校验和</string>
+
+    <string name="cleanup_vellum">洁净羊皮纸</string>
+    <string name="cleanup_high_contrast">高对比黑白</string>
+    <string name="cleanup_original">原图</string>
+
+    <string name="source_type_pdf">PDF 文档</string>
+    <string name="source_type_camera">扫描纸质件</string>
+    <string name="source_type_demo">示例表单</string>
+
+    <string name="status_signed">已签署</string>
+    <string name="status_filled">已填写</string>
+    <string name="status_draft">草稿</string>
+
+    <string name="ann_type_text">文本栏</string>
+    <string name="ann_type_checkmark">对勾</string>
+    <string name="ann_type_cross">叉号</string>
+    <string name="ann_type_date">日期栏</string>
+    <string name="ann_type_signature">签名</string>
+    <string name="ann_type_initials">姓名缩写</string>
+    <string name="ann_type_stamp">公司印章</string>
+
+    <!-- Preferences -->
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">暖色羊皮纸</string>
+    <string name="theme_dark">制图板岩灰</string>
+    <string name="date_sample_iso">2026-11-29</string>
+    <string name="date_sample_us">11/29/2026</string>
+    <string name="date_sample_editorial">2026年11月29日</string>
+
+    <!-- Demo Form Templates -->
+    <string name="demo_lease_title">住宅租赁续约及补充协议</string>
+    <string name="demo_lease_category">住房</string>
+    <string name="demo_lease_desc">含住户信息、披露声明及双方签名的两页续租表单。</string>
+    <string name="demo_medical_title">青少年运动与医疗授权书</string>
+    <string name="demo_medical_category">医疗与青少年</string>
+    <string name="demo_medical_desc">含紧急联系人、监护人同意与医疗授权的单页表单。</string>
+    <string name="demo_w9_title">承包商 W-9 与直接存款表</string>
+    <string name="demo_w9_category">税务与财务</string>
+    <string name="demo_w9_desc">两页独立承包商税务识别与声明文件包。</string>
+
+    <!-- Editor Tools -->
+    <string name="tool_text">文本</string>
+    <string name="tool_check">对勾</string>
+    <string name="tool_cross">叉号</string>
+    <string name="tool_date">日期</string>
+    <string name="tool_sign">签名</string>
+    <string name="tool_initials">缩写</string>
+    <string name="tool_stamp">印章</string>
+
+    <!-- AppRoot & Share -->
+    <string name="error_create_profile_autofill">请先在保险箱中创建一个身份档案以使用自动填充。</string>
+    <string name="error_create_profile_batch">请先在保险箱中创建一个身份档案以使用批量填充。</string>
+    <string name="error_exported_pdf_unavailable">导出的 PDF 文件已不可用。</string>
+    <string name="share_signed_pdf_chooser">分享已签署的 PDF</string>
+    <string name="error_no_pdf_viewer">设备上未找到 PDF 查看器或分享应用。</string>
+
+    <!-- Desk Screen -->
+    <string name="desk_tagline">离线填写并签署 PDF • 零水印</string>
+    <string name="desk_action_title">制图工作台</string>
+    <string name="desk_btn_open_pdf">打开 PDF</string>
+    <string name="desk_btn_snap_paper">拍摄纸质件</string>
+    <string name="desk_batch_pro_title">批量自动填充 3 份表单套件</string>
+    <string name="desk_batch_free_title">Pro: 多表单文件包批量自动填充</string>
+    <string name="desk_batch_subtitle">对所有套件表单应用当前档案 + 签名 + SHA-256 印章</string>
+    <string name="desk_active_identity">当前自动填充身份</string>
+    <string name="desk_profile_chip_format">%1$s (%2$s)</string>
+    <string name="desk_demo_forms_title">交互式示例表单（离线可用）</string>
+    <string name="desk_demo_badge_format">%1$s • %2$d页</string>
+    <string name="desk_demo_tap_cta">点击填写并签署</string>
+    <string name="desk_recent_title">最近的工作文档</string>
+    <string name="desk_empty_title">工作台已准备就绪</string>
+    <string name="desk_empty_body">打开任意 PDF、拍摄纸质表单，或一键打开逼真的示例表单。</string>
+    <string name="desk_empty_cta">试用示例租约表单</string>
+    <string name="desk_doc_meta_format">%1$s • %2$d 页</string>
+    <string name="desk_btn_fill_sign">填写并签署</string>
+    <string name="desk_cd_export_pdf">导出平面化 PDF</string>
+    <string name="desk_cd_delete_doc">删除文档</string>
+    <string name="desk_delete_dialog_title">删除文档？</string>
+    <string name="desk_delete_dialog_body">要从设备移除“%1$s”及所有批注吗？此操作无法撤销。</string>
+    <string name="desk_batch_complete_title">批量套件已完成</string>
+    <string name="desk_batch_complete_body">%1$s：已在 %3$d 份 PDF 中自动填充 %2$d 个字段并盖上 SHA-256 印章。</string>
+
+    <!-- Scanner Screen -->
+    <string name="scanner_title">纸质表单扫描器</string>
+    <string name="scanner_subtitle">离线自动裁边并去除阴影，或在示例表单台测试。</string>
+    <string name="scanner_tab_camera">相机与相册</string>
+    <string name="scanner_tab_demo_bench">示例表单台</string>
+    <string name="scanner_btn_gallery">相册</string>
+    <string name="scanner_btn_snap_clean">拍摄并清理</string>
+    <string name="scanner_cd_flash_off">关闭闪光灯</string>
+    <string name="scanner_cd_flash_on">开启闪光灯</string>
+    <string name="scanner_perm_title">离线纸质扫描器</string>
+    <string name="scanner_perm_body">授予相机权限以拍摄纸质文件，选择现有照片，或立即打开示例表单台。</string>
+    <string name="scanner_btn_enable_camera">启用相机扫描</string>
+    <string name="scanner_btn_gallery_photo">相册照片</string>
+    <string name="scanner_btn_demo_bench">示例表单台</string>
+    <string name="scanner_default_title">扫描的纸质表单</string>
+    <string name="scanner_preview_title_format">去阴影预览 (%1$s)</string>
+    <string name="scanner_cd_preview">清理后的纸质表单预览</string>
+    <string name="scanner_field_title">表单标题</string>
+    <string name="scanner_btn_retake">重拍</string>
+    <string name="scanner_saving">保存中…</string>
+    <string name="scanner_btn_fill_sign">填写并签署</string>
+    <string name="scanner_demo_badge_format">%1$s • %2$d 页</string>
+    <string name="error_decode_photo">无法解码拍摄的表单照片。</string>
+    <string name="error_camera_capture">相机拍摄失败。</string>
+
+    <!-- Editor Screen -->
+    <string name="editor_cd_back">返回工作台</string>
+    <string name="editor_page_subtitle_format">第 %1$d / %2$d 页 • 点击页面放置</string>
+    <string name="editor_cd_prev_page">上一页</string>
+    <string name="editor_cd_next_page">下一页</string>
+    <string name="editor_btn_autofill_pro">AI 视觉填充</string>
+    <string name="editor_btn_autofill_free">自动填充 (Pro)</string>
+    <string name="editor_btn_export_pdf">导出 PDF</string>
+    <string name="editor_cd_form_page">表单第 %1$d 页</string>
+    <string name="editor_cd_deselect">取消选中</string>
+    <string name="editor_annotation_removed">已移除批注</string>
+    <string name="editor_tool_pro_format">%1$s (Pro)</string>
+    <string name="editor_btn_draw_sig">绘制签名</string>
+    <string name="editor_zoom_format">%1$.1fx</string>
+    <string name="editor_annotation_cd_format">%1$s: %2$s</string>
+
+    <!-- Editor & Vault Dialogs / Components -->
+    <string name="dialog_edit_field_title">编辑字段文本</string>
+    <string name="dialog_place_field_title">放置表单文本</string>
+    <string name="dialog_field_value_label">字段内容</string>
+    <string name="dialog_delete_annotation_cd">删除批注</string>
+    <string name="dialog_quick_insert_prefix_format">从 %1$s 一键填入：</string>
+    <string name="quick_chip_profile_fallback">档案</string>
+    <string name="quick_chip_name">姓名</string>
+    <string name="quick_chip_email">邮箱</string>
+    <string name="quick_chip_phone">电话</string>
+    <string name="quick_chip_dob">生日</string>
+    <string name="quick_chip_address">地址</string>
+    <string name="quick_chip_city_zip">城市/邮编</string>
+    <string name="quick_chip_company">公司</string>
+    <string name="quick_chip_today">今天</string>
+    <string name="dialog_ink_label">墨色：</string>
+    <string name="detected_sheet_title">AI 字段识别结果</string>
+    <string name="detected_sheet_subtitle_format">%1$s • 档案：%2$s</string>
+    <string name="detected_sheet_engine_fallback">端侧视觉</string>
+    <string name="detected_sheet_apply_format">自动填充 %1$d 个字段</string>
+    <string name="detected_confidence_format">%1$d%%</string>
+    <string name="export_dialog_title">平面化 PDF 已就绪</string>
+    <string name="export_dialog_body_single_format">%1$s（%2$d 页）已无水印纯净导出。</string>
+    <string name="export_dialog_body_plural_format">%1$s（%2$d 页）已无水印纯净导出。</string>
+    <string name="export_dialog_btn_share">分享 PDF</string>
+    <string name="profile_dialog_new_title">新建加密档案</string>
+    <string name="profile_dialog_edit_title">编辑档案</string>
+    <string name="profile_dialog_btn_save">加密并保存</string>
+    <string name="profile_field_label">档案名称</string>
+    <string name="profile_field_full_name">法定全名</string>
+    <string name="profile_field_email">电子邮箱</string>
+    <string name="profile_field_phone">电话</string>
+    <string name="profile_field_dob">出生日期</string>
+    <string name="profile_field_street">街道地址</string>
+    <string name="profile_field_city">城市</string>
+    <string name="profile_field_state">省 / 州</string>
+    <string name="profile_field_zip">邮政编码</string>
+    <string name="profile_field_company">公司 / 机构</string>
+    <string name="profile_field_job_title">职位</string>
+    <string name="profile_field_tax_id">证件 / 税号</string>
+    <string name="stamp_dialog_title">新建官方印章</string>
+    <string name="stamp_default_title">核证副本</string>
+    <string name="stamp_default_subtitle">离线已验证</string>
+    <string name="stamp_fallback_title">已验证</string>
+    <string name="stamp_fallback_subtitle">墨印印章</string>
+    <string name="stamp_field_title">印章标题</string>
+    <string name="stamp_field_subtitle">副标题 / 编号</string>
+    <string name="stamp_btn_create">创建印章</string>
+
+    <!-- Folio Components & Pro Sheet -->
+    <string name="tier_badge_pro">PRO 视觉版</string>
+    <string name="tier_badge_free">免费版</string>
+    <string name="cd_signature_preview_format">%1$s 签名预览</string>
+    <string name="cd_audit_verified">SHA-256 校验通过</string>
+    <string name="pro_vision_title">InkForm Pro 视觉版</string>
+    <string name="free_plan_title">InkForm 免费方案</string>
+    <string name="pro_sheet_subtitle" formatted="false">100% 端侧 AI 字段识别、批量表单包与生物识别印章锁</string>
+    <string name="pro_highlight_vision_title">纸质与普通 PDF 一键 AI 自动识别</string>
+    <string name="pro_highlight_vision_desc">自动检测空白横线、方框与复选框，识别语义标签并用档案一键填充。</string>
+    <string name="pro_highlight_batch_title">多表单套件批量自动填充</string>
+    <string name="pro_highlight_batch_desc">一次性填写并加盖整套租赁、入学或入职 PDF 文件包。</string>
+    <string name="pro_highlight_biometric_title">生物识别加密签名与印章库</string>
+    <string name="pro_highlight_biometric_desc">用指纹或设备锁保护公司印章与签名，并在导出时嵌入 SHA-256 审计防伪章。</string>
+    <string name="pro_toggle_active_title">Pro 视觉预览已开启</string>
+    <string name="pro_toggle_try_title">免费体验 InkForm Pro</string>
+    <string name="pro_toggle_live_desc">您的 Pro 方案已解锁全部端侧 AI 工作流。</string>
+    <string name="pro_toggle_preview_desc">立即体验 AI 字段识别、批量文件包与生物识别印章。</string>
+    <string name="pro_toggle_cd">切换 InkForm Pro 预览</string>
+    <string name="pro_btn_compare_plans">对比方案</string>
+
+    <!-- Signature Pad Dialog -->
+    <string name="sig_default_initials_label">我的姓名缩写</string>
+    <string name="sig_default_primary_label">主签名</string>
+    <string name="sig_fallback_label">签名</string>
+    <string name="sig_pad_field_label">标签</string>
+    <string name="sig_pad_title_initials">钢笔姓名缩写</string>
+    <string name="sig_pad_title_signature">钢笔手写签名</string>
+    <string name="sig_pad_chip_signature">签名</string>
+    <string name="sig_pad_chip_initials">缩写</string>
+    <string name="sig_pad_cd">钢笔签名板</string>
+    <string name="sig_pad_hint">使用手指或触控笔流畅书写签名</string>
+    <string name="sig_pad_nib_format">笔尖 %1$.1fpt</string>
+
+    <!-- Vault Screen -->
+    <string name="vault_title">身份与签名保险箱</string>
+    <string name="vault_tab_profiles">身份档案</string>
+    <string name="vault_tab_signatures">签名与印章</string>
+    <string name="vault_encryption_banner">AES-256-GCM 端侧加密 • 永不离开您的手机</string>
+    <string name="vault_empty_profiles_title">暂无身份档案</string>
+    <string name="vault_empty_profiles_body">保存加密的个人、商务或家庭档案，实现一键自动填充。</string>
+    <string name="vault_empty_profiles_cta">创建首个档案</string>
+    <string name="vault_btn_add_profile">添加身份档案</string>
+    <string name="vault_cd_edit_profile">编辑档案</string>
+    <string name="vault_cd_delete_profile">删除档案</string>
+    <string name="vault_cd_active_profile">当前启用档案</string>
+    <string name="vault_decryption_error">此设备上密钥不可用。点击编辑重新输入信息。</string>
+    <string name="vault_locked_title">生物识别保险箱已锁定</string>
+    <string name="vault_locked_body">请验证身份以查看已保存的钢笔签名和官方印章。</string>
+    <string name="vault_btn_unlock">解锁签名保险箱</string>
+    <string name="vault_btn_new_signature">新建签名</string>
+    <string name="vault_btn_new_initials">新建缩写</string>
+    <string name="vault_empty_signatures_title">暂无已保存的签名</string>
+    <string name="vault_empty_signatures_body">绘制顺滑的钢笔签名或姓名缩写，以便离线反复使用。</string>
+    <string name="vault_empty_signatures_cta">绘制签名</string>
+    <string name="vault_empty_stamps_title">暂无公司印章</string>
+    <string name="vault_empty_stamps_body">创建已验证、已批准或机密印章，快速加盖表单。</string>
+    <string name="vault_btn_new_stamp">新建印章</string>
+    <string name="vault_btn_preview_pro">预览 Pro</string>
+    <string name="vault_stamps_header_pro">公司与审计印章</string>
+    <string name="vault_stamps_header_free">公司印章 (Pro)</string>
+    <string name="vault_signature_initials_format">%1$s (缩写)</string>
+    <string name="vault_cd_delete_signature">删除签名</string>
+    <string name="vault_cd_delete_stamp">删除印章</string>
+    <string name="biometric_prompt_title">解锁签名与印章保险箱</string>
+    <string name="biometric_prompt_subtitle">验证身份以访问已保存的印章和签名</string>
+    <string name="biometric_error_unavailable">生物识别验证不可用</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_subtitle">私密、离线优先的 PDF 工作台偏好设置</string>
+    <string name="settings_account_cloud_title">账号与云同步</string>
+    <string name="settings_account_offline_title">离线本地保险箱</string>
+    <string name="settings_btn_export_device_backup">导出本地备份</string>
+    <string name="settings_btn_sign_in">登录 / 创建账号</string>
+    <string name="settings_connecting">连接中…</string>
+    <string name="settings_btn_delete_account">删除账号</string>
+    <string name="settings_synced_format">已同步 %1$s</string>
+    <string name="settings_ready_to_sync">准备就绪</string>
+    <string name="settings_btn_log_out">退出登录</string>
+    <string name="settings_syncing">同步中…</string>
+    <string name="settings_btn_sync_now">立即同步</string>
+    <string name="settings_sub_pro_desc">已解锁 AI 字段识别、批量套件和生物识别保险箱</string>
+    <string name="settings_sub_free_desc">升级解锁 AI 字段检测、无限档案与审计防伪章</string>
+    <string name="settings_btn_manage_plan">管理方案</string>
+    <string name="settings_btn_view_plans">查看方案与功能对比</string>
+    <string name="settings_prefs_title">应用偏好设置</string>
+    <string name="settings_dynamic_color_title">Material You 动态取色</string>
+    <string name="settings_dynamic_color_subtitle">在 Android 12+ 上自动匹配系统壁纸配色</string>
+    <string name="settings_haptics_title">触感震动反馈</string>
+    <string name="settings_haptics_subtitle">盖章和放置标记时提供细腻触感反馈</string>
+    <string name="settings_default_ink_label">默认钢笔墨色</string>
+    <string name="settings_date_format_label">日期戳格式</string>
+    <string name="settings_security_title">安全与导出</string>
+    <string name="settings_biometric_title">生物识别签名库锁</string>
+    <string name="settings_biometric_subtitle">查看已保存的印章和签名需先验证指纹或锁屏</string>
+    <string name="settings_audit_title">导出时嵌入 SHA-256 审计章</string>
+    <string name="settings_audit_subtitle">在导出的 PDF 页脚嵌入防篡改 SHA-256 摘要 (Pro)</string>
+    <string name="settings_active_vision_format">当前端侧识别引擎：%1$s</string>
+    <string name="settings_data_privacy_title">数据与隐私</string>
+    <string name="settings_btn_export_backup">导出备份快照</string>
+    <string name="settings_export_backup_subtitle">保存档案、签名和文档元数据的便携式备份</string>
+    <string name="settings_clear_cache_title">清理临时缓存</string>
+    <string name="settings_clear_cache_subtitle">删除临时扫描预览图，绝不移除已保存的表单</string>
+    <string name="settings_privacy_subtitle">端侧存储、AES-256 保险箱及可选同步规则</string>
+    <string name="settings_terms_subtitle">使用条款与所有权保证</string>
+    <string name="settings_about_title">关于与支持</string>
+    <string name="settings_rate_title">为 InkForm 评分</string>
+    <string name="settings_rate_subtitle">支持独立的离线优先软件</string>
+    <string name="settings_share_title">分享 InkForm</string>
+    <string name="settings_share_subtitle">推荐给同事或家人</string>
+    <string name="settings_feedback_title">发送反馈</string>
+    <string name="settings_feedback_subtitle">反馈表单排版问题或提出新功能建议</string>
+    <string name="settings_version_licenses_format">版本 %1$s • 开源许可</string>
+    <string name="settings_licenses_subtitle">查看第三方致谢与开源许可证</string>
+    <string name="settings_dev_title">开发者与预览选项</string>
+    <string name="settings_dev_subtitle">QA 方案等级切换与构建诊断</string>
+    <string name="settings_dev_preview_title">预览 Pro 专业版</string>
+    <string name="settings_dev_preview_subtitle">在免费版与专业版功能间切换以进行验证</string>
+    <string name="settings_plan_mode_pro">Pro 视觉版</string>
+    <string name="settings_plan_mode_free">标准免费版</string>
+    <string name="settings_plan_mode_format">当前方案模式：%1$s</string>
+    <string name="status_thanks_support">感谢您支持墨印表单 PDF！</string>
+    <string name="share_app_text_format">试试墨印表单 InkForm PDF — 100%% 离线填写、签署并扫描文档，零水印：%1$s</string>
+    <string name="share_app_chooser">分享 InkForm PDF</string>
+    <string name="error_no_share_target">此设备上未找到分享应用。</string>
+    <string name="feedback_subject_format">InkForm PDF 反馈 (v%1$s)</string>
+    <string name="feedback_fallback_format">欢迎随时发送反馈至 %1$s</string>
+
+    <!-- Settings Action & Legal Dialogs -->
+    <string name="dialog_logout_title">退出云同步？</string>
+    <string name="dialog_logout_body">您的 PDF、签名和加密身份档案会安全留在本机。再次登录前将暂停云端备份同步。</string>
+    <string name="dialog_clear_cache_title">清理临时缓存？</string>
+    <string name="dialog_clear_cache_body">从缓存中移除临时相机扫描预览。绝不会影响已保存的表单、签名和加密档案。</string>
+    <string name="dialog_clear_cache_btn">清理缓存</string>
+    <string name="dialog_delete_account_title">删除云端账号？</string>
+    <string name="dialog_delete_account_body">这将永久删除您的 InkForm 云端账号并移除所有已同步的云备份。手机本地文件不受影响。</string>
+    <string name="dialog_delete_account_keep">保留账号</string>
+    <string name="dialog_delete_final_title">确认永久删除</string>
+    <string name="dialog_delete_final_body">确定继续吗？云端备份快照一旦删除将无法恢复。</string>
+    <string name="dialog_delete_final_btn">永久删除账号</string>
+    <string name="dialog_reauth_title">验证身份以删除</string>
+    <string name="dialog_reauth_password_label">当前密码</string>
+    <string name="dialog_reauth_btn_password">验证并删除</string>
+    <string name="dialog_reauth_btn_google">通过 Google 验证</string>
+    <string name="cd_hide_password">隐藏密码</string>
+    <string name="cd_show_password">显示密码</string>
+    <string name="dialog_backup_title">备份完成</string>
+    <string name="dialog_backup_destination_format">目标位置：%1$s</string>
+    <string name="dialog_backup_completed_format">完成时间：%1$s</string>
+    <string name="legal_privacy_title">隐私政策</string>
+    <string name="legal_terms_title">服务条款</string>
+    <string name="legal_licenses_title">开源致谢</string>
+    <string name="legal_licenses_short_title">开源许可</string>
+    <string name="legal_privacy_body">墨印表单 (InkForm PDF) 隐私政策\n\n1. 端侧本地优先\n表单填写、手写签名、OCR 扫描和 PDF 导出均在您的设备上本地运行。\n无需联网或注册账号。\n\n2. 本地加密\n身份档案使用基于 Android Keystore 的 AES-256-GCM 在本地加密。\n已保存的签名和 PDF 存储在应用私有空间中。\n\n3. 可选云同步（Google Play 版）\n如选择通过 Google 或邮箱登录，加密的档案备份和工作台设置\n将私密保存在 InkForm 隔离数据库的您的专属账号下。\n您随时可以导出、退出登录或永久删除云端账号和数据。\n\n4. 零广告与零追踪\nInkForm 不包含任何广告 SDK，也绝不会出售或分享您的文档。</string>
+    <string name="legal_terms_body" formatted="false">墨印表单 (InkForm PDF) 服务条款\n\n1. 个人与专业用途\nInkForm 帮助您在设备上准备、填写和签署 PDF 文档与扫描表单。\n您对所创建的所有文档和签名保留 100% 的所有权。\n\n2. 核验责任\n请在法律、财务或正式提交前仔细核对导出的 PDF。\nSHA-256 导出页脚用于验证导出后的文件完整性，除非接收方认可，\n否则不构成公证效力。\n\n3. 订阅与开源\n核心填写和签名工具免费。可选的 Pro 视觉功能可通过\nGoogle Play 方案解锁或在本地免费预览。</string>
+    <string name="legal_licenses_body">开源致谢\n\n• InkForm PDF — Apache License 2.0\n• Jetpack Compose, Material 3, Room, DataStore, CameraX &amp; Glance — Apache License 2.0\n• Tesseract 5 (`tesseract4android`) &amp; `tessdata_fast` (FOSS 版本) — Apache License 2.0\n• 字体：Newsreader, Plus Jakarta Sans &amp; JetBrains Mono — SIL Open Font License 1.1</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_cd_back">返回设置</string>
+    <string name="auth_overline">可选云端同步</string>
+    <string name="auth_title">InkForm 账号</string>
+    <string name="auth_hero_create">创建同步工作台</string>
+    <string name="auth_hero_signin">同步您的工作台</string>
+    <string name="auth_hero_subtitle">在设备间私密备份您的身份档案与签名。</string>
+    <string name="auth_offline_note">核心 PDF 编辑、扫描与签名功能始终支持完全离线。</string>
+    <string name="auth_btn_google">通过 Google 继续</string>
+    <string name="auth_or_email">或使用邮箱</string>
+    <string name="auth_tab_sign_in">登录</string>
+    <string name="auth_tab_create_account">创建账号</string>
+    <string name="auth_field_name_optional">您的姓名（可选）</string>
+    <string name="auth_field_email">电子邮箱</string>
+    <string name="auth_field_password_create">创建密码（至少 8 位）</string>
+    <string name="auth_field_password">密码</string>
+    <string name="auth_btn_forgot_password">忘记密码？</string>
+    <string name="auth_btn_sign_in_email">使用邮箱登录</string>
+    <string name="auth_btn_continue_offline">不登录继续使用（离线模式）</string>
+    <string name="auth_reset_title">重置密码</string>
+    <string name="auth_reset_body">输入您的账号邮箱，我们将发送密码重置链接。</string>
+    <string name="auth_reset_btn_send">发送链接</string>
+    <string name="auth_err_invalid_email">请输入有效的电子邮箱地址。</string>
+    <string name="auth_err_password_8">密码至少需要 8 个字符。</string>
+    <string name="auth_err_password_6">密码至少需要 6 个字符。</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_title">InkForm 方案</string>
+    <string name="sub_header_pro">InkForm Pro 视觉版已激活</string>
+    <string name="sub_desc_pro">全部端侧 AI 自动字段识别、批量套件、生物识别印章与 SHA-256 审计导出已解锁。</string>
+    <string name="sub_desc_free_live">核心 PDF 填写、钢笔签名和扫描永久免费。升级解锁自动识别与批量套件。</string>
+    <string name="sub_desc_free_preview">核心 PDF 填写与签名永久免费。下方可无条件免费预览所有 Pro 视觉版功能。</string>
+    <string name="sub_comparison_title">免费版 vs. Pro 视觉版</string>
+    <string name="sub_col_capability">功能</string>
+    <string name="sub_col_free">免费版</string>
+    <string name="sub_col_pro">Pro</string>
+    <string name="sub_choose_plan">选择方案</string>
+    <string name="sub_cd_selected_plan">已选方案</string>
+    <string name="sub_btn_switch_free">切回标准免费版</string>
+    <string name="sub_btn_enable_foss">开启 Pro 视觉版（本地版）</string>
+    <string name="sub_btn_continue_format">使用 %1$s 继续</string>
+    <string name="sub_btn_unlock_preview_format">免费解锁 %1$s 预览</string>
+    <string name="sub_btn_manage_play">在 Play 管理</string>
+    <string name="sub_play_manage_hint">请打开 Google Play 商店 -&gt; 付款和订阅 来管理方案。</string>
+
+    <!-- Subscription Plans & Comparison Rows -->
+    <string name="plan_monthly_title">按月</string>
+    <string name="plan_monthly_price">$3.99 / 月</string>
+    <string name="plan_monthly_subtitle">灵活月度订阅</string>
+    <string name="plan_yearly_title">按年</string>
+    <string name="plan_yearly_price">$24.99 / 年</string>
+    <string name="plan_yearly_subtitle">日常办公超高性价比</string>
+    <string name="plan_yearly_badge" formatted="false">省 48%</string>
+    <string name="plan_lifetime_title">终身买断</string>
+    <string name="plan_lifetime_price">$49.99 一次性</string>
+    <string name="plan_lifetime_subtitle">一次付费，永久离线尊享 Pro</string>
+    <string name="plan_lifetime_badge">一次性买断</string>
+
+    <string name="comp_included">包含</string>
+    <string name="comp_dash">—</string>
+    <string name="comp_studio">点触填表 PDF 与纸质工作室</string>
+    <string name="comp_sig_pad">钢笔手写签名板</string>
+    <string name="comp_sig_wells">3 色墨水</string>
+    <string name="comp_scanner">CameraX 纸质扫描器</string>
+    <string name="comp_watermarks">零水印与无页数限制</string>
+    <string name="comp_profiles">AES-256 加密身份档案</string>
+    <string name="comp_profiles_free">1 个档案</string>
+    <string name="comp_profiles_pro">无限个</string>
+    <string name="comp_vision">AI 自动字段视觉识别</string>
+    <string name="comp_vision_free">示例表单</string>
+    <string name="comp_vision_pro">任意 PDF 或扫描件</string>
+    <string name="comp_batch">多表单套件批量填充</string>
+    <string name="comp_biometric">生物识别库、印章与 SHA-256</string>
+</resources>

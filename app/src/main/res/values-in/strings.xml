@@ -1,0 +1,489 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">InkForm</string>
+    <string name="widget_name">Meja Kerja InkForm</string>
+    <string name="widget_description">Buka pemindai formulir kertas atau lanjutkan PDF terakhir</string>
+    <string name="shortcut_snap_short">Foto &amp; Tanda</string>
+    <string name="shortcut_snap_long">Foto &amp; tanda tangani formulir kertas</string>
+    <string name="shortcut_sign_last_short">PDF Terakhir</string>
+    <string name="shortcut_sign_last_long">Lanjutkan formulir PDF terakhir</string>
+    <string name="shortcut_profiles_short">Profil</string>
+    <string name="shortcut_profiles_long">Buka profil identitas</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_desk">Meja</string>
+    <string name="nav_scanner">Pindai</string>
+    <string name="nav_vault">Brankas</string>
+    <string name="nav_settings">Setelan</string>
+
+    <!-- Common Actions -->
+    <string name="action_cancel">Batal</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_done">Selesai</string>
+    <string name="action_edit">Ubah</string>
+    <string name="action_remove">Hapus</string>
+    <string name="action_undo">Urungkan</string>
+    <string name="action_dismiss">Tutup</string>
+    <string name="action_clear">Bersihkan</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_continue">Lanjut</string>
+    <string name="action_place">Letakkan</string>
+    <string name="action_restore">Pulihkan</string>
+    <string name="label_default">Bawaan</string>
+    <string name="cd_collapse">Ciutkan</string>
+    <string name="cd_expand">Luaskan</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Default Sistem</string>
+    <string name="settings_language_title">Bahasa</string>
+    <string name="settings_language_change">Ubah</string>
+    <string name="settings_language_dialog_title">Pilih Bahasa</string>
+
+    <!-- Widget -->
+    <string name="widget_title">Meja InkForm</string>
+    <string name="widget_subtitle_empty">Isi &amp; tanda tangani PDF offline • Tanpa watermark</string>
+    <string name="widget_subtitle_count_format">%1$d/%2$d ditandatangani • %3$s</string>
+    <string name="widget_btn_snap">Pindai</string>
+    <string name="widget_btn_sign_last">PDF Terakhir</string>
+
+    <!-- Domain: Ink Colors & Categories -->
+    <string name="ink_prussian_blue">Tinta Prusia</string>
+    <string name="ink_archival_black">Hitam Arsip</string>
+    <string name="ink_crimson_seal">Merah Segel</string>
+    <string name="ink_brass_nib">Pena Kuningan</string>
+    <string name="ink_verdigris">Hijau Verdigris</string>
+
+    <string name="profile_cat_personal">Pribadi</string>
+    <string name="profile_cat_business">Bisnis</string>
+    <string name="profile_cat_family">Keluarga</string>
+
+    <string name="field_key_full_name">Nama Lengkap</string>
+    <string name="field_key_first_name">Nama Depan</string>
+    <string name="field_key_last_name">Nama Belakang</string>
+    <string name="field_key_email">Email</string>
+    <string name="field_key_phone">Telepon</string>
+    <string name="field_key_dob">Tanggal Lahir</string>
+    <string name="field_key_street_address">Alamat Jalan</string>
+    <string name="field_key_city">Kota</string>
+    <string name="field_key_state_region">Provinsi / Wilayah</string>
+    <string name="field_key_postal_code">Kode Pos</string>
+    <string name="field_key_city_state_zip">Kota, Prov. Kode Pos</string>
+    <string name="field_key_country">Negara</string>
+    <string name="field_key_company">Perusahaan</string>
+    <string name="field_key_job_title">Jabatan</string>
+    <string name="field_key_tax_id">NPWP / ID</string>
+    <string name="field_key_today_date">Tanggal Hari Ini</string>
+    <string name="field_key_signature">Tanda Tangan</string>
+    <string name="field_key_initials">Paraf</string>
+    <string name="field_key_check_yes">Kotak Ya</string>
+    <string name="field_key_check_no">Kotak Tidak</string>
+    <string name="field_key_agree_check">Kotak Persetujuan</string>
+
+    <string name="stamp_style_company_seal">Stempel Perusahaan</string>
+    <string name="stamp_style_approved">Disetujui &amp; Ditandatangani</string>
+    <string name="stamp_style_confidential">Rahasia</string>
+    <string name="stamp_style_audit">Checksum Terverifikasi</string>
+
+    <string name="cleanup_vellum">Kertas Bersih</string>
+    <string name="cleanup_high_contrast">Hitam Putih Kontras</string>
+    <string name="cleanup_original">Asli</string>
+
+    <string name="source_type_pdf">Dokumen PDF</string>
+    <string name="source_type_camera">Kertas Terpindai</string>
+    <string name="source_type_demo">Formulir Contoh</string>
+
+    <string name="status_signed">DITANDATANGANI</string>
+    <string name="status_filled">TERISI</string>
+    <string name="status_draft">DRAF</string>
+
+    <string name="ann_type_text">Kolom teks</string>
+    <string name="ann_type_checkmark">Tanda centang</string>
+    <string name="ann_type_cross">Tanda silang</string>
+    <string name="ann_type_date">Kolom tanggal</string>
+    <string name="ann_type_signature">Tanda tangan</string>
+    <string name="ann_type_initials">Paraf</string>
+    <string name="ann_type_stamp">Stempel</string>
+
+    <!-- Preferences -->
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Kertas Hangat</string>
+    <string name="theme_dark">Batu Tulis</string>
+    <string name="date_sample_iso">2026-11-29</string>
+    <string name="date_sample_us">11/29/2026</string>
+    <string name="date_sample_editorial">29 Nov 2026</string>
+
+    <!-- Demo Form Templates -->
+    <string name="demo_lease_title">Perpanjangan &amp; Adendum Sewa Hunian</string>
+    <string name="demo_lease_category">Properti</string>
+    <string name="demo_lease_desc">Perpanjangan sewa dua halaman dengan detail penyewa, pernyataan, dan tanda tangan ganda.</string>
+    <string name="demo_medical_title">Persetujuan Medis &amp; Olahraga Remaja</string>
+    <string name="demo_medical_category">Medis &amp; Remaja</string>
+    <string name="demo_medical_desc">Satu halaman berisi kontak darurat, izin wali, dan otorisasi medis.</string>
+    <string name="demo_w9_title">Formulir Pajak W-9 &amp; Transfer Langsung</string>
+    <string name="demo_w9_category">Pajak &amp; Keuangan</string>
+    <string name="demo_w9_desc">Paket dua halaman identitas pajak kontraktor dan sertifikasi.</string>
+
+    <!-- Editor Tools -->
+    <string name="tool_text">Teks</string>
+    <string name="tool_check">Centang</string>
+    <string name="tool_cross">Silang</string>
+    <string name="tool_date">Tanggal</string>
+    <string name="tool_sign">Tanda</string>
+    <string name="tool_initials">Paraf</string>
+    <string name="tool_stamp">Stempel</string>
+
+    <!-- AppRoot & Share -->
+    <string name="error_create_profile_autofill">Buat Profil Identitas di Brankas terlebih dahulu untuk isi otomatis.</string>
+    <string name="error_create_profile_batch">Buat Profil Identitas di Brankas terlebih dahulu untuk pengisian massal.</string>
+    <string name="error_exported_pdf_unavailable">File PDF yang diekspor tidak lagi tersedia.</string>
+    <string name="share_signed_pdf_chooser">Bagikan PDF Bertanda Tangan</string>
+    <string name="error_no_pdf_viewer">Tidak ada penampil PDF atau aplikasi berbagi di perangkat.</string>
+
+    <!-- Desk Screen -->
+    <string name="desk_tagline">Isi &amp; Tanda Tangani PDF Offline • Tanpa Watermark</string>
+    <string name="desk_action_title">Meja Kerja</string>
+    <string name="desk_btn_open_pdf">Buka PDF</string>
+    <string name="desk_btn_snap_paper">Foto Kertas</string>
+    <string name="desk_batch_pro_title">Isi Otomatis Paket 3 Formulir</string>
+    <string name="desk_batch_free_title">Pro: Isi Otomatis Paket Banyak Formulir</string>
+    <string name="desk_batch_subtitle">Terapkan profil aktif + tanda tangan + segel SHA-256 ke seluruh formulir</string>
+    <string name="desk_active_identity">Identitas Isi Otomatis Aktif</string>
+    <string name="desk_profile_chip_format">%1$s (%2$s)</string>
+    <string name="desk_demo_forms_title">Formulir Demo Interaktif (Siap Offline)</string>
+    <string name="desk_demo_badge_format">%1$s • %2$dH</string>
+    <string name="desk_demo_tap_cta">Ketuk untuk Isi &amp; Tanda Tangani</string>
+    <string name="desk_recent_title">Dokumen Terbaru</string>
+    <string name="desk_empty_title">Meja Kerja Anda Siap</string>
+    <string name="desk_empty_body">Buka PDF apa saja, foto formulir kertas, atau coba formulir contoh dalam satu ketukan.</string>
+    <string name="desk_empty_cta">Coba Formulir Sewa Contoh</string>
+    <string name="desk_doc_meta_format">%1$s • %2$d halaman</string>
+    <string name="desk_btn_fill_sign">Isi &amp; Tanda</string>
+    <string name="desk_cd_export_pdf">Ekspor PDF</string>
+    <string name="desk_cd_delete_doc">Hapus dokumen</string>
+    <string name="desk_delete_dialog_title">Hapus Dokumen?</string>
+    <string name="desk_delete_dialog_body">Hapus \"%1$s\" dan semua anotasi dari perangkat? Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="desk_batch_complete_title">Paket Massal Selesai</string>
+    <string name="desk_batch_complete_body">%1$s: mengisi %2$d kolom di %3$d PDF dengan segel SHA-256.</string>
+
+    <!-- Scanner Screen -->
+    <string name="scanner_title">Pemindai Formulir Kertas</string>
+    <string name="scanner_subtitle">Potong otomatis &amp; hapus bayangan offline, atau uji di Meja Demo.</string>
+    <string name="scanner_tab_camera">Kamera &amp; Foto</string>
+    <string name="scanner_tab_demo_bench">Meja Demo</string>
+    <string name="scanner_btn_gallery">Galeri</string>
+    <string name="scanner_btn_snap_clean">Foto &amp; Bersihkan</string>
+    <string name="scanner_cd_flash_off">Matikan lampu kilat</string>
+    <string name="scanner_cd_flash_on">Nyalakan lampu kilat</string>
+    <string name="scanner_perm_title">Pemindai Kertas Offline</string>
+    <string name="scanner_perm_body">Berikan izin Kamera untuk memotret dokumen, pilih foto yang ada, atau buka Meja Demo sekarang.</string>
+    <string name="scanner_btn_enable_camera">Aktifkan Kamera</string>
+    <string name="scanner_btn_gallery_photo">Foto Galeri</string>
+    <string name="scanner_btn_demo_bench">Meja Demo</string>
+    <string name="scanner_default_title">Formulir Terpindai</string>
+    <string name="scanner_preview_title_format">Pratinjau Bersih (%1$s)</string>
+    <string name="scanner_cd_preview">Pratinjau formulir bersih</string>
+    <string name="scanner_field_title">Judul Formulir</string>
+    <string name="scanner_btn_retake">Ulangi</string>
+    <string name="scanner_saving">Menyimpan…</string>
+    <string name="scanner_btn_fill_sign">Isi &amp; Tanda</string>
+    <string name="scanner_demo_badge_format">%1$s • %2$d HALAMAN</string>
+    <string name="error_decode_photo">Tidak dapat memproses foto yang diambil.</string>
+    <string name="error_camera_capture">Pengambilan gambar kamera gagal.</string>
+
+    <!-- Editor Screen -->
+    <string name="editor_cd_back">Kembali ke Meja</string>
+    <string name="editor_page_subtitle_format">Halaman %1$d / %2$d • Ketuk lembar untuk menempatkan</string>
+    <string name="editor_cd_prev_page">Halaman sebelumnya</string>
+    <string name="editor_cd_next_page">Halaman berikutnya</string>
+    <string name="editor_btn_autofill_pro">Visi Isi Otomatis</string>
+    <string name="editor_btn_autofill_free">Isi Otomatis (Pro)</string>
+    <string name="editor_btn_export_pdf">Ekspor PDF</string>
+    <string name="editor_cd_form_page">Halaman formulir %1$d</string>
+    <string name="editor_cd_deselect">Batalkan pilihan</string>
+    <string name="editor_annotation_removed">Anotasi dihapus</string>
+    <string name="editor_tool_pro_format">%1$s (Pro)</string>
+    <string name="editor_btn_draw_sig">Buat Tanda</string>
+    <string name="editor_zoom_format">%1$.1fx</string>
+    <string name="editor_annotation_cd_format">%1$s: %2$s</string>
+
+    <!-- Editor & Vault Dialogs / Components -->
+    <string name="dialog_edit_field_title">Ubah Teks Kolom</string>
+    <string name="dialog_place_field_title">Tempatkan Teks</string>
+    <string name="dialog_field_value_label">Isi kolom</string>
+    <string name="dialog_delete_annotation_cd">Hapus anotasi</string>
+    <string name="dialog_quick_insert_prefix_format">1-Ketuk dari %1$s:</string>
+    <string name="quick_chip_profile_fallback">Profil</string>
+    <string name="quick_chip_name">Nama</string>
+    <string name="quick_chip_email">Email</string>
+    <string name="quick_chip_phone">Telepon</string>
+    <string name="quick_chip_dob">Tgl Lahir</string>
+    <string name="quick_chip_address">Alamat</string>
+    <string name="quick_chip_city_zip">Kota/Pos</string>
+    <string name="quick_chip_company">Perusahaan</string>
+    <string name="quick_chip_today">Hari ini</string>
+    <string name="dialog_ink_label">Tinta:</string>
+    <string name="detected_sheet_title">Hasil Visi AI</string>
+    <string name="detected_sheet_subtitle_format">%1$s • Profil: %2$s</string>
+    <string name="detected_sheet_engine_fallback">Visi Di Perangkat</string>
+    <string name="detected_sheet_apply_format">Isi %1$d Kolom</string>
+    <string name="detected_confidence_format">%1$d%%</string>
+    <string name="export_dialog_title">PDF Siap Dibagikan</string>
+    <string name="export_dialog_body_single_format">%1$s (%2$d halaman) diekspor bersih tanpa watermark.</string>
+    <string name="export_dialog_body_plural_format">%1$s (%2$d halaman) diekspor bersih tanpa watermark.</string>
+    <string name="export_dialog_btn_share">Bagikan PDF</string>
+    <string name="profile_dialog_new_title">Profil Terenkripsi Baru</string>
+    <string name="profile_dialog_edit_title">Ubah Profil</string>
+    <string name="profile_dialog_btn_save">Enkripsi &amp; Simpan</string>
+    <string name="profile_field_label">Nama Profil</string>
+    <string name="profile_field_full_name">Nama Resmi Lengkap</string>
+    <string name="profile_field_email">Email</string>
+    <string name="profile_field_phone">Telepon</string>
+    <string name="profile_field_dob">Tanggal Lahir</string>
+    <string name="profile_field_street">Alamat Jalan</string>
+    <string name="profile_field_city">Kota</string>
+    <string name="profile_field_state">Provinsi</string>
+    <string name="profile_field_zip">Kode Pos</string>
+    <string name="profile_field_company">Perusahaan / Org.</string>
+    <string name="profile_field_job_title">Jabatan</string>
+    <string name="profile_field_tax_id">NPWP / ID</string>
+    <string name="stamp_dialog_title">Stempel Resmi Baru</string>
+    <string name="stamp_default_title">SALINAN RESMI</string>
+    <string name="stamp_default_subtitle">TERVERIFIKASI OFFLINE</string>
+    <string name="stamp_fallback_title">TERVERIFIKASI</string>
+    <string name="stamp_fallback_subtitle">SEGEL INKFORM</string>
+    <string name="stamp_field_title">Judul Stempel</string>
+    <string name="stamp_field_subtitle">Subjudul / No. Reg</string>
+    <string name="stamp_btn_create">Buat Stempel</string>
+
+    <!-- Folio Components & Pro Sheet -->
+    <string name="tier_badge_pro">PRO VISION</string>
+    <string name="tier_badge_free">PAKET GRATIS</string>
+    <string name="cd_signature_preview_format">Pratinjau tanda tangan %1$s</string>
+    <string name="cd_audit_verified">Audit SHA-256 Terverifikasi</string>
+    <string name="pro_vision_title">InkForm Pro Vision</string>
+    <string name="free_plan_title">Paket Gratis InkForm</string>
+    <string name="pro_sheet_subtitle" formatted="false">Deteksi AI lokal, paket massal &amp; segel biometrik 100% offline</string>
+    <string name="pro_highlight_vision_title">Visi AI 1-Ketuk untuk Kertas &amp; PDF</string>
+    <string name="pro_highlight_vision_desc">Mendeteksi garis, kotak &amp; centang, mengenali label, lalu mengisi dari profil Anda.</string>
+    <string name="pro_highlight_batch_title">Isi Otomatis Paket Banyak Formulir</string>
+    <string name="pro_highlight_batch_desc">Isi dan stempel seluruh berkas sewa, sekolah, atau kontrak sekaligus.</string>
+    <string name="pro_highlight_biometric_title">Brankas Biometrik Tanda Tangan &amp; Stempel</string>
+    <string name="pro_highlight_biometric_desc">Lindungi stempel dan tanda tangan dengan biometrik serta segel audit SHA-256.</string>
+    <string name="pro_toggle_active_title">Pratinjau Pro Vision Aktif</string>
+    <string name="pro_toggle_try_title">Coba InkForm Pro Gratis</string>
+    <string name="pro_toggle_live_desc">Paket Pro Anda membuka semua alur kerja AI lokal.</string>
+    <string name="pro_toggle_preview_desc">Jelajahi Visi AI, Paket Massal, dan Brankas Biometrik sekarang.</string>
+    <string name="pro_toggle_cd">Alihkan Pratinjau InkForm Pro</string>
+    <string name="pro_btn_compare_plans">Bandingkan Paket</string>
+
+    <!-- Signature Pad Dialog -->
+    <string name="sig_default_initials_label">Paraf Saya</string>
+    <string name="sig_default_primary_label">Tanda Tangan Utama</string>
+    <string name="sig_fallback_label">Tanda Tangan</string>
+    <string name="sig_pad_field_label">Label</string>
+    <string name="sig_pad_title_initials">Paraf Pena Tinta</string>
+    <string name="sig_pad_title_signature">Tanda Tangan Pena Tinta</string>
+    <string name="sig_pad_chip_signature">Tanda Tangan</string>
+    <string name="sig_pad_chip_initials">Paraf</string>
+    <string name="sig_pad_cd">Panel tanda tangan pena tinta</string>
+    <string name="sig_pad_hint">Tanda tangani dengan jari atau stylus</string>
+    <string name="sig_pad_nib_format">Pena %1$.1fpt</string>
+
+    <!-- Vault Screen -->
+    <string name="vault_title">Brankas Identitas &amp; Tanda Tangan</string>
+    <string name="vault_tab_profiles">Profil Identitas</string>
+    <string name="vault_tab_signatures">Tanda Tangan &amp; Stempel</string>
+    <string name="vault_encryption_banner">Terenkripsi AES-256-GCM Lokal • Tidak pernah keluar dari ponsel</string>
+    <string name="vault_empty_profiles_title">Belum Ada Profil Identitas</string>
+    <string name="vault_empty_profiles_body">Simpan profil Pribadi, Bisnis, atau Keluarga terenkripsi untuk isi otomatis 1 ketukan.</string>
+    <string name="vault_empty_profiles_cta">Buat Profil Pertama</string>
+    <string name="vault_btn_add_profile">Tambah Profil Identitas</string>
+    <string name="vault_cd_edit_profile">Ubah profil</string>
+    <string name="vault_cd_delete_profile">Hapus profil</string>
+    <string name="vault_cd_active_profile">Profil aktif</string>
+    <string name="vault_decryption_error">Kunci enkripsi tidak tersedia di perangkat ini. Ketuk Ubah untuk memasukkan ulang.</string>
+    <string name="vault_locked_title">Brankas Biometrik Terkunci</string>
+    <string name="vault_locked_body">Autentikasi untuk melihat tanda tangan pena tinta dan stempel resmi tersimpan.</string>
+    <string name="vault_btn_unlock">Buka Brankas Tanda Tangan</string>
+    <string name="vault_btn_new_signature">Tanda Tangan Baru</string>
+    <string name="vault_btn_new_initials">Paraf Baru</string>
+    <string name="vault_empty_signatures_title">Belum Ada Tanda Tangan</string>
+    <string name="vault_empty_signatures_body">Gambar tanda tangan atau paraf halus untuk dipakai ulang secara offline.</string>
+    <string name="vault_empty_signatures_cta">Gambar Tanda Tangan</string>
+    <string name="vault_empty_stamps_title">Belum Ada Stempel</string>
+    <string name="vault_empty_stamps_body">Buat stempel terverifikasi, disetujui, atau rahasia untuk penandaan cepat.</string>
+    <string name="vault_btn_new_stamp">Stempel Baru</string>
+    <string name="vault_btn_preview_pro">Pratinjau Pro</string>
+    <string name="vault_stamps_header_pro">Stempel Perusahaan &amp; Audit</string>
+    <string name="vault_stamps_header_free">Stempel Perusahaan (Pro)</string>
+    <string name="vault_signature_initials_format">%1$s (Paraf)</string>
+    <string name="vault_cd_delete_signature">Hapus tanda tangan</string>
+    <string name="vault_cd_delete_stamp">Hapus stempel</string>
+    <string name="biometric_prompt_title">Buka Brankas Tanda Tangan &amp; Stempel</string>
+    <string name="biometric_prompt_subtitle">Verifikasi identitas untuk mengakses segel dan tanda tangan</string>
+    <string name="biometric_error_unavailable">Autentikasi biometrik tidak tersedia</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_subtitle">Preferensi meja PDF pribadi dan offline-first</string>
+    <string name="settings_account_cloud_title">Akun &amp; Sinkronisasi Cloud</string>
+    <string name="settings_account_offline_title">Brankas Perangkat Offline</string>
+    <string name="settings_btn_export_device_backup">Ekspor Cadangan Perangkat</string>
+    <string name="settings_btn_sign_in">Masuk / Buat Akun</string>
+    <string name="settings_connecting">Menghubungkan…</string>
+    <string name="settings_btn_delete_account">Hapus Akun</string>
+    <string name="settings_synced_format">Disinkronkan %1$s</string>
+    <string name="settings_ready_to_sync">Siap disinkronkan</string>
+    <string name="settings_btn_log_out">Keluar</string>
+    <string name="settings_syncing">Menyinkronkan…</string>
+    <string name="settings_btn_sync_now">Sinkronkan Sekarang</string>
+    <string name="settings_sub_pro_desc">Visi Otomatis, Paket Massal &amp; Brankas Biometrik aktif</string>
+    <string name="settings_sub_free_desc">Upgrade untuk deteksi AI, profil tak terbatas &amp; segel audit</string>
+    <string name="settings_btn_manage_plan">Kelola Paket</string>
+    <string name="settings_btn_view_plans">Lihat Paket &amp; Bandingkan Fitur</string>
+    <string name="settings_prefs_title">Preferensi Aplikasi</string>
+    <string name="settings_dynamic_color_title">Palet Dinamis Material You</string>
+    <string name="settings_dynamic_color_subtitle">Sesuaikan warna wallpaper sistem di Android 12+</string>
+    <string name="settings_haptics_title">Getaran Haptik</string>
+    <string name="settings_haptics_subtitle">Getaran halus saat menempelkan stempel dan tanda</string>
+    <string name="settings_default_ink_label">Tinta Pena Bawaan</string>
+    <string name="settings_date_format_label">Format Stempel Tanggal</string>
+    <string name="settings_security_title">Keamanan &amp; Ekspor</string>
+    <string name="settings_biometric_title">Kunci Biometrik Brankas</string>
+    <string name="settings_biometric_subtitle">Wajibkan sidik jari atau kunci layar sebelum membuka segel</string>
+    <string name="settings_audit_title">Segel Audit SHA-256 saat Ekspor</string>
+    <string name="settings_audit_subtitle">Sematkan footer SHA-256 anti-rusak di PDF ekspor (Pro)</string>
+    <string name="settings_active_vision_format">Visi Lokal Aktif: %1$s</string>
+    <string name="settings_data_privacy_title">Data &amp; Privasi</string>
+    <string name="settings_btn_export_backup">Ekspor Snapshot Cadangan</string>
+    <string name="settings_export_backup_subtitle">Simpan cadangan portabel profil, tanda tangan &amp; metadata</string>
+    <string name="settings_clear_cache_title">Hapus Cache Sementara</string>
+    <string name="settings_clear_cache_subtitle">Hapus pratinjau pindaian sementara tanpa menghapus formulir tersimpan</string>
+    <string name="settings_privacy_subtitle">Penyimpanan lokal, brankas AES-256 &amp; aturan sinkronisasi</string>
+    <string name="settings_terms_subtitle">Panduan penggunaan dan jaminan kepemilikan</string>
+    <string name="settings_about_title">Tentang &amp; Dukungan</string>
+    <string name="settings_rate_title">Beri Rating InkForm</string>
+    <string name="settings_rate_subtitle">Dukung perangkat lunak independen offline-first</string>
+    <string name="settings_share_title">Bagikan InkForm</string>
+    <string name="settings_share_subtitle">Rekomendasikan kepada rekan atau keluarga</string>
+    <string name="settings_feedback_title">Kirim Masukan</string>
+    <string name="settings_feedback_subtitle">Laporkan masalah tata letak atau ajukan fitur</string>
+    <string name="settings_version_licenses_format">Versi %1$s • Lisensi Sumber Terbuka</string>
+    <string name="settings_licenses_subtitle">Lihat atribusi dan lisensi pihak ketiga</string>
+    <string name="settings_dev_title">Opsi Pengembang &amp; Pratinjau</string>
+    <string name="settings_dev_subtitle">Pengalih tingkat QA &amp; diagnostik build</string>
+    <string name="settings_dev_preview_title">Pratinjau Paket Pro</string>
+    <string name="settings_dev_preview_subtitle">Beralih antara fitur Gratis dan Pro untuk verifikasi</string>
+    <string name="settings_plan_mode_pro">Pro Vision</string>
+    <string name="settings_plan_mode_free">Gratis Standar</string>
+    <string name="settings_plan_mode_format">Mode Paket Saat Ini: %1$s</string>
+    <string name="status_thanks_support">Terima kasih telah mendukung InkForm PDF!</string>
+    <string name="share_app_text_format">Coba InkForm PDF — isi, tanda tangani, dan pindai dokumen 100%% offline tanpa watermark: %1$s</string>
+    <string name="share_app_chooser">Bagikan InkForm PDF</string>
+    <string name="error_no_share_target">Tidak ada aplikasi berbagi yang ditemukan di perangkat ini.</string>
+    <string name="feedback_subject_format">Masukan InkForm PDF (v%1$s)</string>
+    <string name="feedback_fallback_format">Kirim masukan kapan saja ke %1$s</string>
+
+    <!-- Settings Action & Legal Dialogs -->
+    <string name="dialog_logout_title">Keluar dari Sinkronisasi Cloud?</string>
+    <string name="dialog_logout_body">PDF, tanda tangan, dan profil terenkripsi Anda tetap aman di perangkat ini. Sinkronisasi cloud dijeda hingga Anda masuk lagi.</string>
+    <string name="dialog_clear_cache_title">Hapus Cache Sementara?</string>
+    <string name="dialog_clear_cache_body">Menghapus pratinjau kamera sementara dari cache. Formulir, tanda tangan, dan profil tersimpan tidak tersentuh.</string>
+    <string name="dialog_clear_cache_btn">Hapus Cache</string>
+    <string name="dialog_delete_account_title">Hapus Akun Cloud?</string>
+    <string name="dialog_delete_account_body">Ini menghapus akun cloud InkForm Anda secara permanen dan semua cadangan cloud. File lokal di ponsel Anda tetap aman.</string>
+    <string name="dialog_delete_account_keep">Pertahankan Akun</string>
+    <string name="dialog_delete_final_title">Konfirmasi Penghapusan Permanen</string>
+    <string name="dialog_delete_final_body">Apakah Anda yakin? Snapshot cadangan cloud tidak dapat dipulihkan setelah dihapus.</string>
+    <string name="dialog_delete_final_btn">Hapus Akun Selamanya</string>
+    <string name="dialog_reauth_title">Verifikasi Identitas untuk Menghapus</string>
+    <string name="dialog_reauth_password_label">Kata Sandi Saat Ini</string>
+    <string name="dialog_reauth_btn_password">Verifikasi &amp; Hapus</string>
+    <string name="dialog_reauth_btn_google">Verifikasi dengan Google</string>
+    <string name="cd_hide_password">Sembunyikan sandi</string>
+    <string name="cd_show_password">Tampilkan sandi</string>
+    <string name="dialog_backup_title">Cadangan Selesai</string>
+    <string name="dialog_backup_destination_format">Tujuan: %1$s</string>
+    <string name="dialog_backup_completed_format">Selesai: %1$s</string>
+    <string name="legal_privacy_title">Kebijakan Privasi</string>
+    <string name="legal_terms_title">Ketentuan Layanan</string>
+    <string name="legal_licenses_title">Atribusi Sumber Terbuka</string>
+    <string name="legal_licenses_short_title">Lisensi Sumber Terbuka</string>
+    <string name="legal_privacy_body">Kebijakan Privasi InkForm PDF\n\n1. Di Perangkat Terlebih Dahulu\nPengisian, penandatanganan, pemindaian OCR, dan ekspor PDF berjalan secara lokal di perangkat Anda.\nTidak diperlukan koneksi internet atau akun.\n\n2. Enkripsi Lokal\nProfil identitas dienkripsi di perangkat menggunakan AES-256-GCM dengan Android Keystore.\nTanda tangan dan PDF tersimpan tetap berada di penyimpanan pribadi aplikasi.\n\n3. Sinkronisasi Cloud Opsional (Edisi Google Play)\nJika Anda memilih masuk dengan Google atau Email, cadangan terenkripsi disimpan\nsecara pribadi di bawah akun Anda pada basis data terisolasi InkForm.\nAnda dapat mengekspor, keluar, atau menghapus akun dan data cloud kapan saja.\n\n4. Tanpa Iklan atau Pelacakan\nInkForm tidak memiliki SDK iklan dan tidak pernah menjual atau membagikan dokumen Anda.</string>
+    <string name="legal_terms_body" formatted="false">Ketentuan Layanan InkForm PDF\n\n1. Penggunaan Pribadi &amp; Profesional\nInkForm membantu Anda menyiapkan, mengisi, dan menandatangani dokumen PDF serta formulir.\nAnda memegang 100% kepemilikan atas semua dokumen dan tanda tangan yang Anda buat.\n\n2. Tanggung Jawab Verifikasi\nHarap periksa PDF hasil ekspor sebelum diserahkan untuk keperluan hukum, keuangan, atau resmi.\nFooter SHA-256 memastikan integritas file setelah ekspor dan bukan merupakan\nlegalisasi notaris kecuali disetujui pihak penerima.\n\n3. Langganan &amp; Sumber Terbuka\nAlat inti isi dan tanda tangan gratis. Fitur Pro Vision opsional dapat dibuka\nmelalui paket Google Play yang didukung atau dicoba secara lokal.</string>
+    <string name="legal_licenses_body">Atribusi Sumber Terbuka\n\n• InkForm PDF — Lisensi Apache 2.0\n• Jetpack Compose, Material 3, Room, DataStore, CameraX &amp; Glance — Lisensi Apache 2.0\n• Tesseract 5 (`tesseract4android`) &amp; `tessdata_fast` (varian FOSS) — Lisensi Apache 2.0\n• Tipografi: Newsreader, Plus Jakarta Sans &amp; JetBrains Mono — SIL Open Font License 1.1</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_cd_back">Kembali ke Setelan</string>
+    <string name="auth_overline">SINKRONISASI CLOUD OPSIONAL</string>
+    <string name="auth_title">Akun InkForm</string>
+    <string name="auth_hero_create">Buat Meja Sinkronisasi</string>
+    <string name="auth_hero_signin">Sinkronkan Meja Kerja</string>
+    <string name="auth_hero_subtitle">Cadangkan profil &amp; tanda tangan secara pribadi antar perangkat.</string>
+    <string name="auth_offline_note">Pengeditan PDF, pemindaian, dan penandatanganan selalu bekerja offline.</string>
+    <string name="auth_btn_google">Lanjutkan dengan Google</string>
+    <string name="auth_or_email">atau dengan email</string>
+    <string name="auth_tab_sign_in">Masuk</string>
+    <string name="auth_tab_create_account">Buat Akun</string>
+    <string name="auth_field_name_optional">Nama Anda (Opsional)</string>
+    <string name="auth_field_email">Alamat Email</string>
+    <string name="auth_field_password_create">Buat Sandi (8+ karakter)</string>
+    <string name="auth_field_password">Kata Sandi</string>
+    <string name="auth_btn_forgot_password">Lupa kata sandi?</string>
+    <string name="auth_btn_sign_in_email">Masuk dengan Email</string>
+    <string name="auth_btn_continue_offline">Lanjutkan Tanpa Akun (Mode Offline)</string>
+    <string name="auth_reset_title">Atur Ulang Sandi</string>
+    <string name="auth_reset_body">Masukkan email akun Anda dan kami akan mengirimkan tautan atur ulang sandi.</string>
+    <string name="auth_reset_btn_send">Kirim Tautan</string>
+    <string name="auth_err_invalid_email">Masukkan alamat email yang valid.</string>
+    <string name="auth_err_password_8">Kata sandi minimal 8 karakter.</string>
+    <string name="auth_err_password_6">Kata sandi minimal 6 karakter.</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_title">Paket InkForm</string>
+    <string name="sub_header_pro">InkForm Pro Vision Aktif</string>
+    <string name="sub_desc_pro">Semua fitur AI Visi Otomatis lokal, paket massal, segel biometrik, dan ekspor SHA-256 telah terbuka.</string>
+    <string name="sub_desc_free_live">Pengisian PDF, tanda tangan pena tinta, dan pemindai gratis selamanya. Upgrade untuk deteksi otomatis dan paket massal.</string>
+    <string name="sub_desc_free_preview">Pengisian &amp; penandatanganan PDF gratis selamanya. Uji setiap fitur Pro Vision di bawah ini tanpa kewajiban.</string>
+    <string name="sub_comparison_title">Gratis vs. Pro Vision</string>
+    <string name="sub_col_capability">Kemampuan</string>
+    <string name="sub_col_free">Gratis</string>
+    <string name="sub_col_pro">Pro</string>
+    <string name="sub_choose_plan">Pilih Paket</string>
+    <string name="sub_cd_selected_plan">Paket terpilih</string>
+    <string name="sub_btn_switch_free">Kembali ke Gratis Standar</string>
+    <string name="sub_btn_enable_foss">Aktifkan Pro Vision (Edisi Lokal)</string>
+    <string name="sub_btn_continue_format">Lanjutkan dengan %1$s</string>
+    <string name="sub_btn_unlock_preview_format">Buka Pratinjau %1$s Gratis</string>
+    <string name="sub_btn_manage_play">Kelola di Play</string>
+    <string name="sub_play_manage_hint">Buka Google Play Store -&gt; Pembayaran &amp; langganan untuk mengelola paket.</string>
+
+    <!-- Subscription Plans & Comparison Rows -->
+    <string name="plan_monthly_title">Bulanan</string>
+    <string name="plan_monthly_price">$3.99 / bln</string>
+    <string name="plan_monthly_subtitle">Akses bulanan fleksibel</string>
+    <string name="plan_yearly_title">Tahunan</string>
+    <string name="plan_yearly_price">$24.99 / thn</string>
+    <string name="plan_yearly_subtitle">Nilai terbaik untuk dokumen harian</string>
+    <string name="plan_yearly_badge" formatted="false">Hemat 48%</string>
+    <string name="plan_lifetime_title">Seumur Hidup</string>
+    <string name="plan_lifetime_price">$49.99 sekali</string>
+    <string name="plan_lifetime_subtitle">Bayar sekali, pakai Pro offline selamanya</string>
+    <string name="plan_lifetime_badge">Sekali Bayar</string>
+
+    <string name="comp_included">Termasuk</string>
+    <string name="comp_dash">—</string>
+    <string name="comp_studio">Studio PDF &amp; Kertas Ketuk-Isi</string>
+    <string name="comp_sig_pad">Pad Tanda Tangan Pena Tinta</string>
+    <string name="comp_sig_wells">3 Warna Tinta</string>
+    <string name="comp_scanner">Pemindai Kertas CameraX</string>
+    <string name="comp_watermarks">Tanpa Watermark &amp; Batas Halaman</string>
+    <string name="comp_profiles">Profil Terenkripsi AES-256</string>
+    <string name="comp_profiles_free">1 Profil</string>
+    <string name="comp_profiles_pro">Tak Terbatas</string>
+    <string name="comp_vision">Deteksi Kolom Visi Otomatis</string>
+    <string name="comp_vision_free">Formulir Demo</string>
+    <string name="comp_vision_pro">PDF &amp; Scan Apa Saja</string>
+    <string name="comp_batch">Isi Paket Banyak Formulir</string>
+    <string name="comp_biometric">Brankas Biometrik, Stempel &amp; SHA-256</string>
+</resources>

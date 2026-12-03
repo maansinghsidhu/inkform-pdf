@@ -31,9 +31,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import io.appfactory.inkform.R
 import io.appfactory.inkform.platform.ReauthProvider
 import io.appfactory.inkform.ui.BackupExportDialogInfo
 import io.appfactory.inkform.ui.DeleteAccountStage
@@ -90,18 +92,19 @@ private fun LogoutConfirmDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Log Out of Cloud Sync?", style = MaterialTheme.typography.headlineSmall) },
+        title = {
+            Text(stringResource(R.string.dialog_logout_title), style = MaterialTheme.typography.headlineSmall)
+        },
         text = {
             Text(
-                text = "Your PDFs, signatures, and encrypted identity profiles stay safely on this device. " +
-                    "Cloud backup sync will pause until you sign in again.",
+                text = stringResource(R.string.dialog_logout_body),
                 style = MaterialTheme.typography.bodyMedium,
             )
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
         confirmButton = {
             Button(onClick = onConfirm, modifier = Modifier.testTag("confirm_logout_btn")) {
-                Text("Log Out")
+                Text(stringResource(R.string.settings_btn_log_out))
             }
         },
     )
@@ -114,18 +117,19 @@ private fun ClearCacheConfirmDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Clear Temporary Cache?", style = MaterialTheme.typography.headlineSmall) },
+        title = {
+            Text(stringResource(R.string.dialog_clear_cache_title), style = MaterialTheme.typography.headlineSmall)
+        },
         text = {
             Text(
-                text = "Removes temporary camera scan previews from cache. Saved forms, signatures, " +
-                    "and encrypted profiles are never touched.",
+                text = stringResource(R.string.dialog_clear_cache_body),
                 style = MaterialTheme.typography.bodyMedium,
             )
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
         confirmButton = {
             Button(onClick = onConfirm, modifier = Modifier.testTag("confirm_clear_cache_btn")) {
-                Text("Clear Cache")
+                Text(stringResource(R.string.dialog_clear_cache_btn))
             }
         },
     )
@@ -144,57 +148,17 @@ private fun DeleteAccountStageDialogs(
     when (stage) {
         DeleteAccountStage.Idle -> Unit
         DeleteAccountStage.ConfirmFirst ->
-            AlertDialog(
-                onDismissRequest = { if (!busy) onDismiss() },
-                title = { Text("Delete Cloud Account?", style = MaterialTheme.typography.headlineSmall) },
-                text = {
-                    Text(
-                        text = "This permanently deletes your InkForm cloud account and removes all synced " +
-                            "cloud backups. Your local files on this phone will stay untouched.",
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                },
-                dismissButton = { TextButton(onClick = onDismiss) { Text("Keep Account") } },
-                confirmButton = {
-                    Button(
-                        onClick = onAdvance,
-                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
-                        modifier = Modifier.testTag("delete_account_step1_btn"),
-                    ) {
-                        Text("Continue")
-                    }
-                },
+            DeleteAccountConfirmFirstDialog(
+                busy = busy,
+                onAdvance = onAdvance,
+                onDismiss = onDismiss,
             )
         DeleteAccountStage.ConfirmFinal ->
-            AlertDialog(
-                onDismissRequest = { if (!busy) onDismiss() },
-                title = { Text("Confirm Permanent Deletion", style = MaterialTheme.typography.headlineSmall) },
-                text = {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(
-                            text = "Are you sure? Cloud backup snapshots cannot be recovered once deleted.",
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                        DeleteErrorBanner(errorMessage)
-                    }
-                },
-                dismissButton = {
-                    TextButton(onClick = onDismiss, enabled = !busy) { Text("Cancel") }
-                },
-                confirmButton = {
-                    Button(
-                        onClick = { onExecute(activity, null) },
-                        enabled = !busy,
-                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
-                        modifier = Modifier.testTag("delete_account_confirm_btn"),
-                    ) {
-                        if (busy) {
-                            CircularProgressIndicator(strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onError)
-                        } else {
-                            Text("Delete Account Forever")
-                        }
-                    }
-                },
+            DeleteAccountConfirmFinalDialog(
+                busy = busy,
+                errorMessage = errorMessage,
+                onConfirm = { onExecute(activity, null) },
+                onDismiss = onDismiss,
             )
         is DeleteAccountStage.ReauthRequired ->
             ReauthForDeleteDialog(
@@ -206,6 +170,87 @@ private fun DeleteAccountStageDialogs(
                 onVerifyGoogle = { onExecute(activity, null) },
             )
     }
+}
+
+@Composable
+private fun DeleteAccountConfirmFirstDialog(
+    busy: Boolean,
+    onAdvance: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = { if (!busy) onDismiss() },
+        title = {
+            Text(
+                stringResource(R.string.dialog_delete_account_title),
+                style = MaterialTheme.typography.headlineSmall,
+            )
+        },
+        text = {
+            Text(
+                text = stringResource(R.string.dialog_delete_account_body),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.dialog_delete_account_keep)) }
+        },
+        confirmButton = {
+            Button(
+                onClick = onAdvance,
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+                modifier = Modifier.testTag("delete_account_step1_btn"),
+            ) {
+                Text(stringResource(R.string.action_continue))
+            }
+        },
+    )
+}
+
+@Composable
+private fun DeleteAccountConfirmFinalDialog(
+    busy: Boolean,
+    errorMessage: String?,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = { if (!busy) onDismiss() },
+        title = {
+            Text(
+                stringResource(R.string.dialog_delete_final_title),
+                style = MaterialTheme.typography.headlineSmall,
+            )
+        },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text = stringResource(R.string.dialog_delete_final_body),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                DeleteErrorBanner(errorMessage)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss, enabled = !busy) {
+                Text(stringResource(R.string.action_cancel))
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = onConfirm,
+                enabled = !busy,
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+                modifier = Modifier.testTag("delete_account_confirm_btn"),
+            ) {
+                if (busy) {
+                    CircularProgressIndicator(strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onError)
+                } else {
+                    Text(stringResource(R.string.dialog_delete_final_btn))
+                }
+            }
+        },
+    )
 }
 
 @Composable
@@ -222,7 +267,9 @@ private fun ReauthForDeleteDialog(
 
     AlertDialog(
         onDismissRequest = { if (!busy) onDismiss() },
-        title = { Text("Verify Identity to Delete", style = MaterialTheme.typography.headlineSmall) },
+        title = {
+            Text(stringResource(R.string.dialog_reauth_title), style = MaterialTheme.typography.headlineSmall)
+        },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(text = stage.message, style = MaterialTheme.typography.bodyMedium)
@@ -230,7 +277,7 @@ private fun ReauthForDeleteDialog(
                     OutlinedTextField(
                         value = password,
                         onValueChange = { password = it },
-                        label = { Text("Current Password") },
+                        label = { Text(stringResource(R.string.dialog_reauth_password_label)) },
                         singleLine = true,
                         enabled = !busy,
                         visualTransformation =
@@ -240,7 +287,10 @@ private fun ReauthForDeleteDialog(
                                 Icon(
                                     imageVector =
                                     if (showPassword) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
-                                    contentDescription = if (showPassword) "Hide password" else "Show password",
+                                    contentDescription =
+                                    stringResource(
+                                        if (showPassword) R.string.cd_hide_password else R.string.cd_show_password,
+                                    ),
                                 )
                             }
                         },
@@ -251,7 +301,7 @@ private fun ReauthForDeleteDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, enabled = !busy) { Text("Cancel") }
+            TextButton(onClick = onDismiss, enabled = !busy) { Text(stringResource(R.string.action_cancel)) }
         },
         confirmButton = {
             val isPassword = stage.provider == ReauthProvider.PASSWORD
@@ -261,7 +311,11 @@ private fun ReauthForDeleteDialog(
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                 modifier = Modifier.testTag("reauth_delete_confirm_btn"),
             ) {
-                Text(if (isPassword) "Verify & Delete" else "Verify with Google")
+                Text(
+                    stringResource(
+                        if (isPassword) R.string.dialog_reauth_btn_password else R.string.dialog_reauth_btn_google,
+                    ),
+                )
             }
         },
     )
@@ -293,7 +347,9 @@ private fun BackupSummaryDialog(
             .format(DateTimeFormatter.ofPattern("MMM d, yyyy • HH:mm"))
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Backup Complete", style = MaterialTheme.typography.headlineSmall) },
+        title = {
+            Text(stringResource(R.string.dialog_backup_title), style = MaterialTheme.typography.headlineSmall)
+        },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
@@ -301,19 +357,19 @@ private fun BackupSummaryDialog(
             ) {
                 Text(info.summary, style = MaterialTheme.typography.bodyMedium)
                 Text(
-                    text = "Destination: ${info.destinationLabel}",
+                    text = stringResource(R.string.dialog_backup_destination_format, info.destinationLabel),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(
-                    text = "Completed: $formattedTime",
+                    text = stringResource(R.string.dialog_backup_completed_format, formattedTime),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.secondary,
                 )
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text("Done") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_done)) }
         },
     )
 }
@@ -323,65 +379,22 @@ private fun LegalDocumentDialog(
     doc: SettingsLegalDocument,
     onDismiss: () -> Unit,
 ) {
-    val body =
+    val bodyRes =
         when (doc) {
-            SettingsLegalDocument.PRIVACY_POLICY ->
-                """
-                InkForm PDF Privacy Policy
-
-                1. On-Device First
-                Filling, signing, OCR scanning, and PDF export run locally on your device.
-                No internet connection or account is required.
-
-                2. Local Encryption
-                Identity profiles are encrypted on-device using AES-256-GCM backed by Android Keystore.
-                Saved signatures and PDFs remain in private app storage.
-
-                3. Optional Cloud Sync (Google Play Edition)
-                If you choose to sign in with Google or Email, encrypted profile backups and desk
-                preferences are stored privately under your account in InkForm's isolated database.
-                You can export, log out, or permanently delete your cloud account and data anytime.
-
-                4. Zero Ads or Behavioral Tracking
-                InkForm contains zero advertising SDKs and never sells or shares your documents.
-                """.trimIndent()
-            SettingsLegalDocument.TERMS_OF_SERVICE ->
-                """
-                InkForm PDF Terms of Service
-
-                1. Personal & Professional Use
-                InkForm helps you prepare, fill, and sign PDF documents and scanned forms on your device.
-                You retain 100% ownership of all documents and signatures you create.
-
-                2. Verification Responsibility
-                Please verify exported PDFs before legal, financial, or official submission.
-                SHA-256 export footers confirm file integrity after export and do not constitute
-                notarization unless accepted by the receiving party.
-
-                3. Subscriptions & Open Source
-                Core PDF fill and sign tools are free. Optional Pro Vision capabilities may be unlocked
-                via supported Google Play plans or previewed locally prior to Play launch.
-                """.trimIndent()
-            SettingsLegalDocument.OPEN_SOURCE_LICENSES ->
-                """
-                Open-Source Attributions
-
-                • InkForm PDF — Apache License 2.0
-                • Jetpack Compose, Material 3, Room, DataStore, CameraX & Glance — Apache License 2.0
-                • Tesseract 5 (`tesseract4android`) & `tessdata_fast` (FOSS flavor) — Apache License 2.0
-                • Typography: Newsreader, Plus Jakarta Sans & JetBrains Mono — SIL Open Font License 1.1
-                """.trimIndent()
+            SettingsLegalDocument.PRIVACY_POLICY -> R.string.legal_privacy_body
+            SettingsLegalDocument.TERMS_OF_SERVICE -> R.string.legal_terms_body
+            SettingsLegalDocument.OPEN_SOURCE_LICENSES -> R.string.legal_licenses_body
         }
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(doc.title, style = MaterialTheme.typography.headlineSmall) },
+        title = { Text(stringResource(doc.titleRes), style = MaterialTheme.typography.headlineSmall) },
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                Text(body, style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(bodyRes), style = MaterialTheme.typography.bodySmall)
                 Spacer(modifier = Modifier.height(4.dp))
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Close") } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_close)) } },
     )
 }

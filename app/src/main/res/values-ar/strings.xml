@@ -1,0 +1,489 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">إنك فورم</string>
+    <string name="widget_name">مكتب إنك فورم</string>
+    <string name="widget_description">تشغيل ماسح النماذج الورقية أو استئناف أحدث ملف PDF</string>
+    <string name="shortcut_snap_short">التقاط وتوقيع</string>
+    <string name="shortcut_snap_long">التقاط وتوقيع نموذج ورقي</string>
+    <string name="shortcut_sign_last_short">توقيع آخر PDF</string>
+    <string name="shortcut_sign_last_long">استئناف آخر نموذج PDF</string>
+    <string name="shortcut_profiles_short">الملفات</string>
+    <string name="shortcut_profiles_long">فتح ملفات الهوية</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_desk">المكتب</string>
+    <string name="nav_scanner">مسح نموذج</string>
+    <string name="nav_vault">الخزنة</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <!-- Common Actions -->
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_done">تم</string>
+    <string name="action_edit">تعديل</string>
+    <string name="action_remove">إزالة</string>
+    <string name="action_undo">تراجع</string>
+    <string name="action_dismiss">تجاهل</string>
+    <string name="action_clear">مسح</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_continue">متابعة</string>
+    <string name="action_place">وضع</string>
+    <string name="action_restore">استعادة</string>
+    <string name="label_default">افتراضي</string>
+    <string name="cd_collapse">طي</string>
+    <string name="cd_expand">توسيع</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">افتراضي النظام</string>
+    <string name="settings_language_title">اللغة</string>
+    <string name="settings_language_change">تغيير</string>
+    <string name="settings_language_dialog_title">اختر اللغة</string>
+
+    <!-- Widget -->
+    <string name="widget_title">مكتب إنك فورم</string>
+    <string name="widget_subtitle_empty">تعبئة وتوقيع PDF دون اتصال • بلا علامات مائية</string>
+    <string name="widget_subtitle_count_format">%1$d/%2$d موقّع • %3$s</string>
+    <string name="widget_btn_snap">مسح نموذج</string>
+    <string name="widget_btn_sign_last">توقيع الأخير</string>
+
+    <!-- Domain: Ink Colors & Categories -->
+    <string name="ink_prussian_blue">حبر بروسي</string>
+    <string name="ink_archival_black">أسود أرشيفي</string>
+    <string name="ink_crimson_seal">ختم قرمزي</string>
+    <string name="ink_brass_nib">ريشة نحاسية</string>
+    <string name="ink_verdigris">أخضر زنجاري</string>
+
+    <string name="profile_cat_personal">شخصي</string>
+    <string name="profile_cat_business">عمل</string>
+    <string name="profile_cat_family">فرد عائلة</string>
+
+    <string name="field_key_full_name">الاسم الكامل</string>
+    <string name="field_key_first_name">الاسم الأول</string>
+    <string name="field_key_last_name">اسم العائلة</string>
+    <string name="field_key_email">البريد الإلكتروني</string>
+    <string name="field_key_phone">الهاتف</string>
+    <string name="field_key_dob">تاريخ الميلاد</string>
+    <string name="field_key_street_address">عنوان الشارع</string>
+    <string name="field_key_city">المدينة</string>
+    <string name="field_key_state_region">الولاية / المنطقة</string>
+    <string name="field_key_postal_code">الرمز البريدي</string>
+    <string name="field_key_city_state_zip">المدينة، المنطقة، الرمز البريدي</string>
+    <string name="field_key_country">الدولة</string>
+    <string name="field_key_company">الشركة</string>
+    <string name="field_key_job_title">المسمى الوظيفي</string>
+    <string name="field_key_tax_id">الهوية / الرقم الضريبي</string>
+    <string name="field_key_today_date">تاريخ اليوم</string>
+    <string name="field_key_signature">التوقيع</string>
+    <string name="field_key_initials">الأحرف الأولى</string>
+    <string name="field_key_check_yes">مربع نعم</string>
+    <string name="field_key_check_no">مربع لا</string>
+    <string name="field_key_agree_check">مربع الموافقة</string>
+
+    <string name="stamp_style_company_seal">ختم الشركة</string>
+    <string name="stamp_style_approved">معتمد وموقّع</string>
+    <string name="stamp_style_confidential">سري</string>
+    <string name="stamp_style_audit">تجزئة موثّقة</string>
+
+    <string name="cleanup_vellum">ورق نقي</string>
+    <string name="cleanup_high_contrast">أبيض وأسود عالي التباين</string>
+    <string name="cleanup_original">أصلي</string>
+
+    <string name="source_type_pdf">مستند PDF</string>
+    <string name="source_type_camera">ورقة ممسوحة</string>
+    <string name="source_type_demo">نموذج تجريبي</string>
+
+    <string name="status_signed">موقّع</string>
+    <string name="status_filled">مُعبّأ</string>
+    <string name="status_draft">مسودة</string>
+
+    <string name="ann_type_text">حقل نص</string>
+    <string name="ann_type_checkmark">علامة صح</string>
+    <string name="ann_type_cross">علامة خطأ</string>
+    <string name="ann_type_date">حقل تاريخ</string>
+    <string name="ann_type_signature">توقيع</string>
+    <string name="ann_type_initials">الأحرف الأولى</string>
+    <string name="ann_type_stamp">ختم شركة</string>
+
+    <!-- Preferences -->
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">ورق دافئ</string>
+    <string name="theme_dark">لوح داكن</string>
+    <string name="date_sample_iso">2026-11-29</string>
+    <string name="date_sample_us">11/29/2026</string>
+    <string name="date_sample_editorial">29 نوفمبر 2026</string>
+
+    <!-- Demo Form Templates -->
+    <string name="demo_lease_title">تجديد وملحق عقد إيجار سكني</string>
+    <string name="demo_lease_category">الإسكان</string>
+    <string name="demo_lease_desc">نموذج تجديد من صفحتين يتضمن بيانات المستأجر والإقرارات وتوقيعين.</string>
+    <string name="demo_medical_title">إقرار رياضي وطبي للناشئين</string>
+    <string name="demo_medical_category">الصحة والشباب</string>
+    <string name="demo_medical_desc">صفحة واحدة لجهة اتصال الطوارئ وموافقة ولي الأمر والتفويض الطبي.</string>
+    <string name="demo_w9_title">نموذج ضريبي W-9 وتحويل مباشر</string>
+    <string name="demo_w9_category">الضرائب والمالية</string>
+    <string name="demo_w9_desc">حزمة من صفحتين للتعريف الضريبي للمتعاقد المستقل والإقرار.</string>
+
+    <!-- Editor Tools -->
+    <string name="tool_text">نص</string>
+    <string name="tool_check">صح</string>
+    <string name="tool_cross">خطأ</string>
+    <string name="tool_date">تاريخ</string>
+    <string name="tool_sign">توقيع</string>
+    <string name="tool_initials">الأحرف</string>
+    <string name="tool_stamp">ختم</string>
+
+    <!-- AppRoot & Share -->
+    <string name="error_create_profile_autofill">أنشئ ملف هوية في الخزنة أولاً للتعبئة التلقائية.</string>
+    <string name="error_create_profile_batch">أنشئ ملف هوية في الخزنة أولاً للتعبئة الدفعية.</string>
+    <string name="error_exported_pdf_unavailable">ملف PDF المُصدَّر لم يعد متاحًا.</string>
+    <string name="share_signed_pdf_chooser">مشاركة PDF الموقّع</string>
+    <string name="error_no_pdf_viewer">لم يتم العثور على عارض PDF أو تطبيق مشاركة على الجهاز.</string>
+
+    <!-- Desk Screen -->
+    <string name="desk_tagline">تعبئة وتوقيع PDF دون اتصال • بلا علامات مائية</string>
+    <string name="desk_action_title">مكتب الصياغة</string>
+    <string name="desk_btn_open_pdf">فتح PDF</string>
+    <string name="desk_btn_snap_paper">تصوير ورقة</string>
+    <string name="desk_batch_pro_title">تعبئة تلقائية لحزمة 3 نماذج</string>
+    <string name="desk_batch_free_title">Pro: تعبئة دفعية لحزم النماذج</string>
+    <string name="desk_batch_subtitle">تطبيق الملف النشط + التوقيع + أختام SHA-256 على جميع النماذج</string>
+    <string name="desk_active_identity">الهوية النشطة للتعبئة</string>
+    <string name="desk_profile_chip_format">%1$s (%2$s)</string>
+    <string name="desk_demo_forms_title">نماذج تجريبية تفاعلية (دون اتصال)</string>
+    <string name="desk_demo_badge_format">%1$s • %2$d ص</string>
+    <string name="desk_demo_tap_cta">انقر للتعبئة والتوقيع</string>
+    <string name="desk_recent_title">المستندات الأخيرة</string>
+    <string name="desk_empty_title">مكتبك جاهز للعمل</string>
+    <string name="desk_empty_body">افتح أي ملف PDF أو صوّر نموذجًا ورقيًا أو جرّب نموذجًا واقعيًا بنقرة واحدة.</string>
+    <string name="desk_empty_cta">تجربة نموذج الإيجار</string>
+    <string name="desk_doc_meta_format">%1$s • %2$d صفحة</string>
+    <string name="desk_btn_fill_sign">تعبئة وتوقيع</string>
+    <string name="desk_cd_export_pdf">تصدير PDF مدمج</string>
+    <string name="desk_cd_delete_doc">حذف المستند</string>
+    <string name="desk_delete_dialog_title">حذف المستند؟</string>
+    <string name="desk_delete_dialog_body">إزالة \"%1$s\" وجميع التعليقات من جهازك؟ لا يمكن التراجع عن هذا.</string>
+    <string name="desk_batch_complete_title">اكتملت الحزمة الدفعية</string>
+    <string name="desk_batch_complete_body">%1$s: تمت تعبئة %2$d حقلاً عبر %3$d ملفات PDF وختمها بـ SHA-256.</string>
+
+    <!-- Scanner Screen -->
+    <string name="scanner_title">ماسح النماذج الورقية</string>
+    <string name="scanner_subtitle">قص تلقائي وإزالة الظلال دون اتصال، أو الاختبار على منصة النماذج.</string>
+    <string name="scanner_tab_camera">الكاميرا والصور</string>
+    <string name="scanner_tab_demo_bench">منصة النماذج</string>
+    <string name="scanner_btn_gallery">المعرض</string>
+    <string name="scanner_btn_snap_clean">التقاط وتنظيف</string>
+    <string name="scanner_cd_flash_off">إيقاف الفلاش</string>
+    <string name="scanner_cd_flash_on">تشغيل الفلاش</string>
+    <string name="scanner_perm_title">ماسح ورق دون اتصال</string>
+    <string name="scanner_perm_body">امنح إذن الكاميرا لالتقاط الأوراق أو اختر صورة أو افتح منصة النماذج التجريبية الآن.</string>
+    <string name="scanner_btn_enable_camera">تفعيل الكاميرا</string>
+    <string name="scanner_btn_gallery_photo">صورة من المعرض</string>
+    <string name="scanner_btn_demo_bench">منصة التجربة</string>
+    <string name="scanner_default_title">نموذج ورقي ممسوح</string>
+    <string name="scanner_preview_title_format">معاينة نظيفة (%1$s)</string>
+    <string name="scanner_cd_preview">معاينة النموذج الورقي النظيف</string>
+    <string name="scanner_field_title">عنوان النموذج</string>
+    <string name="scanner_btn_retake">إعادة التقاط</string>
+    <string name="scanner_saving">جارٍ الحفظ…</string>
+    <string name="scanner_btn_fill_sign">تعبئة وتوقيع النموذج</string>
+    <string name="scanner_demo_badge_format">%1$s • %2$d صفحة</string>
+    <string name="error_decode_photo">تعذر فك ترميز صورة النموذج الملتقطة.</string>
+    <string name="error_camera_capture">فشل التقاط الكاميرا.</string>
+
+    <!-- Editor Screen -->
+    <string name="editor_cd_back">العودة إلى المكتب</string>
+    <string name="editor_page_subtitle_format">الصفحة %1$d / %2$d • انقر على الورقة للوضع</string>
+    <string name="editor_cd_prev_page">الصفحة السابقة</string>
+    <string name="editor_cd_next_page">الصفحة التالية</string>
+    <string name="editor_btn_autofill_pro">رؤية التعبئة</string>
+    <string name="editor_btn_autofill_free">تعبئة تلقائية (Pro)</string>
+    <string name="editor_btn_export_pdf">تصدير PDF</string>
+    <string name="editor_cd_form_page">صفحة النموذج %1$d</string>
+    <string name="editor_cd_deselect">إلغاء تحديد التعليق</string>
+    <string name="editor_annotation_removed">تمت إزالة التعليق</string>
+    <string name="editor_tool_pro_format">%1$s (Pro)</string>
+    <string name="editor_btn_draw_sig">رسم توقيع</string>
+    <string name="editor_zoom_format">%1$.1fx</string>
+    <string name="editor_annotation_cd_format">%1$s: %2$s</string>
+
+    <!-- Editor & Vault Dialogs / Components -->
+    <string name="dialog_edit_field_title">تعديل نص الحقل</string>
+    <string name="dialog_place_field_title">وضع نص النموذج</string>
+    <string name="dialog_field_value_label">قيمة الحقل</string>
+    <string name="dialog_delete_annotation_cd">حذف التعليق</string>
+    <string name="dialog_quick_insert_prefix_format">إدراج سريع من %1$s:</string>
+    <string name="quick_chip_profile_fallback">الملف</string>
+    <string name="quick_chip_name">الاسم</string>
+    <string name="quick_chip_email">البريد</string>
+    <string name="quick_chip_phone">الهاتف</string>
+    <string name="quick_chip_dob">الميلاد</string>
+    <string name="quick_chip_address">العنوان</string>
+    <string name="quick_chip_city_zip">المدينة/الرمز</string>
+    <string name="quick_chip_company">الشركة</string>
+    <string name="quick_chip_today">اليوم</string>
+    <string name="dialog_ink_label">الحبر:</string>
+    <string name="detected_sheet_title">نتائج اكتشاف الحقول</string>
+    <string name="detected_sheet_subtitle_format">%1$s • الملف: %2$s</string>
+    <string name="detected_sheet_engine_fallback">رؤية على الجهاز</string>
+    <string name="detected_sheet_apply_format">تعبئة %1$d حقول تلقائيًا</string>
+    <string name="detected_confidence_format">%1$d%%</string>
+    <string name="export_dialog_title">ملف PDF جاهز</string>
+    <string name="export_dialog_body_single_format">تم تصدير %1$s (%2$d صفحة) بنظافة ودون علامات مائية.</string>
+    <string name="export_dialog_body_plural_format">تم تصدير %1$s (%2$d صفحات) بنظافة ودون علامات مائية.</string>
+    <string name="export_dialog_btn_share">مشاركة PDF</string>
+    <string name="profile_dialog_new_title">ملف مشفر جديد</string>
+    <string name="profile_dialog_edit_title">تعديل الملف</string>
+    <string name="profile_dialog_btn_save">تشفير وحفظ</string>
+    <string name="profile_field_label">اسم الملف</string>
+    <string name="profile_field_full_name">الاسم القانوني الكامل</string>
+    <string name="profile_field_email">البريد الإلكتروني</string>
+    <string name="profile_field_phone">الهاتف</string>
+    <string name="profile_field_dob">تاريخ الميلاد</string>
+    <string name="profile_field_street">عنوان الشارع</string>
+    <string name="profile_field_city">المدينة</string>
+    <string name="profile_field_state">الولاية / المنطقة</string>
+    <string name="profile_field_zip">الرمز البريدي</string>
+    <string name="profile_field_company">الشركة / الجهة</string>
+    <string name="profile_field_job_title">المسمى الوظيفي</string>
+    <string name="profile_field_tax_id">الهوية / الرقم الضريبي</string>
+    <string name="stamp_dialog_title">ختم رسمي جديد</string>
+    <string name="stamp_default_title">نسخة معتمدة</string>
+    <string name="stamp_default_subtitle">موثّق دون اتصال</string>
+    <string name="stamp_fallback_title">موثّق</string>
+    <string name="stamp_fallback_subtitle">ختم إنك فورم</string>
+    <string name="stamp_field_title">عنوان الختم</string>
+    <string name="stamp_field_subtitle">العنوان الفرعي / رقم التسجيل</string>
+    <string name="stamp_btn_create">إنشاء الختم</string>
+
+    <!-- Folio Components & Pro Sheet -->
+    <string name="tier_badge_pro">PRO رؤية</string>
+    <string name="tier_badge_free">الخطة المجانية</string>
+    <string name="cd_signature_preview_format">معاينة توقيع %1$s</string>
+    <string name="cd_audit_verified">تم التحقق من SHA-256</string>
+    <string name="pro_vision_title">InkForm Pro رؤية</string>
+    <string name="free_plan_title">خطة InkForm المجانية</string>
+    <string name="pro_sheet_subtitle" formatted="false">اكتشاف الحقول بالذكاء الاصطناعي محليًا، حزم دفعية وأختام بيومترية 100% دون اتصال</string>
+    <string name="pro_highlight_vision_title">رؤية ذكية بنقرة للورق وملفات PDF</string>
+    <string name="pro_highlight_vision_desc">يكتشف الخطوط والمربعات وخانات الاختيار ويستنتج التسميات ويملؤها من ملفك.</string>
+    <string name="pro_highlight_batch_title">تعبئة تلقائية لحزم النماذج المتعددة</string>
+    <string name="pro_highlight_batch_desc">عبّئ واختم حزم الإيجار أو المدرسة أو التوظيف الكاملة في خطوة واحدة.</string>
+    <string name="pro_highlight_biometric_title">خزنة التوقيع والأختام بالبصمة</string>
+    <string name="pro_highlight_biometric_desc">احمِ أختام الشركة والتوقيعات بالقياسات الحيوية مع أختام تدقيق SHA-256.</string>
+    <string name="pro_toggle_active_title">معاينة Pro رؤية نشطة</string>
+    <string name="pro_toggle_try_title">جرّب InkForm Pro مجانًا</string>
+    <string name="pro_toggle_live_desc">خطتك Pro تفتح جميع ميزات الذكاء الاصطناعي على الجهاز.</string>
+    <string name="pro_toggle_preview_desc">استكشف رؤية الحقول والحزم الدفعية والأختام البيومترية الآن.</string>
+    <string name="pro_toggle_cd">تبديل معاينة InkForm Pro</string>
+    <string name="pro_btn_compare_plans">مقارنة الخطط</string>
+
+    <!-- Signature Pad Dialog -->
+    <string name="sig_default_initials_label">أحرفي الأولى</string>
+    <string name="sig_default_primary_label">التوقيع الرئيسي</string>
+    <string name="sig_fallback_label">توقيع</string>
+    <string name="sig_pad_field_label">التسمية</string>
+    <string name="sig_pad_title_initials">أحرف أولى بقلم الحبر</string>
+    <string name="sig_pad_title_signature">توقيع بقلم الحبر</string>
+    <string name="sig_pad_chip_signature">توقيع</string>
+    <string name="sig_pad_chip_initials">الأحرف الأولى</string>
+    <string name="sig_pad_cd">لوحة توقيع قلم الحبر</string>
+    <string name="sig_pad_hint">وقّع بسلاسة بالإصبع أو القلم</string>
+    <string name="sig_pad_nib_format">سن القلم %1$.1fpt</string>
+
+    <!-- Vault Screen -->
+    <string name="vault_title">خزنة الهوية والتوقيع</string>
+    <string name="vault_tab_profiles">ملفات الهوية</string>
+    <string name="vault_tab_signatures">التوقيعات والأختام</string>
+    <string name="vault_encryption_banner">تشفير AES-256-GCM على الجهاز • لا يغادر هاتفك أبدًا</string>
+    <string name="vault_empty_profiles_title">لا توجد ملفات هوية</string>
+    <string name="vault_empty_profiles_body">احفظ ملفًا مشفرًا شخصيًا أو للعمل أو للعائلة للتعبئة بنقرة واحدة.</string>
+    <string name="vault_empty_profiles_cta">إنشاء أول ملف</string>
+    <string name="vault_btn_add_profile">إضافة ملف هوية</string>
+    <string name="vault_cd_edit_profile">تعديل الملف</string>
+    <string name="vault_cd_delete_profile">حذف الملف</string>
+    <string name="vault_cd_active_profile">الملف النشط</string>
+    <string name="vault_decryption_error">مفتاح التشفير غير متاح على هذا الجهاز. انقر تعديل لإعادة إدخال التفاصيل.</string>
+    <string name="vault_locked_title">الخزنة البيومترية مقفلة</string>
+    <string name="vault_locked_body">تحقق من هويتك لاستعراض التوقيعات المحفوظة وأختام الشركة الرسمية.</string>
+    <string name="vault_btn_unlock">فتح خزنة التوقيعات</string>
+    <string name="vault_btn_new_signature">توقيع جديد</string>
+    <string name="vault_btn_new_initials">أحرف جديدة</string>
+    <string name="vault_empty_signatures_title">لا توجد توقيعات محفوظة</string>
+    <string name="vault_empty_signatures_body">ارسم توقيعًا سلسًا بقلم الحبر أو أحرفًا أولى لإعادة استخدامها دون اتصال.</string>
+    <string name="vault_empty_signatures_cta">رسم توقيع</string>
+    <string name="vault_empty_stamps_title">لا توجد أختام شركة</string>
+    <string name="vault_empty_stamps_body">أنشئ أختامًا موثقة أو معتمدة أو سرية لختم النماذج بسرعة.</string>
+    <string name="vault_btn_new_stamp">ختم جديد</string>
+    <string name="vault_btn_preview_pro">معاينة Pro</string>
+    <string name="vault_stamps_header_pro">أختام الشركة والتدقيق</string>
+    <string name="vault_stamps_header_free">أختام الشركة (Pro)</string>
+    <string name="vault_signature_initials_format">%1$s (أحرف أولى)</string>
+    <string name="vault_cd_delete_signature">حذف التوقيع</string>
+    <string name="vault_cd_delete_stamp">حذف الختم</string>
+    <string name="biometric_prompt_title">فتح خزنة التوقيعات والأختام</string>
+    <string name="biometric_prompt_subtitle">تحقق من هويتك للوصول إلى الأختام والتوقيعات المحفوظة</string>
+    <string name="biometric_error_unavailable">المصادقة البيومترية غير متاحة</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_subtitle">تفضيلات مكتب PDF الخاصة والتي تعمل دون اتصال أولاً</string>
+    <string name="settings_account_cloud_title">الحساب والمزامنة السحابية</string>
+    <string name="settings_account_offline_title">خزنة الجهاز دون اتصال</string>
+    <string name="settings_btn_export_device_backup">تصدير نسخة احتياطية محلية</string>
+    <string name="settings_btn_sign_in">تسجيل الدخول / إنشاء حساب</string>
+    <string name="settings_connecting">جارٍ الاتصال…</string>
+    <string name="settings_btn_delete_account">حذف الحساب</string>
+    <string name="settings_synced_format">تمت المزامنة %1$s</string>
+    <string name="settings_ready_to_sync">جاهز للمزامنة</string>
+    <string name="settings_btn_log_out">تسجيل الخروج</string>
+    <string name="settings_syncing">جارٍ المزامنة…</string>
+    <string name="settings_btn_sync_now">مزامنة الآن</string>
+    <string name="settings_sub_pro_desc">رؤية الحقول والحزم الدفعية والخزنة البيومترية مفعّلة</string>
+    <string name="settings_sub_free_desc">قم بالترقية لاكتشاف الحقول بالذكاء الاصطناعي وملفات غير محدودة</string>
+    <string name="settings_btn_manage_plan">إدارة الخطة</string>
+    <string name="settings_btn_view_plans">عرض الخطط ومقارنة الميزات</string>
+    <string name="settings_prefs_title">تفضيلات التطبيق</string>
+    <string name="settings_dynamic_color_title">ألوان Material You الديناميكية</string>
+    <string name="settings_dynamic_color_subtitle">مطابقة ألوان خلفية النظام على Android 12+</string>
+    <string name="settings_haptics_title">الاهتزاز اللمسي</string>
+    <string name="settings_haptics_subtitle">نقرات لمسية لطيفة عند تثبيت الأختام والعلامات</string>
+    <string name="settings_default_ink_label">حبر القلم الافتراضي</string>
+    <string name="settings_date_format_label">تنسيق ختم التاريخ</string>
+    <string name="settings_security_title">الأمان والتصدير</string>
+    <string name="settings_biometric_title">قفل خزنة التوقيع بالبصمة</string>
+    <string name="settings_biometric_subtitle">طلب البصمة أو قفل الجهاز قبل فتح الأختام المحفوظة</string>
+    <string name="settings_audit_title">ختم تدقيق SHA-256 عند التصدير</string>
+    <string name="settings_audit_subtitle">تضمين تذييل SHA-256 مقاوم للعبث في ملفات PDF (Pro)</string>
+    <string name="settings_active_vision_format">محرك الرؤية المحلي النشط: %1$s</string>
+    <string name="settings_data_privacy_title">البيانات والخصوصية</string>
+    <string name="settings_btn_export_backup">تصدير نسخة احتياطية</string>
+    <string name="settings_export_backup_subtitle">حفظ نسخة محمولة من الملفات والتوقيعات والبيانات الوصفية</string>
+    <string name="settings_clear_cache_title">مسح الذاكرة المؤقتة</string>
+    <string name="settings_clear_cache_subtitle">حذف معاينات المسح المؤقتة دون المساس بالنماذج المحفوظة</string>
+    <string name="settings_privacy_subtitle">التخزين المحلي وخزنة AES-256 وقواعد المزامنة الاختيارية</string>
+    <string name="settings_terms_subtitle">إرشادات الاستخدام وضمانات الملكية</string>
+    <string name="settings_about_title">حول التطبيق</string>
+    <string name="settings_rate_title">تقييم إنك فورم</string>
+    <string name="settings_rate_subtitle">ادعم البرمجيات المستقلة العاملة دون اتصال</string>
+    <string name="settings_share_title">مشاركة إنك فورم</string>
+    <string name="settings_share_subtitle">أوصِ به للزملاء أو العائلة</string>
+    <string name="settings_feedback_title">إرسال ملاحظات</string>
+    <string name="settings_feedback_subtitle">الإبلاغ عن مشكلة في التنسيق أو طلب ميزة</string>
+    <string name="settings_version_licenses_format">الإصدار %1$s • التراخيص مفتوحة المصدر</string>
+    <string name="settings_licenses_subtitle">عرض الإقرارات وتراخيص الطرف الثالث</string>
+    <string name="settings_dev_title">خيارات المطور والمعاينة</string>
+    <string name="settings_dev_subtitle">مبدّل مستوى الجودة وتشخيص البناء</string>
+    <string name="settings_dev_preview_title">معاينة مستوى Pro</string>
+    <string name="settings_dev_preview_subtitle">التبديل بين ميزات المجاني وPro للتحقق</string>
+    <string name="settings_plan_mode_pro">رؤية Pro</string>
+    <string name="settings_plan_mode_free">مجاني قياسي</string>
+    <string name="settings_plan_mode_format">وضع الخطة الحالي: %1$s</string>
+    <string name="status_thanks_support">شكرًا لدعمك إنك فورم PDF!</string>
+    <string name="share_app_text_format">جرّب إنك فورم PDF — عبّئ ووقّع وامسح الأوراق 100%% دون اتصال وبلا علامات مائية: %1$s</string>
+    <string name="share_app_chooser">مشاركة إنك فورم PDF</string>
+    <string name="error_no_share_target">لم يتم العثور على تطبيق مشاركة على هذا الجهاز.</string>
+    <string name="feedback_subject_format">ملاحظات إنك فورم PDF (v%1$s)</string>
+    <string name="feedback_fallback_format">أرسل ملاحظاتك في أي وقت إلى %1$s</string>
+
+    <!-- Settings Action & Legal Dialogs -->
+    <string name="dialog_logout_title">تسجيل الخروج من المزامنة السحابية؟</string>
+    <string name="dialog_logout_body">تبقى ملفات PDF والتوقيعات وملفات الهوية المشفرة بأمان على هذا الجهاز. ستتوقف المزامنة السحابية حتى تسجل الدخول مجددًا.</string>
+    <string name="dialog_clear_cache_title">مسح الذاكرة المؤقتة؟</string>
+    <string name="dialog_clear_cache_body">يزيل معاينات المسح المؤقتة للكاميرا. لا يمس النماذج المحفوظة أو التوقيعات أو الملفات المشفرة أبدًا.</string>
+    <string name="dialog_clear_cache_btn">مسح المؤقت</string>
+    <string name="dialog_delete_account_title">حذف الحساب السحابي؟</string>
+    <string name="dialog_delete_account_body">سيؤدي هذا إلى حذف حساب InkForm السحابي نهائيًا وإزالة جميع النسخ السحابية المتزامنة. ستظل ملفاتك المحلية على هذا الهاتف سليمة.</string>
+    <string name="dialog_delete_account_keep">الاحتفاظ بالحساب</string>
+    <string name="dialog_delete_final_title">تأكيد الحذف النهائي</string>
+    <string name="dialog_delete_final_body">هل أنت متأكد؟ لا يمكن استرداد النسخ الاحتياطية السحابية بعد حذفها.</string>
+    <string name="dialog_delete_final_btn">حذف الحساب نهائيًا</string>
+    <string name="dialog_reauth_title">تحقق من الهوية للحذف</string>
+    <string name="dialog_reauth_password_label">كلمة المرور الحالية</string>
+    <string name="dialog_reauth_btn_password">تحقق واحذف</string>
+    <string name="dialog_reauth_btn_google">التحقق عبر Google</string>
+    <string name="cd_hide_password">إخفاء كلمة المرور</string>
+    <string name="cd_show_password">إظهار كلمة المرور</string>
+    <string name="dialog_backup_title">اكتمل النسخ الاحتياطي</string>
+    <string name="dialog_backup_destination_format">الوجهة: %1$s</string>
+    <string name="dialog_backup_completed_format">اكتمل: %1$s</string>
+    <string name="legal_privacy_title">سياسة الخصوصية</string>
+    <string name="legal_terms_title">شروط الخدمة</string>
+    <string name="legal_licenses_title">الإقرارات مفتوحة المصدر</string>
+    <string name="legal_licenses_short_title">التراخيص مفتوحة المصدر</string>
+    <string name="legal_privacy_body">سياسة خصوصية إنك فورم PDF\n\n1. الأولوية للجهاز\nتعمل التعبئة والتوقيع ومسح OCR وتصدير PDF محليًا على جهازك.\nلا يلزم اتصال بالإنترنت أو حساب.\n\n2. التشفير المحلي\nيتم تشفير ملفات الهوية على الجهاز باستخدام AES-256-GCM عبر Android Keystore.\nتبقى التوقيعات وملفات PDF في التخزين الخاص للتطبيق.\n\n3. المزامنة السحابية الاختيارية (نسخة Google Play)\nإذا اخترت تسجيل الدخول عبر Google أو البريد، تُحفظ النسخ المشفرة\nبشكل خاص تحت حسابك في قاعدة بيانات InkForm المعزولة.\nيمكنك التصدير أو الخروج أو حذف حسابك وبياناتك السحابية في أي وقت.\n\n4. لا إعلانات ولا تتبع\nلا يحتوي InkForm على أي حزم إعلانية ولا يبيع مستنداتك أو يشاركها أبدًا.</string>
+    <string name="legal_terms_body" formatted="false">شروط خدمة إنك فورم PDF\n\n1. الاستخدام الشخصي والمهني\nيساعدك InkForm على إعداد مستندات PDF والنماذج الممسوحة وتعبئتها وتوقيعها على جهازك.\nتحتفظ بملكية 100% لجميع المستندات والتوقيعات التي تنشئها.\n\n2. مسؤولية التحقق\nيرجى مراجعة ملفات PDF المُصدَّرة قبل التقديم القانوني أو المالي أو الرسمي.\nتؤكد تذييلات SHA-256 سلامة الملف بعد التصدير ولا تعد توثيقًا رسميًا\nما لم يقبلها الطرف المستلم.\n\n3. الاشتراكات والمصدر المفتوح\nأدوات التعبئة والتوقيع الأساسية مجانية. يمكن فتح ميزات Pro الاختيارية\nعبر خطط Google Play المدعومة أو معاينتها محليًا.</string>
+    <string name="legal_licenses_body">الإقرارات مفتوحة المصدر\n\n• InkForm PDF — رخصة Apache 2.0\n• Jetpack Compose, Material 3, Room, DataStore, CameraX &amp; Glance — رخصة Apache 2.0\n• Tesseract 5 (`tesseract4android`) &amp; `tessdata_fast` (نسخة FOSS) — رخصة Apache 2.0\n• الخطوط: Newsreader, Plus Jakarta Sans &amp; JetBrains Mono — رخصة SIL Open Font 1.1</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_cd_back">العودة إلى الإعدادات</string>
+    <string name="auth_overline">مزامنة سحابية اختيارية</string>
+    <string name="auth_title">حساب InkForm</string>
+    <string name="auth_hero_create">إنشاء مكتب المزامنة</string>
+    <string name="auth_hero_signin">مزامنة مكتبك</string>
+    <string name="auth_hero_subtitle">انسخ الملفات والتوقيعات احتياطيًا بخصوصية بين أجهزتك.</string>
+    <string name="auth_offline_note">التحرير والمسح والتوقيع تعمل دائمًا دون اتصال بالإنترنت.</string>
+    <string name="auth_btn_google">المتابعة باستخدام Google</string>
+    <string name="auth_or_email">أو بالبريد الإلكتروني</string>
+    <string name="auth_tab_sign_in">تسجيل الدخول</string>
+    <string name="auth_tab_create_account">إنشاء حساب</string>
+    <string name="auth_field_name_optional">اسمك (اختياري)</string>
+    <string name="auth_field_email">عنوان البريد الإلكتروني</string>
+    <string name="auth_field_password_create">إنشاء كلمة مرور (8+ أحرف)</string>
+    <string name="auth_field_password">كلمة المرور</string>
+    <string name="auth_btn_forgot_password">نسيت كلمة المرور؟</string>
+    <string name="auth_btn_sign_in_email">الدخول بالبريد الإلكتروني</string>
+    <string name="auth_btn_continue_offline">المتابعة دون حساب (وضع عدم الاتصال)</string>
+    <string name="auth_reset_title">إعادة تعيين كلمة المرور</string>
+    <string name="auth_reset_body">أدخل بريد حسابك وسنرسل لك رابط إعادة تعيين كلمة المرور.</string>
+    <string name="auth_reset_btn_send">إرسال الرابط</string>
+    <string name="auth_err_invalid_email">يرجى إدخال عنوان بريد إلكتروني صالح.</string>
+    <string name="auth_err_password_8">يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.</string>
+    <string name="auth_err_password_6">يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_title">خطط InkForm</string>
+    <string name="sub_header_pro">InkForm Pro رؤية نشط</string>
+    <string name="sub_desc_pro">تم فتح جميع ميزات رؤية الحقول المحلية والحزم الدفعية والأختام البيومترية وتصدير SHA-256.</string>
+    <string name="sub_desc_free_live">تعبئة PDF وتوقيع قلم الحبر والمسح مجانية للأبد. قم بالترقية لاكتشاف الحقول تلقائيًا والحزم الدفعية.</string>
+    <string name="sub_desc_free_preview">تعبئة وتوقيع PDF مجانية للأبد. جرّب كل ميزة في Pro رؤية أدناه دون التزام.</string>
+    <string name="sub_comparison_title">المجاني مقابل Pro رؤية</string>
+    <string name="sub_col_capability">الميزة</string>
+    <string name="sub_col_free">مجاني</string>
+    <string name="sub_col_pro">Pro</string>
+    <string name="sub_choose_plan">اختر خطة</string>
+    <string name="sub_cd_selected_plan">الخطة المحددة</string>
+    <string name="sub_btn_switch_free">العودة إلى المجاني القياسي</string>
+    <string name="sub_btn_enable_foss">تفعيل Pro رؤية (الإصدار المحلي)</string>
+    <string name="sub_btn_continue_format">المتابعة مع %1$s</string>
+    <string name="sub_btn_unlock_preview_format">فتح معاينة %1$s مجانًا</string>
+    <string name="sub_btn_manage_play">الإدارة في Play</string>
+    <string name="sub_play_manage_hint">افتح متجر Google Play -&gt; الدفعات والاشتراكات لإدارة الخطط.</string>
+
+    <!-- Subscription Plans & Comparison Rows -->
+    <string name="plan_monthly_title">شهري</string>
+    <string name="plan_monthly_price">$3.99 / شهر</string>
+    <string name="plan_monthly_subtitle">وصول شهري مرن</string>
+    <string name="plan_yearly_title">سنوي</string>
+    <string name="plan_yearly_price">$24.99 / سنة</string>
+    <string name="plan_yearly_subtitle">أفضل قيمة للأعمال الورقية اليومية</string>
+    <string name="plan_yearly_badge" formatted="false">وفّر 48%</string>
+    <string name="plan_lifetime_title">مدى الحياة</string>
+    <string name="plan_lifetime_price">$49.99 مرة واحدة</string>
+    <string name="plan_lifetime_subtitle">ادفع مرة واحتفظ بـ Pro دون اتصال للأبد</string>
+    <string name="plan_lifetime_badge">مرة واحدة</string>
+
+    <string name="comp_included">مشمول</string>
+    <string name="comp_dash">—</string>
+    <string name="comp_studio">استوديو PDF والورق بالنقر</string>
+    <string name="comp_sig_pad">لوحة توقيع قلم الحبر</string>
+    <string name="comp_sig_wells">3 أحبار</string>
+    <string name="comp_scanner">ماسح ورق CameraX</string>
+    <string name="comp_watermarks">بلا علامات مائية أو حدود</string>
+    <string name="comp_profiles">ملفات مشفرة AES-256</string>
+    <string name="comp_profiles_free">ملف واحد</string>
+    <string name="comp_profiles_pro">غير محدودة</string>
+    <string name="comp_vision">اكتشاف الحقول بالرؤية التلقائية</string>
+    <string name="comp_vision_free">نماذج تجريبية</string>
+    <string name="comp_vision_pro">أي PDF أو مسح</string>
+    <string name="comp_batch">تعبئة دفعية لحزم النماذج</string>
+    <string name="comp_biometric">خزنة بيومترية وأختام وSHA-256</string>
+</resources>

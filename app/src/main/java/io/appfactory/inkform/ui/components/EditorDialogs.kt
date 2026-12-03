@@ -50,9 +50,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.inkform.R
 import io.appfactory.inkform.domain.model.CompanyStamp
 import io.appfactory.inkform.domain.model.DetectedFormField
 import io.appfactory.inkform.domain.model.IdentityProfile
@@ -83,7 +85,14 @@ fun TextPlacementDialog(
         onDismissRequest = onDismiss,
         title = {
             Text(
-                text = if (placement.existingAnnotation != null) "Edit Field Text" else "Place Form Text",
+                text =
+                stringResource(
+                    if (placement.existingAnnotation != null) {
+                        R.string.dialog_edit_field_title
+                    } else {
+                        R.string.dialog_place_field_title
+                    },
+                ),
                 style = MaterialTheme.typography.headlineSmall,
             )
         },
@@ -95,7 +104,7 @@ fun TextPlacementDialog(
                 OutlinedTextField(
                     value = text,
                     onValueChange = { if (it.length <= 240) text = it },
-                    label = { Text("Field value") },
+                    label = { Text(stringResource(R.string.dialog_field_value_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -114,17 +123,17 @@ fun TextPlacementDialog(
                     IconButton(onClick = { onDeleteExisting(existing.id) }) {
                         Icon(
                             imageVector = Icons.Outlined.DeleteOutline,
-                            contentDescription = "Delete annotation",
+                            contentDescription = stringResource(R.string.dialog_delete_annotation_cd),
                             tint = MaterialTheme.colorScheme.error,
                         )
                     }
                 }
-                TextButton(onClick = onDismiss) { Text("Cancel") }
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
             }
         },
         confirmButton = {
             Button(onClick = { onCommit(text, inkHex) }, enabled = text.isNotBlank()) {
-                Text("Place")
+                Text(stringResource(R.string.action_place))
             }
         },
     )
@@ -139,8 +148,9 @@ private fun TextQuickInsertChips(
 ) {
     val quickChips = buildQuickProfileChips(activeProfile, todayFormatted)
     if (quickChips.isEmpty()) return
+    val profileLabel = activeProfile?.label ?: stringResource(R.string.quick_chip_profile_fallback)
     Text(
-        text = "1-Tap from ${activeProfile?.label ?: "Profile"}:",
+        text = stringResource(R.string.dialog_quick_insert_prefix_format, profileLabel),
         style = MaterialTheme.typography.labelMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -148,8 +158,8 @@ private fun TextQuickInsertChips(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        quickChips.forEach { (chipLabel, chipVal) ->
-            AssistChip(onClick = { onSelectChip(chipVal) }, label = { Text(chipLabel) })
+        quickChips.forEach { (chipLabelRes, chipVal) ->
+            AssistChip(onClick = { onSelectChip(chipVal) }, label = { Text(stringResource(chipLabelRes)) })
         }
     }
 }
@@ -157,21 +167,21 @@ private fun TextQuickInsertChips(
 private fun buildQuickProfileChips(
     profile: IdentityProfile?,
     todayFormatted: String,
-): List<Pair<String, String>> = buildList {
+): List<Pair<Int, String>> = buildList {
     if (profile != null) {
-        if (profile.fullName.isNotBlank()) add("Name" to profile.fullName)
-        if (profile.email.isNotBlank()) add("Email" to profile.email)
-        if (profile.phone.isNotBlank()) add("Phone" to profile.phone)
-        if (profile.dateOfBirth.isNotBlank()) add("DOB" to profile.dateOfBirth)
-        if (profile.streetAddress.isNotBlank()) add("Address" to profile.streetAddress)
+        if (profile.fullName.isNotBlank()) add(R.string.quick_chip_name to profile.fullName)
+        if (profile.email.isNotBlank()) add(R.string.quick_chip_email to profile.email)
+        if (profile.phone.isNotBlank()) add(R.string.quick_chip_phone to profile.phone)
+        if (profile.dateOfBirth.isNotBlank()) add(R.string.quick_chip_dob to profile.dateOfBirth)
+        if (profile.streetAddress.isNotBlank()) add(R.string.quick_chip_address to profile.streetAddress)
         val cityLine =
             listOf(profile.city, profile.stateRegion, profile.postalCode)
                 .filter { it.isNotBlank() }
                 .joinToString(" ")
-        if (cityLine.isNotBlank()) add("City/ZIP" to cityLine)
-        if (profile.company.isNotBlank()) add("Company" to profile.company)
+        if (cityLine.isNotBlank()) add(R.string.quick_chip_city_zip to cityLine)
+        if (profile.company.isNotBlank()) add(R.string.quick_chip_company to profile.company)
     }
-    add("Today" to todayFormatted)
+    add(R.string.quick_chip_today to todayFormatted)
 }
 
 @Composable
@@ -183,7 +193,7 @@ private fun InkChoiceRow(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text("Ink:", style = MaterialTheme.typography.labelMedium)
+        Text(stringResource(R.string.dialog_ink_label), style = MaterialTheme.typography.labelMedium)
         listOf(
             InkColorPreset.PRUSSIAN_BLUE,
             InkColorPreset.ARCHIVAL_BLACK,
@@ -226,9 +236,10 @@ fun DetectedFieldsReviewSheet(
                 Icon(Icons.Outlined.AutoAwesome, contentDescription = null, tint = highContrastBrassInk())
                 Spacer(modifier = Modifier.width(8.dp))
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Auto-Field Vision Results", style = MaterialTheme.typography.headlineSmall)
+                    Text(stringResource(R.string.detected_sheet_title), style = MaterialTheme.typography.headlineSmall)
+                    val engineLabel = engineName ?: stringResource(R.string.detected_sheet_engine_fallback)
                     Text(
-                        text = "${engineName ?: "On-Device Vision"} • Profile: $profileLabel",
+                        text = stringResource(R.string.detected_sheet_subtitle_format, engineLabel, profileLabel),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -244,7 +255,9 @@ fun DetectedFieldsReviewSheet(
                 }
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text("Cancel") }
+                OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) {
+                    Text(stringResource(R.string.action_cancel))
+                }
                 Button(
                     onClick = {
                         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -253,7 +266,12 @@ fun DetectedFieldsReviewSheet(
                     enabled = fields.any { it.selectedForApply },
                     modifier = Modifier.weight(1.4f).testTag("apply_detected_fields_btn"),
                 ) {
-                    Text("Auto-Fill ${fields.count { it.selectedForApply }} Fields")
+                    Text(
+                        stringResource(
+                            R.string.detected_sheet_apply_format,
+                            fields.count { it.selectedForApply },
+                        ),
+                    )
                 }
             }
         }
@@ -296,7 +314,7 @@ private fun DetectedFieldReviewCard(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "${(field.confidence * 100).toInt()}%",
+                        text = stringResource(R.string.detected_confidence_format, (field.confidence * 100).toInt()),
                         style = MaterialTheme.typography.labelSmall,
                         color = highContrastBrassInk(),
                     )
@@ -305,7 +323,7 @@ private fun DetectedFieldReviewCard(
                     value = field.suggestedValue,
                     onValueChange = { if (it.length <= 240) onUpdateValue(field.id, it) },
                     singleLine = true,
-                    label = { Text(field.semanticKey.displayLabel) },
+                    label = { Text(stringResource(field.semanticKey.displayLabelRes)) },
                     modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
                 )
             }
@@ -319,15 +337,19 @@ fun ExportedPdfDialog(
     onShare: (ExportedPdfInfo) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val bodyRes =
+        if (info.pageCount == 1) {
+            R.string.export_dialog_body_single_format
+        } else {
+            R.string.export_dialog_body_plural_format
+        }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Flattened PDF Ready", style = MaterialTheme.typography.headlineSmall) },
+        title = { Text(stringResource(R.string.export_dialog_title), style = MaterialTheme.typography.headlineSmall) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    text =
-                    "${info.documentTitle} (${info.pageCount} page${if (info.pageCount == 1) "" else "s"}) " +
-                        "exported cleanly with zero watermarks.",
+                    text = stringResource(bodyRes, info.documentTitle, info.pageCount),
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 Text(
@@ -338,12 +360,12 @@ fun ExportedPdfDialog(
                 AuditHashBanner(sha256Hex = info.sha256Hex)
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Done") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_done)) } },
         confirmButton = {
             Button(onClick = { onShare(info) }) {
                 Icon(Icons.Outlined.Share, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("Share PDF")
+                Text(stringResource(R.string.export_dialog_btn_share))
             }
         },
     )
@@ -366,24 +388,28 @@ fun ProfileEditorDialog(
         )
     }
 
+    val defaultCategoryLabel = stringResource(draft.category.displayLabelRes)
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
             Text(
-                text = if (existing == null) "New Encrypted Profile" else "Edit Profile",
+                text =
+                stringResource(
+                    if (existing == null) R.string.profile_dialog_new_title else R.string.profile_dialog_edit_title,
+                ),
                 style = MaterialTheme.typography.headlineSmall,
             )
         },
         text = {
             ProfileEditorFields(draft = draft, onUpdate = { draft = it })
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
         confirmButton = {
             Button(
                 onClick = {
                     onSave(
                         draft.copy(
-                            label = draft.label.trim().ifBlank { draft.category.displayLabel },
+                            label = draft.label.trim().ifBlank { defaultCategoryLabel },
                             fullName = draft.fullName.trim(),
                             email = draft.email.trim(),
                             phone = draft.phone.trim(),
@@ -403,7 +429,7 @@ fun ProfileEditorDialog(
                 },
                 enabled = draft.fullName.isNotBlank() || draft.label.isNotBlank(),
             ) {
-                Text("Encrypt & Save")
+                Text(stringResource(R.string.profile_dialog_btn_save))
             }
         },
     )
@@ -447,44 +473,44 @@ private fun ProfileEditorFields(
                 FilterChip(
                     selected = draft.category == cat,
                     onClick = { onUpdate(draft.copy(category = cat)) },
-                    label = { Text(cat.displayLabel) },
+                    label = { Text(stringResource(cat.displayLabelRes)) },
                 )
             }
         }
         OutlinedTextField(
             value = draft.label,
             onValueChange = { if (it.length <= 48) onUpdate(draft.copy(label = it)) },
-            label = { Text("Profile Name") },
+            label = { Text(stringResource(R.string.profile_field_label)) },
             singleLine = true,
         )
         OutlinedTextField(
             value = draft.fullName,
             onValueChange = { if (it.length <= 120) onUpdate(draft.copy(fullName = it)) },
-            label = { Text("Full Legal Name") },
+            label = { Text(stringResource(R.string.profile_field_full_name)) },
             singleLine = true,
         )
         OutlinedTextField(
             value = draft.email,
             onValueChange = { if (it.length <= 120) onUpdate(draft.copy(email = it)) },
-            label = { Text("Email") },
+            label = { Text(stringResource(R.string.profile_field_email)) },
             singleLine = true,
         )
         OutlinedTextField(
             value = draft.phone,
             onValueChange = { if (it.length <= 40) onUpdate(draft.copy(phone = it)) },
-            label = { Text("Phone") },
+            label = { Text(stringResource(R.string.profile_field_phone)) },
             singleLine = true,
         )
         OutlinedTextField(
             value = draft.dateOfBirth,
             onValueChange = { if (it.length <= 32) onUpdate(draft.copy(dateOfBirth = it)) },
-            label = { Text("Date of Birth") },
+            label = { Text(stringResource(R.string.profile_field_dob)) },
             singleLine = true,
         )
         OutlinedTextField(
             value = draft.streetAddress,
             onValueChange = { if (it.length <= 160) onUpdate(draft.copy(streetAddress = it)) },
-            label = { Text("Street Address") },
+            label = { Text(stringResource(R.string.profile_field_street)) },
             singleLine = true,
         )
         ProfileCityAndEmploymentFields(draft = draft, onUpdate = onUpdate)
@@ -499,7 +525,7 @@ private fun ProfileCityAndEmploymentFields(
     OutlinedTextField(
         value = draft.city,
         onValueChange = { if (it.length <= 80) onUpdate(draft.copy(city = it)) },
-        label = { Text("City") },
+        label = { Text(stringResource(R.string.profile_field_city)) },
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
     )
@@ -510,14 +536,14 @@ private fun ProfileCityAndEmploymentFields(
         OutlinedTextField(
             value = draft.stateRegion,
             onValueChange = { if (it.length <= 40) onUpdate(draft.copy(stateRegion = it)) },
-            label = { Text("State") },
+            label = { Text(stringResource(R.string.profile_field_state)) },
             singleLine = true,
             modifier = Modifier.weight(1f),
         )
         OutlinedTextField(
             value = draft.postalCode,
             onValueChange = { if (it.length <= 24) onUpdate(draft.copy(postalCode = it)) },
-            label = { Text("ZIP") },
+            label = { Text(stringResource(R.string.profile_field_zip)) },
             singleLine = true,
             modifier = Modifier.weight(1f),
         )
@@ -525,21 +551,21 @@ private fun ProfileCityAndEmploymentFields(
     OutlinedTextField(
         value = draft.company,
         onValueChange = { if (it.length <= 120) onUpdate(draft.copy(company = it)) },
-        label = { Text("Company / Org") },
+        label = { Text(stringResource(R.string.profile_field_company)) },
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
     )
     OutlinedTextField(
         value = draft.jobTitle,
         onValueChange = { if (it.length <= 100) onUpdate(draft.copy(jobTitle = it)) },
-        label = { Text("Job Title") },
+        label = { Text(stringResource(R.string.profile_field_job_title)) },
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
     )
     OutlinedTextField(
         value = draft.taxOrIdRef,
         onValueChange = { if (it.length <= 64) onUpdate(draft.copy(taxOrIdRef = it)) },
-        label = { Text("ID / Tax Ref") },
+        label = { Text(stringResource(R.string.profile_field_tax_id)) },
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
     )
@@ -550,70 +576,40 @@ fun StampEditorDialog(
     onDismiss: () -> Unit,
     onSave: (CompanyStamp) -> Unit,
 ) {
-    var title by rememberSaveable { mutableStateOf("CERTIFIED COPY") }
-    var subtitle by rememberSaveable { mutableStateOf("VERIFIED OFFLINE") }
+    val defaultTitle = stringResource(R.string.stamp_default_title)
+    val defaultSubtitle = stringResource(R.string.stamp_default_subtitle)
+    val fallbackTitle = stringResource(R.string.stamp_fallback_title)
+    val fallbackSubtitle = stringResource(R.string.stamp_fallback_subtitle)
+    var title by rememberSaveable { mutableStateOf(defaultTitle) }
+    var subtitle by rememberSaveable { mutableStateOf(defaultSubtitle) }
     var styleName by rememberSaveable { mutableStateOf(OfficialStampStyle.COMPANY_SEAL.name) }
     val style = runCatching { OfficialStampStyle.valueOf(styleName) }.getOrDefault(OfficialStampStyle.COMPANY_SEAL)
     var inkHex by rememberSaveable { mutableLongStateOf(InkColorPreset.BRASS_NIB.argbHex) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("New Official Stamp", style = MaterialTheme.typography.headlineSmall) },
+        title = { Text(stringResource(R.string.stamp_dialog_title), style = MaterialTheme.typography.headlineSmall) },
         text = {
-            Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                OutlinedTextField(
-                    value = title,
-                    onValueChange = { if (it.length <= 40) title = it },
-                    label = { Text("Stamp Title") },
-                    singleLine = true,
-                )
-                OutlinedTextField(
-                    value = subtitle,
-                    onValueChange = { if (it.length <= 60) subtitle = it },
-                    label = { Text("Subtitle / Reg #") },
-                    singleLine = true,
-                )
-                Row(
-                    modifier = Modifier.horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    OfficialStampStyle.entries.forEach { entry ->
-                        FilterChip(
-                            selected = style == entry,
-                            onClick = { styleName = entry.name },
-                            label = { Text(entry.displayName) },
-                        )
-                    }
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                    listOf(
-                        InkColorPreset.BRASS_NIB,
-                        InkColorPreset.PRUSSIAN_BLUE,
-                        InkColorPreset.VERDIGRIS,
-                        InkColorPreset.CRIMSON_SEAL,
-                    ).forEach { preset ->
-                        InkColorSwatchButton(
-                            preset = preset,
-                            selected = inkHex == preset.argbHex,
-                            onSelect = { inkHex = it },
-                            circleSize = 30.dp,
-                        )
-                    }
-                }
-            }
+            StampEditorFields(
+                title = title,
+                onTitleChange = { title = it },
+                subtitle = subtitle,
+                onSubtitleChange = { subtitle = it },
+                style = style,
+                onSelectStyle = { styleName = it.name },
+                inkHex = inkHex,
+                onSelectInk = { inkHex = it },
+            )
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
         confirmButton = {
             Button(
                 onClick = {
                     onSave(
                         CompanyStamp(
                             id = "stamp_${UUID.randomUUID()}",
-                            title = title.trim().ifBlank { "VERIFIED" },
-                            subtitle = subtitle.trim().ifBlank { "INKFORM SEAL" },
+                            title = title.trim().ifBlank { fallbackTitle },
+                            subtitle = subtitle.trim().ifBlank { fallbackSubtitle },
                             style = style,
                             inkColorHex = inkHex,
                             createdAtMs = System.currentTimeMillis(),
@@ -622,8 +618,65 @@ fun StampEditorDialog(
                 },
                 enabled = title.isNotBlank(),
             ) {
-                Text("Create Stamp")
+                Text(stringResource(R.string.stamp_btn_create))
             }
         },
     )
+}
+
+@Composable
+private fun StampEditorFields(
+    title: String,
+    onTitleChange: (String) -> Unit,
+    subtitle: String,
+    onSubtitleChange: (String) -> Unit,
+    style: OfficialStampStyle,
+    onSelectStyle: (OfficialStampStyle) -> Unit,
+    inkHex: Long,
+    onSelectInk: (Long) -> Unit,
+) {
+    Column(
+        modifier = Modifier.verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        OutlinedTextField(
+            value = title,
+            onValueChange = { if (it.length <= 40) onTitleChange(it) },
+            label = { Text(stringResource(R.string.stamp_field_title)) },
+            singleLine = true,
+        )
+        OutlinedTextField(
+            value = subtitle,
+            onValueChange = { if (it.length <= 60) onSubtitleChange(it) },
+            label = { Text(stringResource(R.string.stamp_field_subtitle)) },
+            singleLine = true,
+        )
+        Row(
+            modifier = Modifier.horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            OfficialStampStyle.entries.forEach { entry ->
+                FilterChip(
+                    selected = style == entry,
+                    onClick = { onSelectStyle(entry) },
+                    label = { Text(stringResource(entry.displayNameRes)) },
+                )
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+            listOf(
+                InkColorPreset.BRASS_NIB,
+                InkColorPreset.PRUSSIAN_BLUE,
+                InkColorPreset.VERDIGRIS,
+                InkColorPreset.CRIMSON_SEAL,
+            ).forEach { preset ->
+                InkColorSwatchButton(
+                    preset = preset,
+                    selected = inkHex == preset.argbHex,
+                    onSelect = onSelectInk,
+                    circleSize = 30.dp,
+                )
+            }
+        }
+    }
 }

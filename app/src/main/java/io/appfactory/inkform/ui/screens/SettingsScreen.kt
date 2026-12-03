@@ -66,11 +66,13 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.inkform.BuildConfig
+import io.appfactory.inkform.R
 import io.appfactory.inkform.data.prefs.DateFormatPreset
 import io.appfactory.inkform.data.prefs.ThemeMode
 import io.appfactory.inkform.domain.model.InkColorPreset
@@ -104,6 +106,7 @@ fun SettingsScreen(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    var showLanguageDialog by rememberSaveable { mutableStateOf(false) }
 
     LazyColumn(
         modifier = modifier.fillMaxSize().testTag("settings_list"),
@@ -111,9 +114,9 @@ fun SettingsScreen(
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         item {
-            Text("Settings", style = MaterialTheme.typography.headlineMedium)
+            Text(stringResource(R.string.nav_settings), style = MaterialTheme.typography.headlineMedium)
             Text(
-                text = "Private, offline-first PDF desk preferences",
+                text = stringResource(R.string.settings_subtitle),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -132,6 +135,9 @@ fun SettingsScreen(
                 tier = settingsState.tier,
                 onOpenSubscription = onOpenSubscriptionScreen,
             )
+        }
+        item {
+            LanguageSectionCard(onOpenLanguagePicker = { showLanguageDialog = true })
         }
         item {
             AppPreferencesCard(
@@ -170,6 +176,9 @@ fun SettingsScreen(
         }
         item { Spacer(modifier = Modifier.height(16.dp)) }
     }
+    if (showLanguageDialog) {
+        LanguagePickerDialog(onDismiss = { showLanguageDialog = false })
+    }
 }
 
 @Composable
@@ -197,7 +206,14 @@ private fun AccountAndSyncSection(
                 Spacer(modifier = Modifier.width(8.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = if (caps.supportsCloudAuth) "Account & Cloud Sync" else "Offline Device Vault",
+                        text =
+                        stringResource(
+                            if (caps.supportsCloudAuth) {
+                                R.string.settings_account_cloud_title
+                            } else {
+                                R.string.settings_account_offline_title
+                            },
+                        ),
                         style = MaterialTheme.typography.titleMedium,
                     )
                     Text(
@@ -221,7 +237,11 @@ private fun AccountAndSyncSection(
                 ) {
                     Icon(Icons.Outlined.CloudUpload, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Export Device Backup", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        stringResource(R.string.settings_btn_export_device_backup),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             } else {
                 CloudAccountCardContent(
@@ -259,7 +279,11 @@ private fun CloudAccountCardContent(
                 onClick = onOpenAuthScreen,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("settings_open_auth_btn"),
             ) {
-                Text("Sign In / Create Account", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    stringResource(R.string.settings_btn_sign_in),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
         AccountState.SigningIn -> {
@@ -268,7 +292,7 @@ private fun CloudAccountCardContent(
                 enabled = false,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
             ) {
-                Text("Connecting…")
+                Text(stringResource(R.string.settings_connecting))
             }
         }
         is AccountState.SignedIn -> {
@@ -309,7 +333,7 @@ private fun SignedInAccountPanel(
         )
         Spacer(modifier = Modifier.width(6.dp))
         Text(
-            text = "Delete Account",
+            text = stringResource(R.string.settings_btn_delete_account),
             color = MaterialTheme.colorScheme.error,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -370,8 +394,8 @@ private fun SignedInProfileBanner(account: AccountState.SignedIn) {
                                 .ofEpochMilli(ts)
                                 .atZone(ZoneId.systemDefault())
                                 .format(DateTimeFormatter.ofPattern("MMM d, HH:mm"))
-                        "Synced $fmt"
-                    } ?: "Ready to sync"
+                        stringResource(R.string.settings_synced_format, fmt)
+                    } ?: stringResource(R.string.settings_ready_to_sync)
                 Text(
                     text = account.lastBackupSummary?.let { "$syncTimeLabel • $it" } ?: syncTimeLabel,
                     style = MaterialTheme.typography.labelSmall,
@@ -398,7 +422,7 @@ private fun SignedInActionRow(
             onClick = onRequestLogout,
             modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("settings_logout_btn"),
         ) {
-            Text("Log Out", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.settings_btn_log_out), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         Button(
             onClick = onExportBackup,
@@ -415,7 +439,11 @@ private fun SignedInActionRow(
                 Icon(Icons.Outlined.CloudUpload, contentDescription = null, modifier = Modifier.size(16.dp))
             }
             Spacer(modifier = Modifier.width(6.dp))
-            Text(if (isSyncing) "Syncing…" else "Sync Now", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                stringResource(if (isSyncing) R.string.settings_syncing else R.string.settings_btn_sync_now),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }
@@ -447,17 +475,15 @@ private fun SubscriptionSummaryCard(
                 Spacer(modifier = Modifier.width(10.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = if (isPro) "InkForm Pro Vision" else "InkForm Free Plan",
+                        text = stringResource(if (isPro) R.string.pro_vision_title else R.string.free_plan_title),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onTertiaryContainer,
                     )
                     Text(
                         text =
-                        if (isPro) {
-                            "Auto-Field Vision, Batch Packets & Biometric Vault unlocked"
-                        } else {
-                            "Upgrade for AI field detection, unlimited profiles & audit seals"
-                        },
+                        stringResource(
+                            if (isPro) R.string.settings_sub_pro_desc else R.string.settings_sub_free_desc,
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.85f),
                     )
@@ -468,7 +494,10 @@ private fun SubscriptionSummaryCard(
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("settings_open_subscription_btn"),
             ) {
                 Text(
-                    text = if (isPro) "Manage Plan" else "View Plans & Compare Features",
+                    text =
+                    stringResource(
+                        if (isPro) R.string.settings_btn_manage_plan else R.string.settings_btn_view_plans,
+                    ),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -491,7 +520,7 @@ private fun AppPreferencesCard(
             modifier = Modifier.fillMaxWidth().padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("App Preferences", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_prefs_title), style = MaterialTheme.typography.titleMedium)
             Row(
                 modifier = Modifier.horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -500,28 +529,34 @@ private fun AppPreferencesCard(
                     FilterChip(
                         selected = settingsState.themeMode == mode,
                         onClick = { onPreferenceAction(SettingsPreferenceAction.SetThemeMode(mode)) },
-                        label = { Text(mode.displayLabel, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        label = {
+                            Text(
+                                stringResource(mode.displayLabelRes),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
                     )
                 }
             }
             PreferenceSwitchRow(
-                title = "Material You Dynamic Palette",
-                subtitle = "Match system wallpaper palette on Android 12+",
+                title = stringResource(R.string.settings_dynamic_color_title),
+                subtitle = stringResource(R.string.settings_dynamic_color_subtitle),
                 checked = settingsState.settings.useDynamicColor,
                 onCheckedChange = { onPreferenceAction(SettingsPreferenceAction.SetDynamicColor(it)) },
             )
             PreferenceSwitchRow(
-                title = "Tactile Haptics",
-                subtitle = "Subtle haptic clicks when snapping stamps and marks",
+                title = stringResource(R.string.settings_haptics_title),
+                subtitle = stringResource(R.string.settings_haptics_subtitle),
                 checked = settingsState.settings.hapticsEnabled,
                 onCheckedChange = { onPreferenceAction(SettingsPreferenceAction.SetHapticsEnabled(it)) },
             )
-            Text("Default Fountain Ink", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.settings_default_ink_label), style = MaterialTheme.typography.labelLarge)
             DefaultInkSelectorRow(
                 selectedHex = settingsState.settings.defaultInkColorHex,
                 onSelect = { onPreferenceAction(SettingsPreferenceAction.SetDefaultInkColor(it)) },
             )
-            Text("Date Stamp Format", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.settings_date_format_label), style = MaterialTheme.typography.labelLarge)
             Row(
                 modifier = Modifier.horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -530,7 +565,13 @@ private fun AppPreferencesCard(
                     FilterChip(
                         selected = settingsState.dateFormatPreset == preset,
                         onClick = { onPreferenceAction(SettingsPreferenceAction.SetDateFormat(preset)) },
-                        label = { Text(preset.sampleLabel, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        label = {
+                            Text(
+                                stringResource(preset.sampleLabelRes),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
                     )
                 }
             }
@@ -553,22 +594,22 @@ private fun SecurityAndExportCard(
             modifier = Modifier.fillMaxWidth().padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("Security & Export", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_security_title), style = MaterialTheme.typography.titleMedium)
             PreferenceSwitchRow(
-                title = "Biometric Signature Vault Lock",
-                subtitle = "Require fingerprint or device lock before opening saved seals",
+                title = stringResource(R.string.settings_biometric_title),
+                subtitle = stringResource(R.string.settings_biometric_subtitle),
                 checked = settingsState.settings.biometricVaultLockEnabled,
                 onCheckedChange = { onPreferenceAction(SettingsPreferenceAction.SetBiometricVaultLock(it)) },
                 switchModifier = Modifier.testTag("biometric_vault_lock_switch"),
             )
             PreferenceSwitchRow(
-                title = "SHA-256 Audit Seal on Export",
-                subtitle = "Embed tamper-evident SHA-256 footer on flattened PDFs (Pro)",
+                title = stringResource(R.string.settings_audit_title),
+                subtitle = stringResource(R.string.settings_audit_subtitle),
                 checked = settingsState.settings.embedAuditChecksumOnExport,
                 onCheckedChange = { onPreferenceAction(SettingsPreferenceAction.SetAuditChecksum(it)) },
             )
             Text(
-                text = "Active On-Device Vision: $ocrEngineDisplayName",
+                text = stringResource(R.string.settings_active_vision_format, ocrEngineDisplayName),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -590,34 +631,41 @@ private fun DataAndPrivacyCard(
     ) {
         Column(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
             Text(
-                text = "Data & Privacy",
+                text = stringResource(R.string.settings_data_privacy_title),
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             )
             SettingsRowItem(
                 icon = Icons.Outlined.CloudUpload,
-                title = if (supportsCloudBackup) "Export Backup Snapshot" else "Export Device Backup",
-                subtitle = "Save portable backup of profiles, signatures & desk metadata",
+                title =
+                stringResource(
+                    if (supportsCloudBackup) {
+                        R.string.settings_btn_export_backup
+                    } else {
+                        R.string.settings_btn_export_device_backup
+                    },
+                ),
+                subtitle = stringResource(R.string.settings_export_backup_subtitle),
                 onClick = onExportBackup,
             )
             SettingsRowItem(
                 icon = Icons.Outlined.DeleteSweep,
-                title = "Clear Temporary Cache",
-                subtitle = "Delete temporary scan previews without removing saved forms",
+                title = stringResource(R.string.settings_clear_cache_title),
+                subtitle = stringResource(R.string.settings_clear_cache_subtitle),
                 onClick = onRequestClearCache,
                 modifier = Modifier.testTag("settings_clear_cache_row"),
             )
             SettingsRowItem(
                 icon = Icons.Outlined.PrivacyTip,
-                title = "Privacy Policy",
-                subtitle = "On-device storage, AES-256 vault & optional sync rules",
+                title = stringResource(R.string.legal_privacy_title),
+                subtitle = stringResource(R.string.settings_privacy_subtitle),
                 onClick = { onOpenLegal(SettingsLegalDocument.PRIVACY_POLICY) },
                 modifier = Modifier.testTag("settings_privacy_row"),
             )
             SettingsRowItem(
                 icon = Icons.Outlined.Gavel,
-                title = "Terms of Service",
-                subtitle = "Usage guidelines and ownership guarantees",
+                title = stringResource(R.string.legal_terms_title),
+                subtitle = stringResource(R.string.settings_terms_subtitle),
                 onClick = { onOpenLegal(SettingsLegalDocument.TERMS_OF_SERVICE) },
                 modifier = Modifier.testTag("settings_terms_row"),
             )
@@ -639,32 +687,32 @@ private fun AboutAndGrowthCard(
     ) {
         Column(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
             Text(
-                text = "About & Growth",
+                text = stringResource(R.string.settings_about_title),
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             )
             SettingsRowItem(
                 icon = Icons.Outlined.StarOutline,
-                title = "Rate InkForm",
-                subtitle = "Support independent offline-first software",
+                title = stringResource(R.string.settings_rate_title),
+                subtitle = stringResource(R.string.settings_rate_subtitle),
                 onClick = onRateApp,
             )
             SettingsRowItem(
                 icon = Icons.Outlined.Share,
-                title = "Share InkForm",
-                subtitle = "Recommend to colleagues or family",
+                title = stringResource(R.string.settings_share_title),
+                subtitle = stringResource(R.string.settings_share_subtitle),
                 onClick = onShareApp,
             )
             SettingsRowItem(
                 icon = Icons.Outlined.Feedback,
-                title = "Send Feedback",
-                subtitle = "Report a form layout issue or request a feature",
+                title = stringResource(R.string.settings_feedback_title),
+                subtitle = stringResource(R.string.settings_feedback_subtitle),
                 onClick = onSendFeedback,
             )
             SettingsRowItem(
                 icon = Icons.Outlined.Info,
-                title = "Version ${BuildConfig.VERSION_NAME} • Open-Source Licenses",
-                subtitle = "View third-party attributions and licenses",
+                title = stringResource(R.string.settings_version_licenses_format, BuildConfig.VERSION_NAME),
+                subtitle = stringResource(R.string.settings_licenses_subtitle),
                 onClick = onOpenLicenses,
             )
         }
@@ -703,16 +751,16 @@ private fun DeveloperPreviewSection(
                 )
                 Spacer(modifier = Modifier.width(10.dp))
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Developer & Preview Options", style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.settings_dev_title), style = MaterialTheme.typography.titleSmall)
                     Text(
-                        text = "QA tier switcher & build diagnostics",
+                        text = stringResource(R.string.settings_dev_subtitle),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
                 Icon(
                     imageVector = if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
-                    contentDescription = if (expanded) "Collapse" else "Expand",
+                    contentDescription = stringResource(if (expanded) R.string.cd_collapse else R.string.cd_expand),
                 )
             }
             AnimatedVisibility(visible = expanded) {
@@ -722,14 +770,18 @@ private fun DeveloperPreviewSection(
                 ) {
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     PreferenceSwitchRow(
-                        title = "Preview Pro Tier",
-                        subtitle = "Switch between Free and Pro capabilities for verification",
+                        title = stringResource(R.string.settings_dev_preview_title),
+                        subtitle = stringResource(R.string.settings_dev_preview_subtitle),
                         checked = isPro,
                         onCheckedChange = onToggleProPreview,
                         switchModifier = Modifier.testTag("pro_preview_switch"),
                     )
+                    val modeLabel =
+                        stringResource(
+                            if (isPro) R.string.settings_plan_mode_pro else R.string.settings_plan_mode_free,
+                        )
                     Text(
-                        text = "Current Plan Mode: ${if (isPro) "Pro Vision" else "Standard Free"}",
+                        text = stringResource(R.string.settings_plan_mode_format, modeLabel),
                         style = TabularSpecTextStyle.copy(fontSize = MaterialTheme.typography.labelSmall.fontSize),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -861,7 +913,7 @@ private fun launchPlayListing(
     runCatching {
         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(targetUrl)))
     }.onFailure {
-        onReportStatus("Thank you for supporting InkForm PDF!")
+        onReportStatus(context.getString(R.string.status_thanks_support))
     }
 }
 
@@ -881,12 +933,12 @@ private fun shareInkFormApp(
                 type = "text/plain"
                 putExtra(
                     Intent.EXTRA_TEXT,
-                    "Try InkForm PDF — fill, sign, and scan paperwork 100% offline with zero watermarks: $shareUrl",
+                    context.getString(R.string.share_app_text_format, shareUrl),
                 )
             }
-        context.startActivity(Intent.createChooser(intent, "Share InkForm PDF"))
+        context.startActivity(Intent.createChooser(intent, context.getString(R.string.share_app_chooser)))
     }.onFailure {
-        onReportStatus("No share target found on this device.")
+        onReportStatus(context.getString(R.string.error_no_share_target))
     }
 }
 
@@ -894,14 +946,16 @@ private fun sendFeedbackEmail(
     context: Context,
     onReportStatus: (String) -> Unit,
 ) {
+    val email = "maanindersinghsidhu@gmail.com"
     runCatching {
         val intent =
             Intent(Intent.ACTION_SENDTO).apply {
-                data = Uri.parse("mailto:maanindersinghsidhu@gmail.com")
-                putExtra(Intent.EXTRA_SUBJECT, "InkForm PDF Feedback (v${BuildConfig.VERSION_NAME})")
+                data = Uri.parse("mailto:$email")
+                val subject = context.getString(R.string.feedback_subject_format, BuildConfig.VERSION_NAME)
+                putExtra(Intent.EXTRA_SUBJECT, subject)
             }
         context.startActivity(intent)
     }.onFailure {
-        onReportStatus("Send feedback anytime to maanindersinghsidhu@gmail.com")
+        onReportStatus(context.getString(R.string.feedback_fallback_format, email))
     }
 }

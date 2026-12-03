@@ -4,7 +4,9 @@ import android.app.Activity
 import android.content.Context
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.annotation.StringRes
 import androidx.fragment.app.FragmentActivity
+import io.appfactory.inkform.R
 import io.appfactory.inkform.data.prefs.DateFormatPreset
 import io.appfactory.inkform.data.prefs.InkFormSettings
 import io.appfactory.inkform.data.prefs.ThemeMode
@@ -37,6 +39,17 @@ enum class AppTab(
     SCANNER("Scan Form"),
     VAULT("Vault"),
     SETTINGS("Settings"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                DESK -> R.string.nav_desk
+                SCANNER -> R.string.nav_scanner
+                VAULT -> R.string.nav_vault
+                SETTINGS -> R.string.nav_settings
+            }
 }
 
 enum class EditorTool(
@@ -50,6 +63,20 @@ enum class EditorTool(
     SIGNATURE("Sign"),
     INITIALS("Initials"),
     STAMP("Stamp", requiresPro = true),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                TEXT -> R.string.tool_text
+                CHECKMARK -> R.string.tool_check
+                CROSS -> R.string.tool_cross
+                DATE -> R.string.tool_date
+                SIGNATURE -> R.string.tool_sign
+                INITIALS -> R.string.tool_initials
+                STAMP -> R.string.tool_stamp
+            }
 }
 
 data class PendingTextPlacement(
@@ -82,6 +109,16 @@ enum class SettingsLegalDocument(
     PRIVACY_POLICY("Privacy Policy"),
     TERMS_OF_SERVICE("Terms of Service"),
     OPEN_SOURCE_LICENSES("Open-Source Licenses"),
+    ;
+
+    @get:StringRes
+    val titleRes: Int
+        get() =
+            when (this) {
+                PRIVACY_POLICY -> R.string.legal_privacy_title
+                TERMS_OF_SERVICE -> R.string.legal_terms_title
+                OPEN_SOURCE_LICENSES -> R.string.legal_licenses_short_title
+            }
 }
 
 sealed interface DeleteAccountStage {

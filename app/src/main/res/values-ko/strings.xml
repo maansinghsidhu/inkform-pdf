@@ -1,0 +1,489 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">잉크폼</string>
+    <string name="widget_name">잉크폼 작업 데스크</string>
+    <string name="widget_description">종이 서식 스캐너를 실행하거나 최근 PDF를 이어서 작성합니다</string>
+    <string name="shortcut_snap_short">촬영 및 서명</string>
+    <string name="shortcut_snap_long">종이 서식 촬영 및 서명</string>
+    <string name="shortcut_sign_last_short">최근 PDF</string>
+    <string name="shortcut_sign_last_long">최근 PDF 서식 이어서 작성</string>
+    <string name="shortcut_profiles_short">프로필</string>
+    <string name="shortcut_profiles_long">신원 프로필 열기</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_desk">데스크</string>
+    <string name="nav_scanner">스캔</string>
+    <string name="nav_vault">보관함</string>
+    <string name="nav_settings">설정</string>
+
+    <!-- Common Actions -->
+    <string name="action_cancel">취소</string>
+    <string name="action_close">닫기</string>
+    <string name="action_delete">삭제</string>
+    <string name="action_done">완료</string>
+    <string name="action_edit">편집</string>
+    <string name="action_remove">제거</string>
+    <string name="action_undo">실행 취소</string>
+    <string name="action_dismiss">닫기</string>
+    <string name="action_clear">지우기</string>
+    <string name="action_save">저장</string>
+    <string name="action_continue">계속</string>
+    <string name="action_place">배치</string>
+    <string name="action_restore">복원</string>
+    <string name="label_default">기본값</string>
+    <string name="cd_collapse">접기</string>
+    <string name="cd_expand">펼치기</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">시스템 기본값</string>
+    <string name="settings_language_title">언어</string>
+    <string name="settings_language_change">변경</string>
+    <string name="settings_language_dialog_title">언어 선택</string>
+
+    <!-- Widget -->
+    <string name="widget_title">잉크폼 데스크</string>
+    <string name="widget_subtitle_empty">오프라인 PDF 작성 및 서명 • 워터마크 없음</string>
+    <string name="widget_subtitle_count_format">%1$d/%2$d 서명됨 • %3$s</string>
+    <string name="widget_btn_snap">서식 스캔</string>
+    <string name="widget_btn_sign_last">최근 PDF</string>
+
+    <!-- Domain: Ink Colors & Categories -->
+    <string name="ink_prussian_blue">프러시안 잉크</string>
+    <string name="ink_archival_black">아카이브 블랙</string>
+    <string name="ink_crimson_seal">크림슨 실</string>
+    <string name="ink_brass_nib">브래스 닙</string>
+    <string name="ink_verdigris">버디그리스 그린</string>
+
+    <string name="profile_cat_personal">개인</string>
+    <string name="profile_cat_business">비즈니스</string>
+    <string name="profile_cat_family">가족</string>
+
+    <string name="field_key_full_name">성명</string>
+    <string name="field_key_first_name">이름</string>
+    <string name="field_key_last_name">성</string>
+    <string name="field_key_email">이메일</string>
+    <string name="field_key_phone">전화번호</string>
+    <string name="field_key_dob">생년월일</string>
+    <string name="field_key_street_address">도로명 주소</string>
+    <string name="field_key_city">시/군/구</string>
+    <string name="field_key_state_region">시/도</string>
+    <string name="field_key_postal_code">우편번호</string>
+    <string name="field_key_city_state_zip">시/도, 구, 우편번호</string>
+    <string name="field_key_country">국가</string>
+    <string name="field_key_company">회사</string>
+    <string name="field_key_job_title">직책</string>
+    <string name="field_key_tax_id">사업자/신분 번호</string>
+    <string name="field_key_today_date">오늘 날짜</string>
+    <string name="field_key_signature">서명</string>
+    <string name="field_key_initials">이니셜</string>
+    <string name="field_key_check_yes">예 체크박스</string>
+    <string name="field_key_check_no">아니요 체크박스</string>
+    <string name="field_key_agree_check">동의 체크박스</string>
+
+    <string name="stamp_style_company_seal">회사 직인</string>
+    <string name="stamp_style_approved">승인 및 서명됨</string>
+    <string name="stamp_style_confidential">대외비</string>
+    <string name="stamp_style_audit">검증된 체크섬</string>
+
+    <string name="cleanup_vellum">벨럼 클린</string>
+    <string name="cleanup_high_contrast">고대비 흑백</string>
+    <string name="cleanup_original">원본</string>
+
+    <string name="source_type_pdf">PDF 문서</string>
+    <string name="source_type_camera">스캔한 종이</string>
+    <string name="source_type_demo">샘플 서식</string>
+
+    <string name="status_signed">서명 완료</string>
+    <string name="status_filled">작성됨</string>
+    <string name="status_draft">초안</string>
+
+    <string name="ann_type_text">텍스트 필드</string>
+    <string name="ann_type_checkmark">체크 표시</string>
+    <string name="ann_type_cross">X 표시</string>
+    <string name="ann_type_date">날짜 필드</string>
+    <string name="ann_type_signature">서명</string>
+    <string name="ann_type_initials">이니셜</string>
+    <string name="ann_type_stamp">회사 도장</string>
+
+    <!-- Preferences -->
+    <string name="theme_system">시스템</string>
+    <string name="theme_light">따뜻한 벨럼</string>
+    <string name="theme_dark">드래프팅 슬레이트</string>
+    <string name="date_sample_iso">2026-11-29</string>
+    <string name="date_sample_us">11/29/2026</string>
+    <string name="date_sample_editorial">2026년 11월 29일</string>
+
+    <!-- Demo Form Templates -->
+    <string name="demo_lease_title">주택 임대차 갱신 및 부속 합의서</string>
+    <string name="demo_lease_category">주거</string>
+    <string name="demo_lease_desc">임차인 정보, 고지 사항 및 이중 서명이 포함된 2페이지 갱신 서식입니다.</string>
+    <string name="demo_medical_title">청소년 스포츠 및 의료 동의서</string>
+    <string name="demo_medical_category">의료 및 청소년</string>
+    <string name="demo_medical_desc">비상 연락처, 보호자 동의 및 응급 의료 승인이 포함된 1페이지 서식입니다.</string>
+    <string name="demo_w9_title">계약자 W-9 및 계좌 이체 등록</string>
+    <string name="demo_w9_category">세무 및 금융</string>
+    <string name="demo_w9_desc">독립 계약자 세금 식별 및 인증을 위한 2페이지 서류 패키지입니다.</string>
+
+    <!-- Editor Tools -->
+    <string name="tool_text">텍스트</string>
+    <string name="tool_check">체크</string>
+    <string name="tool_cross">X표시</string>
+    <string name="tool_date">날짜</string>
+    <string name="tool_sign">서명</string>
+    <string name="tool_initials">이니셜</string>
+    <string name="tool_stamp">도장</string>
+
+    <!-- AppRoot & Share -->
+    <string name="error_create_profile_autofill">자동 채우기를 사용하려면 먼저 보관함에서 신원 프로필을 만드세요.</string>
+    <string name="error_create_profile_batch">일괄 채우기를 사용하려면 먼저 보관함에서 신원 프로필을 만드세요.</string>
+    <string name="error_exported_pdf_unavailable">내보낸 PDF 파일을 더 이상 사용할 수 없습니다.</string>
+    <string name="share_signed_pdf_chooser">서명된 PDF 공유</string>
+    <string name="error_no_pdf_viewer">기기에 PDF 뷰어 또는 공유 앱이 없습니다.</string>
+
+    <!-- Desk Screen -->
+    <string name="desk_tagline">오프라인 PDF 작성 및 서명 • 워터마크 없음</string>
+    <string name="desk_action_title">작업 데스크</string>
+    <string name="desk_btn_open_pdf">PDF 열기</string>
+    <string name="desk_btn_snap_paper">종이 촬영</string>
+    <string name="desk_batch_pro_title">3종 서식 패키지 일괄 자동 채우기</string>
+    <string name="desk_batch_free_title">Pro: 다중 서식 패키지 일괄 자동 채우기</string>
+    <string name="desk_batch_subtitle">모든 패키지 서식에 활성 프로필 + 서명 + SHA-256 봉인 적용</string>
+    <string name="desk_active_identity">활성 자동 채우기 신원</string>
+    <string name="desk_profile_chip_format">%1$s (%2$s)</string>
+    <string name="desk_demo_forms_title">대화형 데모 서식 (오프라인 가능)</string>
+    <string name="desk_demo_badge_format">%1$s • %2$dP</string>
+    <string name="desk_demo_tap_cta">눌러서 작성 및 서명</string>
+    <string name="desk_recent_title">최근 작업 데스크</string>
+    <string name="desk_empty_title">작업 데스크가 준비되었습니다</string>
+    <string name="desk_empty_body">PDF를 열거나 종이 서식을 촬영하거나 샘플 서식을 한 번의 탭으로 시작하세요.</string>
+    <string name="desk_empty_cta">샘플 임대 서식 체험</string>
+    <string name="desk_doc_meta_format">%1$s • %2$d페이지</string>
+    <string name="desk_btn_fill_sign">작성 및 서명</string>
+    <string name="desk_cd_export_pdf">평면화된 PDF 내보내기</string>
+    <string name="desk_cd_delete_doc">문서 삭제</string>
+    <string name="desk_delete_dialog_title">문서를 삭제할까요?</string>
+    <string name="desk_delete_dialog_body">\"%1$s\" 및 모든 주석을 기기에서 제거할까요? 되돌릴 수 없습니다.</string>
+    <string name="desk_batch_complete_title">일괄 패키지 완료</string>
+    <string name="desk_batch_complete_body">%1$s: %3$d개 PDF에 %2$d개 필드를 자동 채우고 SHA-256 봉인을 찍었습니다.</string>
+
+    <!-- Scanner Screen -->
+    <string name="scanner_title">종이 서식 스캐너</string>
+    <string name="scanner_subtitle">오프라인으로 자동 자르기 및 그림자 제거 또는 데모 벤치에서 테스트하세요.</string>
+    <string name="scanner_tab_camera">카메라 및 사진</string>
+    <string name="scanner_tab_demo_bench">데모 서식 벤치</string>
+    <string name="scanner_btn_gallery">갤러리</string>
+    <string name="scanner_btn_snap_clean">촬영 및 보정</string>
+    <string name="scanner_cd_flash_off">플래시 끄기</string>
+    <string name="scanner_cd_flash_on">플래시 켜기</string>
+    <string name="scanner_perm_title">오프라인 종이 스캐너</string>
+    <string name="scanner_perm_body">종이 문서를 촬영하려면 카메라 권한을 허용하거나 사진을 선택하거나 데모 서식 벤치를 여세요.</string>
+    <string name="scanner_btn_enable_camera">카메라 스캐너 활성화</string>
+    <string name="scanner_btn_gallery_photo">갤러리 사진</string>
+    <string name="scanner_btn_demo_bench">데모 벤치</string>
+    <string name="scanner_default_title">스캔한 종이 서식</string>
+    <string name="scanner_preview_title_format">그림자 제거 미리보기 (%1$s)</string>
+    <string name="scanner_cd_preview">보정된 서식 미리보기</string>
+    <string name="scanner_field_title">서식 제목</string>
+    <string name="scanner_btn_retake">다시 촬영</string>
+    <string name="scanner_saving">저장 중…</string>
+    <string name="scanner_btn_fill_sign">서식 작성 및 서명</string>
+    <string name="scanner_demo_badge_format">%1$s • %2$d 페이지</string>
+    <string name="error_decode_photo">촬영한 서식 사진을 디코딩할 수 없습니다.</string>
+    <string name="error_camera_capture">카메라 촬영에 실패했습니다.</string>
+
+    <!-- Editor Screen -->
+    <string name="editor_cd_back">데스크로 돌아가기</string>
+    <string name="editor_page_subtitle_format">%1$d / %2$d 페이지 • 탭하여 배치</string>
+    <string name="editor_cd_prev_page">이전 페이지</string>
+    <string name="editor_cd_next_page">다음 페이지</string>
+    <string name="editor_btn_autofill_pro">AI 자동 채우기</string>
+    <string name="editor_btn_autofill_free">자동 채우기 (Pro)</string>
+    <string name="editor_btn_export_pdf">PDF 내보내기</string>
+    <string name="editor_cd_form_page">서식 페이지 %1$d</string>
+    <string name="editor_cd_deselect">선택 해제</string>
+    <string name="editor_annotation_removed">주석이 제거되었습니다</string>
+    <string name="editor_tool_pro_format">%1$s (Pro)</string>
+    <string name="editor_btn_draw_sig">서명 그리기</string>
+    <string name="editor_zoom_format">%1$.1fx</string>
+    <string name="editor_annotation_cd_format">%1$s: %2$s</string>
+
+    <!-- Editor & Vault Dialogs / Components -->
+    <string name="dialog_edit_field_title">필드 텍스트 편집</string>
+    <string name="dialog_place_field_title">텍스트 배치</string>
+    <string name="dialog_field_value_label">필드 값</string>
+    <string name="dialog_delete_annotation_cd">주석 삭제</string>
+    <string name="dialog_quick_insert_prefix_format">%1$s에서 원탭 입력:</string>
+    <string name="quick_chip_profile_fallback">프로필</string>
+    <string name="quick_chip_name">이름</string>
+    <string name="quick_chip_email">이메일</string>
+    <string name="quick_chip_phone">전화</string>
+    <string name="quick_chip_dob">생년월일</string>
+    <string name="quick_chip_address">주소</string>
+    <string name="quick_chip_city_zip">시/우편번호</string>
+    <string name="quick_chip_company">회사</string>
+    <string name="quick_chip_today">오늘</string>
+    <string name="dialog_ink_label">잉크:</string>
+    <string name="detected_sheet_title">AI 필드 인식 결과</string>
+    <string name="detected_sheet_subtitle_format">%1$s • 프로필: %2$s</string>
+    <string name="detected_sheet_engine_fallback">온디바이스 비전</string>
+    <string name="detected_sheet_apply_format">%1$d개 필드 자동 채우기</string>
+    <string name="detected_confidence_format">%1$d%%</string>
+    <string name="export_dialog_title">완성된 PDF 준비 완료</string>
+    <string name="export_dialog_body_single_format">%1$s (%2$d페이지) 워터마크 없이 깔끔하게 내보냈습니다.</string>
+    <string name="export_dialog_body_plural_format">%1$s (%2$d페이지) 워터마크 없이 깔끔하게 내보냈습니다.</string>
+    <string name="export_dialog_btn_share">PDF 공유</string>
+    <string name="profile_dialog_new_title">새 암호화 프로필</string>
+    <string name="profile_dialog_edit_title">프로필 편집</string>
+    <string name="profile_dialog_btn_save">암호화 및 저장</string>
+    <string name="profile_field_label">프로필 이름</string>
+    <string name="profile_field_full_name">법적 성명</string>
+    <string name="profile_field_email">이메일</string>
+    <string name="profile_field_phone">전화번호</string>
+    <string name="profile_field_dob">생년월일</string>
+    <string name="profile_field_street">도로명 주소</string>
+    <string name="profile_field_city">시/군/구</string>
+    <string name="profile_field_state">시/도</string>
+    <string name="profile_field_zip">우편번호</string>
+    <string name="profile_field_company">회사 / 기관</string>
+    <string name="profile_field_job_title">직책</string>
+    <string name="profile_field_tax_id">신분 / 세무 번호</string>
+    <string name="stamp_dialog_title">새 공식 도장</string>
+    <string name="stamp_default_title">원본 대조필</string>
+    <string name="stamp_default_subtitle">오프라인 검증됨</string>
+    <string name="stamp_fallback_title">검증됨</string>
+    <string name="stamp_fallback_subtitle">INKFORM 직인</string>
+    <string name="stamp_field_title">도장 제목</string>
+    <string name="stamp_field_subtitle">부제목 / 등록번호</string>
+    <string name="stamp_btn_create">도장 만들기</string>
+
+    <!-- Folio Components & Pro Sheet -->
+    <string name="tier_badge_pro">PRO 비전</string>
+    <string name="tier_badge_free">무료 플랜</string>
+    <string name="cd_signature_preview_format">%1$s 서명 미리보기</string>
+    <string name="cd_audit_verified">SHA-256 감사 검증됨</string>
+    <string name="pro_vision_title">InkForm Pro 비전</string>
+    <string name="free_plan_title">InkForm 무료 플랜</string>
+    <string name="pro_sheet_subtitle" formatted="false">100% 온디바이스 AI 필드 감지, 일괄 패키지 및 생체 보안 봉인</string>
+    <string name="pro_highlight_vision_title">원탭 종이 및 평면 PDF AI 필드 비전</string>
+    <string name="pro_highlight_vision_desc">빈 밑줄, 상자, 체크박스를 감지하고 의미를 추론해 프로필로 자동 채웁니다.</string>
+    <string name="pro_highlight_batch_title">다중 서식 패키지 일괄 채우기</string>
+    <string name="pro_highlight_batch_desc">임대, 학교, 입사 PDF 패키지 전체를 한 번에 작성하고 날인하세요.</string>
+    <string name="pro_highlight_biometric_title">생체 잠금 서명 및 도장 보관함</string>
+    <string name="pro_highlight_biometric_desc">생체 인증과 SHA-256 PDF 감사 봉인으로 회사 직인과 서명을 보호합니다.</string>
+    <string name="pro_toggle_active_title">Pro 비전 미리보기 활성</string>
+    <string name="pro_toggle_try_title">InkForm Pro 무료 체험</string>
+    <string name="pro_toggle_live_desc">Pro 플랜으로 모든 온디바이스 AI 워크플로를 이용할 수 있습니다.</string>
+    <string name="pro_toggle_preview_desc">지금 바로 자동 필드 비전, 일괄 패키지, 생체 봉인을 체험하세요.</string>
+    <string name="pro_toggle_cd">InkForm Pro 미리보기 전환</string>
+    <string name="pro_btn_compare_plans">플랜 비교</string>
+
+    <!-- Signature Pad Dialog -->
+    <string name="sig_default_initials_label">내 이니셜</string>
+    <string name="sig_default_primary_label">기본 서명</string>
+    <string name="sig_fallback_label">서명</string>
+    <string name="sig_pad_field_label">레이블</string>
+    <string name="sig_pad_title_initials">만년필 이니셜</string>
+    <string name="sig_pad_title_signature">만년필 서명</string>
+    <string name="sig_pad_chip_signature">서명</string>
+    <string name="sig_pad_chip_initials">이니셜</string>
+    <string name="sig_pad_cd">만년필 서명 패드</string>
+    <string name="sig_pad_hint">손가락이나 스타일러스로 부드럽게 서명하세요</string>
+    <string name="sig_pad_nib_format">펜촉 %1$.1fpt</string>
+
+    <!-- Vault Screen -->
+    <string name="vault_title">신원 및 서명 보관함</string>
+    <string name="vault_tab_profiles">신원 프로필</string>
+    <string name="vault_tab_signatures">서명 및 도장</string>
+    <string name="vault_encryption_banner">AES-256-GCM 기기 내 암호화 • 외부로 전송되지 않음</string>
+    <string name="vault_empty_profiles_title">저장된 신원 프로필 없음</string>
+    <string name="vault_empty_profiles_body">원탭 자동 채우기를 위해 암호화된 개인, 비즈니스 또는 가족 프로필을 저장하세요.</string>
+    <string name="vault_empty_profiles_cta">첫 프로필 만들기</string>
+    <string name="vault_btn_add_profile">신원 프로필 추가</string>
+    <string name="vault_cd_edit_profile">프로필 편집</string>
+    <string name="vault_cd_delete_profile">프로필 삭제</string>
+    <string name="vault_cd_active_profile">활성 프로필</string>
+    <string name="vault_decryption_error">이 기기에서 암호화 키를 사용할 수 없습니다. 편집을 눌러 다시 입력하세요.</string>
+    <string name="vault_locked_title">생체 보관함 잠김</string>
+    <string name="vault_locked_body">저장된 만년필 서명과 공식 회사 도장을 보려면 인증하세요.</string>
+    <string name="vault_btn_unlock">서명 보관함 잠금 해제</string>
+    <string name="vault_btn_new_signature">새 서명</string>
+    <string name="vault_btn_new_initials">새 이니셜</string>
+    <string name="vault_empty_signatures_title">저장된 서명 없음</string>
+    <string name="vault_empty_signatures_body">오프라인에서 재사용할 부드러운 만년필 서명이나 이니셜을 그리세요.</string>
+    <string name="vault_empty_signatures_cta">서명 그리기</string>
+    <string name="vault_empty_stamps_title">회사 도장 없음</string>
+    <string name="vault_empty_stamps_body">빠른 날인을 위해 검증됨, 승인됨 또는 대외비 잉크 도장을 만드세요.</string>
+    <string name="vault_btn_new_stamp">새 도장</string>
+    <string name="vault_btn_preview_pro">Pro 미리보기</string>
+    <string name="vault_stamps_header_pro">회사 및 감사 도장</string>
+    <string name="vault_stamps_header_free">회사 도장 (Pro)</string>
+    <string name="vault_signature_initials_format">%1$s (이니셜)</string>
+    <string name="vault_cd_delete_signature">서명 삭제</string>
+    <string name="vault_cd_delete_stamp">도장 삭제</string>
+    <string name="biometric_prompt_title">서명 및 도장 보관함 잠금 해제</string>
+    <string name="biometric_prompt_subtitle">저장된 도장과 서명에 접근하려면 본인 확인을 완료하세요</string>
+    <string name="biometric_error_unavailable">생체 인증을 사용할 수 없습니다</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_subtitle">비공개 오프라인 우선 PDF 데스크 환경설정</string>
+    <string name="settings_account_cloud_title">계정 및 클라우드 동기화</string>
+    <string name="settings_account_offline_title">오프라인 기기 보관함</string>
+    <string name="settings_btn_export_device_backup">기기 백업 내보내기</string>
+    <string name="settings_btn_sign_in">로그인 / 계정 만들기</string>
+    <string name="settings_connecting">연결 중…</string>
+    <string name="settings_btn_delete_account">계정 삭제</string>
+    <string name="settings_synced_format">동기화됨 %1$s</string>
+    <string name="settings_ready_to_sync">동기화 준비됨</string>
+    <string name="settings_btn_log_out">로그아웃</string>
+    <string name="settings_syncing">동기화 중…</string>
+    <string name="settings_btn_sync_now">지금 동기화</string>
+    <string name="settings_sub_pro_desc">자동 필드 비전, 일괄 패키지 및 생체 보관함 잠금 해제됨</string>
+    <string name="settings_sub_free_desc">AI 필드 감지, 무제한 프로필 및 감사 봉인을 위해 업그레이드하세요</string>
+    <string name="settings_btn_manage_plan">플랜 관리</string>
+    <string name="settings_btn_view_plans">플랜 보기 및 기능 비교</string>
+    <string name="settings_prefs_title">앱 환경설정</string>
+    <string name="settings_dynamic_color_title">Material You 동적 팔레트</string>
+    <string name="settings_dynamic_color_subtitle">Android 12+에서 시스템 배경화면 색상과 일치</string>
+    <string name="settings_haptics_title">촉각 햅틱</string>
+    <string name="settings_haptics_subtitle">도장 및 표시를 배치할 때 미세한 진동 제공</string>
+    <string name="settings_default_ink_label">기본 만년필 잉크</string>
+    <string name="settings_date_format_label">날짜 스탬프 형식</string>
+    <string name="settings_security_title">보안 및 내보내기</string>
+    <string name="settings_biometric_title">생체 서명 보관함 잠금</string>
+    <string name="settings_biometric_subtitle">저장된 도장을 열기 전 지문 또는 기기 잠금 요구</string>
+    <string name="settings_audit_title">내보내기 시 SHA-256 감사 봉인</string>
+    <string name="settings_audit_subtitle">평면화된 PDF에 위변조 방지 SHA-256 바닥글 삽입 (Pro)</string>
+    <string name="settings_active_vision_format">활성 온디바이스 비전: %1$s</string>
+    <string name="settings_data_privacy_title">데이터 및 개인정보</string>
+    <string name="settings_btn_export_backup">백업 스냅샷 내보내기</string>
+    <string name="settings_export_backup_subtitle">프로필, 서명 및 데스크 메타데이터의 휴대용 백업 저장</string>
+    <string name="settings_clear_cache_title">임시 캐시 지우기</string>
+    <string name="settings_clear_cache_subtitle">저장된 서식을 지우지 않고 임시 스캔 미리보기 삭제</string>
+    <string name="settings_privacy_subtitle">기기 내 저장, AES-256 보관함 및 선택적 동기화 규칙</string>
+    <string name="settings_terms_subtitle">사용 지침 및 소유권 보장</string>
+    <string name="settings_about_title">정보 및 성장</string>
+    <string name="settings_rate_title">InkForm 평가하기</string>
+    <string name="settings_rate_subtitle">독립 오프라인 우선 소프트웨어 지원하기</string>
+    <string name="settings_share_title">InkForm 공유</string>
+    <string name="settings_share_subtitle">동료나 가족에게 추천하기</string>
+    <string name="settings_feedback_title">피드백 보내기</string>
+    <string name="settings_feedback_subtitle">서식 레이아웃 문제 신고 또는 기능 요청</string>
+    <string name="settings_version_licenses_format">버전 %1$s • 오픈소스 라이선스</string>
+    <string name="settings_licenses_subtitle">타사 저작권 표시 및 라이선스 보기</string>
+    <string name="settings_dev_title">개발자 및 미리보기 옵션</string>
+    <string name="settings_dev_subtitle">QA 등급 전환 및 빌드 진단</string>
+    <string name="settings_dev_preview_title">Pro 등급 미리보기</string>
+    <string name="settings_dev_preview_subtitle">검증을 위해 무료와 Pro 기능 간 전환</string>
+    <string name="settings_plan_mode_pro">Pro 비전</string>
+    <string name="settings_plan_mode_free">표준 무료</string>
+    <string name="settings_plan_mode_format">현재 플랜 모드: %1$s</string>
+    <string name="status_thanks_support">InkForm PDF를 지원해 주셔서 감사합니다!</string>
+    <string name="share_app_text_format">InkForm PDF를 사용해 보세요 — 워터마크 없이 100%% 오프라인으로 서류를 작성, 서명, 스캔하세요: %1$s</string>
+    <string name="share_app_chooser">InkForm PDF 공유</string>
+    <string name="error_no_share_target">이 기기에서 공유 앱을 찾을 수 없습니다.</string>
+    <string name="feedback_subject_format">InkForm PDF 피드백 (v%1$s)</string>
+    <string name="feedback_fallback_format">언제든지 %1$s 로 피드백을 보내주세요</string>
+
+    <!-- Settings Action & Legal Dialogs -->
+    <string name="dialog_logout_title">클라우드 동기화에서 로그아웃할까요?</string>
+    <string name="dialog_logout_body">PDF, 서명 및 암호화된 신원 프로필은 이 기기에 안전하게 보관됩니다. 다시 로그인할 때까지 클라우드 백업이 일시 중지됩니다.</string>
+    <string name="dialog_clear_cache_title">임시 캐시를 지울까요?</string>
+    <string name="dialog_clear_cache_body">캐시에서 임시 카메라 스캔 미리보기를 제거합니다. 저장된 서식, 서명 및 암호화된 프로필은 건드리지 않습니다.</string>
+    <string name="dialog_clear_cache_btn">캐시 지우기</string>
+    <string name="dialog_delete_account_title">클라우드 계정을 삭제할까요?</string>
+    <string name="dialog_delete_account_body">InkForm 클라우드 계정과 동기화된 모든 클라우드 백업을 영구 삭제합니다. 휴대전화의 로컬 파일은 그대로 유지됩니다.</string>
+    <string name="dialog_delete_account_keep">계정 유지</string>
+    <string name="dialog_delete_final_title">영구 삭제 확인</string>
+    <string name="dialog_delete_final_body">정말로 삭제할까요? 삭제된 클라우드 백업 스냅샷은 복구할 수 없습니다.</string>
+    <string name="dialog_delete_final_btn">계정 영구 삭제</string>
+    <string name="dialog_reauth_title">삭제를 위한 본인 확인</string>
+    <string name="dialog_reauth_password_label">현재 비밀번호</string>
+    <string name="dialog_reauth_btn_password">확인 및 삭제</string>
+    <string name="dialog_reauth_btn_google">Google로 확인</string>
+    <string name="cd_hide_password">비밀번호 숨기기</string>
+    <string name="cd_show_password">비밀번호 표시</string>
+    <string name="dialog_backup_title">백업 완료</string>
+    <string name="dialog_backup_destination_format">대상: %1$s</string>
+    <string name="dialog_backup_completed_format">완료 시간: %1$s</string>
+    <string name="legal_privacy_title">개인정보 처리방침</string>
+    <string name="legal_terms_title">서비스 약관</string>
+    <string name="legal_licenses_title">오픈소스 저작권 표시</string>
+    <string name="legal_licenses_short_title">오픈소스 라이선스</string>
+    <string name="legal_privacy_body">InkForm PDF 개인정보 처리방침\n\n1. 기기 내 처리 우선\n작성, 서명, OCR 스캔 및 PDF 내보내기는 기기에서 로컬로 실행됩니다.\n인터넷 연결이나 계정이 필요하지 않습니다.\n\n2. 로컬 암호화\n신원 프로필은 Android Keystore 기반 AES-256-GCM으로 기기 내에서 암호화됩니다.\n저장된 서명과 PDF는 앱 전용 저장소에 안전하게 보관됩니다.\n\n3. 선택적 클라우드 동기화 (Google Play 버전)\nGoogle 또는 이메일로 로그인하면 암호화된 프로필 백업이\nInkForm의 격리된 데이터베이스에 비공개로 저장됩니다.\n언제든지 내보내기, 로그아웃 또는 클라우드 계정과 데이터를 영구 삭제할 수 있습니다.\n\n4. 광고 및 추적 없음\nInkForm은 광고 SDK를 포함하지 않으며 문서를 절대 판매하거나 공유하지 않습니다.</string>
+    <string name="legal_terms_body" formatted="false">InkForm PDF 서비스 약관\n\n1. 개인 및 업무용 사용\nInkForm은 기기에서 PDF 문서와 스캔한 서식을 준비, 작성 및 서명할 수 있도록 돕습니다.\n생성한 모든 문서와 서명의 소유권은 100% 사용자에게 있습니다.\n\n2. 확인 책임\n법적, 금융 또는 공식 제출 전에 내보낸 PDF를 반드시 확인하세요.\nSHA-256 내보내기 바닥글은 내보내기 후 파일 무결성을 확인하며 수신자가 인정하지 않는 한\n공증을 대체하지 않습니다.\n\n3. 구독 및 오픈소스\n핵심 PDF 작성 및 서명 도구는 무료입니다. 선택적 Pro 비전 기능은\n지원되는 Google Play 플랜으로 잠금 해제하거나 로컬에서 미리 체험할 수 있습니다.</string>
+    <string name="legal_licenses_body">오픈소스 저작권 표시\n\n• InkForm PDF — Apache License 2.0\n• Jetpack Compose, Material 3, Room, DataStore, CameraX &amp; Glance — Apache License 2.0\n• Tesseract 5 (`tesseract4android`) &amp; `tessdata_fast` (FOSS 빌드) — Apache License 2.0\n• 서체: Newsreader, Plus Jakarta Sans &amp; JetBrains Mono — SIL Open Font License 1.1</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_cd_back">설정으로 돌아가기</string>
+    <string name="auth_overline">선택적 클라우드 동기화</string>
+    <string name="auth_title">InkForm 계정</string>
+    <string name="auth_hero_create">동기화 데스크 만들기</string>
+    <string name="auth_hero_signin">작업 데스크 동기화</string>
+    <string name="auth_hero_subtitle">기기 간에 프로필과 서명을 비공개로 백업하세요.</string>
+    <string name="auth_offline_note">핵심 PDF 편집, 스캔 및 서명은 항상 오프라인으로 작동합니다.</string>
+    <string name="auth_btn_google">Google로 계속하기</string>
+    <string name="auth_or_email">또는 이메일로</string>
+    <string name="auth_tab_sign_in">로그인</string>
+    <string name="auth_tab_create_account">계정 만들기</string>
+    <string name="auth_field_name_optional">이름 (선택 사항)</string>
+    <string name="auth_field_email">이메일 주소</string>
+    <string name="auth_field_password_create">비밀번호 만들기 (8자 이상)</string>
+    <string name="auth_field_password">비밀번호</string>
+    <string name="auth_btn_forgot_password">비밀번호를 잊으셨나요?</string>
+    <string name="auth_btn_sign_in_email">이메일로 로그인</string>
+    <string name="auth_btn_continue_offline">계정 없이 계속하기 (오프라인 모드)</string>
+    <string name="auth_reset_title">비밀번호 재설정</string>
+    <string name="auth_reset_body">계정 이메일을 입력하시면 비밀번호 재설정 링크를 보내드립니다.</string>
+    <string name="auth_reset_btn_send">링크 보내기</string>
+    <string name="auth_err_invalid_email">유효한 이메일 주소를 입력하세요.</string>
+    <string name="auth_err_password_8">비밀번호는 8자 이상이어야 합니다.</string>
+    <string name="auth_err_password_6">비밀번호는 6자 이상이어야 합니다.</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_title">InkForm 플랜</string>
+    <string name="sub_header_pro">InkForm Pro 비전 활성</string>
+    <string name="sub_desc_pro">모든 온디바이스 AI 자동 필드 비전, 일괄 패키지, 생체 봉인 및 SHA-256 감사 내보내기가 잠금 해제되었습니다.</string>
+    <string name="sub_desc_free_live">핵심 PDF 작성, 만년필 서명 및 스캔은 평생 무료입니다. 자동 필드 감지와 일괄 패키지를 위해 업그레이드하세요.</string>
+    <string name="sub_desc_free_preview">핵심 PDF 작성 및 서명은 평생 무료입니다. 아래에서 모든 Pro 비전 기능을 부담 없이 미리 체험해 보세요.</string>
+    <string name="sub_comparison_title">무료 vs. Pro 비전</string>
+    <string name="sub_col_capability">기능</string>
+    <string name="sub_col_free">무료</string>
+    <string name="sub_col_pro">Pro</string>
+    <string name="sub_choose_plan">플랜 선택</string>
+    <string name="sub_cd_selected_plan">선택된 플랜</string>
+    <string name="sub_btn_switch_free">표준 무료로 전환</string>
+    <string name="sub_btn_enable_foss">Pro 비전 활성화 (로컬 에디션)</string>
+    <string name="sub_btn_continue_format">%1$s로 계속</string>
+    <string name="sub_btn_unlock_preview_format">%1$s 미리보기 무료 체험</string>
+    <string name="sub_btn_manage_play">Play에서 관리</string>
+    <string name="sub_play_manage_hint">플랜을 관리하려면 Google Play 스토어 -&gt; 결제 및 정기 결제를 여세요.</string>
+
+    <!-- Subscription Plans & Comparison Rows -->
+    <string name="plan_monthly_title">월간</string>
+    <string name="plan_monthly_price">$3.99 / 월</string>
+    <string name="plan_monthly_subtitle">유연한 월간 이용</string>
+    <string name="plan_yearly_title">연간</string>
+    <string name="plan_yearly_price">$24.99 / 년</string>
+    <string name="plan_yearly_subtitle">일상 서류 작업을 위한 최고 가치</string>
+    <string name="plan_yearly_badge" formatted="false">48% 할인</string>
+    <string name="plan_lifetime_title">평생 소장</string>
+    <string name="plan_lifetime_price">$49.99 1회 결제</string>
+    <string name="plan_lifetime_subtitle">한 번 결제로 영구 오프라인 Pro</string>
+    <string name="plan_lifetime_badge">일시불</string>
+
+    <string name="comp_included">포함</string>
+    <string name="comp_dash">—</string>
+    <string name="comp_studio">탭하여 채우는 PDF 및 종이 스튜디오</string>
+    <string name="comp_sig_pad">만년필 서명 패드</string>
+    <string name="comp_sig_wells">3가지 잉크</string>
+    <string name="comp_scanner">CameraX 종이 스캐너</string>
+    <string name="comp_watermarks">워터마크 및 페이지 제한 없음</string>
+    <string name="comp_profiles">AES-256 암호화 프로필</string>
+    <string name="comp_profiles_free">1개 프로필</string>
+    <string name="comp_profiles_pro">무제한</string>
+    <string name="comp_vision">자동 필드 비전 감지</string>
+    <string name="comp_vision_free">데모 서식</string>
+    <string name="comp_vision_pro">모든 PDF 또는 스캔</string>
+    <string name="comp_batch">다중 서식 일괄 채우기</string>
+    <string name="comp_biometric">생체 보관함, 도장 &amp; SHA-256</string>
+</resources>
