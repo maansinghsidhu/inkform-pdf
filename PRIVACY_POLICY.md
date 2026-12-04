@@ -13,8 +13,8 @@ InkForm contains **no advertising SDKs**, **no behavioral analytics**, and **no 
 ## 3. Open-Source Offline Mode (`foss` Flavor)
 The open-source `foss` build (distributed on F-Droid, IzzyOnDroid, and GitHub Releases) declares **zero `INTERNET` permission**. Identity profiles are encrypted at rest with AES-256-GCM backed by Android Keystore, and portable JSON backups are written solely to local device storage (`context.filesDir/backups`).
 
-## 4. Optional Cloud Sync (`play` Flavor)
-Account sign-in is strictly optional. If you choose to sign in with Google (Credential Manager) or Email/Password in the Google Play build, authentication uses the isolated `inkform-pdf-jpsxt` Firebase Auth tenant and encrypted backups sync only to the isolated `inkform-pdf` named Cloud Firestore database. You can log out with one tap or permanently delete your cloud account and synced data anytime from **Settings** (with two-step re-authentication).
+## 4. Optional Cloud Sync & Diagnostics (`play` Flavor)
+Account sign-in is strictly optional. If you choose to sign in with Google (Credential Manager) or Email/Password in the Google Play build, authentication uses the isolated `inkform-pdf-jpsxt` Firebase Auth tenant and workspace backups (protected in transit via TLS and encrypted at rest by Google Cloud Firestore) sync only to the isolated `inkform-pdf` named Cloud Firestore database. The `play` flavor may also use Firebase Crashlytics (non-fatal crash diagnostics) and Firebase Remote Config for feature/config delivery. You can log out with one tap or permanently delete your cloud account and synced data anytime from **Settings** (with two-step re-authentication) or via our [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#inkform-pdf). See also the unified [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#inkform-pdf).
 
 ## 5. Local Storage Control & Data Portability
 You retain full control over your documents and identity vault at all times:
