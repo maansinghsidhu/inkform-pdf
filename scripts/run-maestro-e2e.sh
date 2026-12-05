@@ -5,7 +5,7 @@ APP_ID="io.appfactory.inkform"
 LOCALES=(en es pt-BR fr de it ja ko zh-CN hi id tr ar)
 
 mkdir -p maestro-artifacts/buttons maestro-artifacts/i18n maestro-artifacts/debug \
-  maestro-artifacts/raw-buttons maestro-artifacts/raw-i18n
+  maestro-artifacts/raw_sessions maestro-artifacts/raw_i18n
 
 echo "Installing Maestro CLI..."
 curl -Ls "https://get.maestro.mobile.dev" | bash
@@ -13,6 +13,11 @@ export PATH="$HOME/.maestro/bin:$PATH"
 maestro --version
 
 adb wait-for-device
+
+# Suppress background ANR popups and let Pixel Launcher settle before UI tests
+adb shell settings put secure anr_show_background 0 || true
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS || true
+sleep 5
 
 APK=$(find app/build/outputs/apk/foss/debug -name "*.apk" | head -n 1)
 if [ -z "$APK" ]; then
@@ -33,7 +38,7 @@ if [ -d ".maestro" ] && [ -n "$(find .maestro -maxdepth 1 \( -name '*.yaml' -o -
   maestro test .maestro/ \
     --format junit \
     --output maestro-artifacts/maestro-report.xml \
-    --test-output-dir maestro-artifacts/raw-buttons \
+    --test-output-dir maestro-artifacts/raw_sessions \
     --debug-output maestro-artifacts/debug || MAESTRO_EXIT=$?
 else
   echo "No .maestro/*.yaml flows found; launching app for smoke check."
@@ -42,12 +47,12 @@ else
 fi
 
 # Collect all button E2E screenshots saved by Maestro into maestro-artifacts/buttons/
-find maestro-artifacts/raw-buttons "$HOME/.maestro/tests" -type f -name "*.png" 2>/dev/null | while read -r png; do
-  case "$png" in
-    *buttons/*|*/[0-9][0-9]_*.png)
+for search_dir in maestro-artifacts/raw_sessions "$HOME/.maestro/tests"; do
+  if [ -d "$search_dir" ]; then
+    while IFS= read -r png; do
       cp -f "$png" "maestro-artifacts/buttons/$(basename "$png")" || true
-      ;;
-  esac
+    done < <(find "$search_dir" -type f -name "[0-9][0-9]_*.png" 2>/dev/null || true)
+  fi
 done
 
 adb exec-out screencap -p > maestro-artifacts/final-screen.png || true
@@ -65,7 +70,7 @@ for LOCALE in "${LOCALES[@]}"; do
   adb shell cmd locale set-app-locales "$APP_ID" --locales "$LOCALE"
   adb shell am force-stop "$APP_ID"
   sleep 1
-  OUT_DIR="maestro-artifacts/raw-i18n/${LOCALE}"
+  OUT_DIR="maestro-artifacts/raw_i18n/${LOCALE}"
   mkdir -p "$OUT_DIR"
   if ! maestro test scripts/maestro/capture_locale.yaml \
       --test-output-dir "$OUT_DIR" \
@@ -99,7 +104,7 @@ done
 adb shell cmd locale set-app-locales "$APP_ID" --locales "" || true
 
 # Clean temporary raw Maestro session folders after collecting PNGs
-rm -rf maestro-artifacts/raw-buttons maestro-artifacts/raw-i18n
+rm -rf maestro-artifacts/raw_sessions maestro-artifacts/raw_i18n
 
 echo "Generating contact sheets with Pillow..."
 if ! python3 -c "import PIL" 2>/dev/null; then

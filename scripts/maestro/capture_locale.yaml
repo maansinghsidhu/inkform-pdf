@@ -1,6 +1,9 @@
 appId: io.appfactory.inkform
 ---
 - launchApp
+- tapOn:
+    text: "Close app"
+    optional: true
 - extendedWaitUntil:
     visible:
       id: "desk_list"

@@ -3,6 +3,10 @@ appId: io.appfactory.inkform
 - launchApp:
     clearState: true
 
+- tapOn:
+    text: "Close app"
+    optional: true
+
 - extendedWaitUntil:
     visible: "InkForm"
     timeout: 15000

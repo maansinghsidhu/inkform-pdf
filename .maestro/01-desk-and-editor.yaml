@@ -3,6 +3,10 @@ appId: io.appfactory.inkform
 - launchApp:
     clearState: true
 
+- tapOn:
+    text: "Close app"
+    optional: true
+
 # Wait for cold start on Desk screen with zero login or paywall gate
 - extendedWaitUntil:
     visible: "InkForm"
