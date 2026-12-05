@@ -138,7 +138,7 @@ appId: io.appfactory.inkform
 
 - tapOn: "Date"
 - tapOn:
-    point: "72%, 56%"
+    point: "60%, 56%"
 - extendedWaitUntil:
     visible: "Date field.*"
     timeout: 10000
@@ -178,7 +178,7 @@ appId: io.appfactory.inkform
 - extendedWaitUntil:
     visible: "Flattened PDF Ready"
     timeout: 15000
-- assertVisible: "SHA-256"
+- assertVisible: "SHA-256.*"
 - assertVisible: "Share PDF"
 - takeScreenshot: maestro-artifacts/buttons/14_editor_export_dialog
 - tapOn: "Done"

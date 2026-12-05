@@ -72,9 +72,20 @@ for LOCALE in "${LOCALES[@]}"; do
   sleep 1
   OUT_DIR="maestro-artifacts/raw_i18n/${LOCALE}"
   mkdir -p "$OUT_DIR"
-  if ! maestro test scripts/maestro/capture_locale.yaml \
-      --test-output-dir "$OUT_DIR" \
-      --debug-output "maestro-artifacts/debug/i18n-${LOCALE}"; then
+  LOCALE_OK=0
+  for attempt in 1 2; do
+    if maestro test scripts/maestro/capture_locale.yaml \
+        --test-output-dir "$OUT_DIR" \
+        --debug-output "maestro-artifacts/debug/i18n-${LOCALE}"; then
+      LOCALE_OK=1
+      break
+    fi
+    echo "Attempt $attempt failed for locale $LOCALE, retrying..."
+    adb shell am force-stop "$APP_ID" || true
+    adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true
+    sleep 3
+  done
+  if [ "$LOCALE_OK" -ne 1 ]; then
     echo "::error::Locale capture failed for $LOCALE"
     MAESTRO_EXIT=1
   fi
