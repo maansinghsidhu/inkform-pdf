@@ -171,7 +171,7 @@ appId: io.appfactory.inkform
 - takeScreenshot: maestro-artifacts/buttons/33_editor_pro_autofilled
 
 - swipe:
-    start: "85%, 91%"
+    start: "90%, 91%"
     end: "15%, 91%"
     duration: 350
 - extendedWaitUntil:
@@ -181,7 +181,7 @@ appId: io.appfactory.inkform
 - tapOn:
     point: "50%, 72%"
 - extendedWaitUntil:
-    visible: "Company stamp"
+    visible: "Company stamp.*"
     timeout: 10000
 - takeScreenshot: maestro-artifacts/buttons/34_editor_pro_stamp_placed
 - tapOn: "Back to Desk"

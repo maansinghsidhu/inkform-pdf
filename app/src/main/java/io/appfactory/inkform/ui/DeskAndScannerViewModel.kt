@@ -130,7 +130,7 @@ class DeskAndScannerViewModel(
             }.onSuccess { (cleaned, tempPath) ->
                 savedStateHandle[KEY_PENDING_SCAN_PATH] = tempPath
                 _uiState.update { it.copy(scannedPreviewBitmap = cleaned, isProcessingScan = false) }
-            }.onFailure { err ->
+            }.onSuspendFailure { err ->
                 val fallback = appContext.localizedString(R.string.status_scan_cleanup_error, "Scan cleanup failed")
                 _uiState.update {
                     it.copy(isProcessingScan = false, statusMessage = err.message ?: fallback)
@@ -210,7 +210,7 @@ class DeskAndScannerViewModel(
                         isProcessingScan = false,
                     )
                 }
-            }.onFailure { err ->
+            }.onSuspendFailure { err ->
                 val fallback = appContext.localizedString(R.string.status_scan_cleanup_error, "Scan cleanup failed")
                 _uiState.update {
                     it.copy(isProcessingScan = false, statusMessage = err.message ?: fallback)
@@ -247,7 +247,7 @@ class DeskAndScannerViewModel(
                     )
                 }
                 onOpened(doc.id)
-            }.onFailure { err ->
+            }.onSuspendFailure { err ->
                 val fallback = appContext.localizedString(R.string.status_scan_save_error, "Unable to save scan")
                 _uiState.update {
                     it.copy(isProcessingScan = false, statusMessage = err.message ?: fallback)
@@ -279,7 +279,7 @@ class DeskAndScannerViewModel(
                         ),
                     )
                 }
-            }.onFailure { err ->
+            }.onSuspendFailure { err ->
                 val fallback = appContext.localizedString(R.string.status_desk_export_error, "PDF export failed")
                 _uiState.update { it.copy(isExporting = false, statusMessage = err.message ?: fallback) }
             }
@@ -318,7 +318,7 @@ class DeskAndScannerViewModel(
                         statusMessage = msg,
                     )
                 }
-            }.onFailure { err ->
+            }.onSuspendFailure { err ->
                 val fallback = appContext.localizedString(R.string.status_desk_batch_error, "Batch fill failed")
                 _uiState.update { it.copy(isRunningBatch = false, statusMessage = err.message ?: fallback) }
             }
@@ -331,7 +331,7 @@ class DeskAndScannerViewModel(
     ) {
         viewModelScope.launch {
             runCatching { block() }
-                .onFailure { err ->
+                .onSuspendFailure { err ->
                     _uiState.update { it.copy(statusMessage = err.message ?: fallbackError) }
                 }
         }

@@ -138,14 +138,14 @@ appId: io.appfactory.inkform
 
 - tapOn: "Date"
 - tapOn:
-    point: "65%, 42%"
+    point: "72%, 56%"
 - extendedWaitUntil:
-    visible: "Date field"
+    visible: "Date field.*"
     timeout: 10000
 - takeScreenshot: maestro-artifacts/buttons/11_editor_date_placed
 
 - swipe:
-    start: "85%, 91%"
+    start: "90%, 91%"
     end: "15%, 91%"
     duration: 350
 - extendedWaitUntil:
@@ -155,7 +155,7 @@ appId: io.appfactory.inkform
 - tapOn:
     point: "45%, 65%"
 - extendedWaitUntil:
-    visible: "Signature"
+    visible: "Signature.*"
     timeout: 10000
 - takeScreenshot: maestro-artifacts/buttons/12_editor_signature_placed
 

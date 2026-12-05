@@ -473,6 +473,7 @@ private fun DocumentFolioCard(
     onDelete: () -> Unit,
 ) {
     Surface(
+        onClick = onOpen,
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.surfaceContainerLow,

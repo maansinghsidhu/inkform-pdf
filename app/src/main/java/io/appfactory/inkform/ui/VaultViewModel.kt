@@ -49,7 +49,7 @@ class VaultViewModel(
     init {
         viewModelScope.launch {
             runCatching { vaultRepository.ensureStarterVaultSeeded() }
-                .onFailure { err ->
+                .onSuspendFailure { err ->
                     val fallback =
                         appContext.localizedString(R.string.status_vault_init_error, "Failed to initialize vault")
                     _uiState.update { it.copy(statusMessage = err.message ?: fallback) }
@@ -82,7 +82,7 @@ class VaultViewModel(
                         )
                     }
                 }
-            }.onFailure { err ->
+            }.onSuspendFailure { err ->
                 val fallback =
                     appContext.localizedString(R.string.status_vault_obs_error, "Vault observation error")
                 _uiState.update { it.copy(statusMessage = err.message ?: fallback) }
@@ -208,7 +208,7 @@ class VaultViewModel(
                             statusMessage = msg,
                         )
                     }
-                }.onFailure { err ->
+                }.onSuspendFailure { err ->
                     val fallback =
                         appContext.localizedString(R.string.status_vault_encrypt_error, "Unable to encrypt profile")
                     _uiState.update { it.copy(statusMessage = err.message ?: fallback) }
@@ -235,7 +235,7 @@ class VaultViewModel(
                             statusMessage = msg,
                         )
                     }
-                }.onFailure { err ->
+                }.onSuspendFailure { err ->
                     val fallback =
                         appContext.localizedString(R.string.status_vault_sig_save_error, "Unable to save signature")
                     _uiState.update { it.copy(statusMessage = err.message ?: fallback) }
@@ -262,7 +262,7 @@ class VaultViewModel(
                             statusMessage = msg,
                         )
                     }
-                }.onFailure { err ->
+                }.onSuspendFailure { err ->
                     val fallback =
                         appContext.localizedString(R.string.status_vault_stamp_save_error, "Unable to save stamp")
                     _uiState.update { it.copy(statusMessage = err.message ?: fallback) }
@@ -287,7 +287,7 @@ class VaultViewModel(
     ) {
         viewModelScope.launch {
             runCatching { block() }
-                .onFailure { err ->
+                .onSuspendFailure { err ->
                     _uiState.update { it.copy(statusMessage = err.message ?: fallbackError) }
                 }
         }

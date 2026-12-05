@@ -91,7 +91,7 @@ class EditorViewModel(
                             renderPage(doc, safePage)
                         }
                     }
-                }.onFailure { err ->
+                }.onSuspendFailure { err ->
                     val fallback =
                         appContext.localizedString(R.string.status_editor_load_form_error, "Failed to load form")
                     _uiState.update {
@@ -105,7 +105,7 @@ class EditorViewModel(
                     repository.observeAnnotations(docId).collect { list ->
                         _uiState.update { it.copy(activeAnnotations = list) }
                     }
-                }.onFailure { err ->
+                }.onSuspendFailure { err ->
                     val fallback =
                         appContext.localizedString(R.string.status_editor_load_ann_error, "Failed to load annotations")
                     _uiState.update { it.copy(statusMessage = err.message ?: fallback) }
@@ -332,7 +332,7 @@ class EditorViewModel(
                         statusMessage = statusMsg,
                     )
                 }
-            }.onFailure { err ->
+            }.onSuspendFailure { err ->
                 val fallback =
                     appContext.localizedString(R.string.status_editor_field_scan_error, "Field scan failed")
                 _uiState.update {
@@ -363,7 +363,7 @@ class EditorViewModel(
                         ),
                     )
                 }
-            }.onFailure { err ->
+            }.onSuspendFailure { err ->
                 val fallback = appContext.localizedString(R.string.status_editor_export_error, "Export failed")
                 _uiState.update { it.copy(isExporting = false, statusMessage = err.message ?: fallback) }
             }
@@ -378,7 +378,7 @@ class EditorViewModel(
         renderPageJob =
             viewModelScope.launch {
                 _uiState.update { it.copy(isRenderingPage = true) }
-                val bmp = runCatching { repository.renderPageBitmap(doc, pageIndex) }.getOrNull()
+                val bmp = runCatching { repository.renderPageBitmap(doc, pageIndex) }.onSuspendFailure {}.getOrNull()
                 if (bmp == null) {
                     val errMsg =
                         appContext.localizedString(R.string.status_editor_render_error, "Failed to render PDF page")
@@ -408,7 +408,7 @@ private inline fun CoroutineScope.launchEditorMutation(
 ) {
     launch {
         runCatching { block() }
-            .onFailure { err ->
+            .onSuspendFailure { err ->
                 uiState.update { it.copy(statusMessage = err.message ?: fallbackMessage) }
             }
     }
@@ -483,7 +483,7 @@ private fun CoroutineScope.launchApplyDetectedFields(
                     statusMessage = msg,
                 )
             }
-        }.onFailure { err ->
+        }.onSuspendFailure { err ->
             val fallback = appContext.localizedString(R.string.status_editor_autofill_error, "Auto-fill failed")
             uiState.update {
                 it.copy(showDetectedFieldsSheet = false, statusMessage = err.message ?: fallback)

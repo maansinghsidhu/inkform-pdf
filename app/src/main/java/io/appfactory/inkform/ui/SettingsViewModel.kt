@@ -115,7 +115,7 @@ class SettingsViewModel(
     fun setPreviewTier(tier: AppTier) {
         viewModelScope.launch {
             runCatching { entitlementRepository.setPreviewTier(tier) }
-                .onFailure {
+                .onSuspendFailure {
                     val msg =
                         appContext.localizedString(
                             R.string.status_unable_switch_plan,
@@ -155,7 +155,7 @@ class SettingsViewModel(
                             )
                         }
                     _uiState.update { it.copy(statusMessage = label) }
-                }.onFailure {
+                }.onSuspendFailure {
                     val msg =
                         appContext.localizedString(
                             R.string.status_unable_check_purchase,
@@ -179,7 +179,7 @@ class SettingsViewModel(
                     is SettingsPreferenceAction.SetAuditChecksum -> preferences.setEmbedAuditChecksum(action.enabled)
                     is SettingsPreferenceAction.SetHapticsEnabled -> preferences.setHapticsEnabled(action.enabled)
                 }
-            }.onFailure {
+            }.onSuspendFailure {
                 val msg = appContext.localizedString(R.string.status_unable_save_pref, "Unable to save preference")
                 _uiState.update { it.copy(statusMessage = msg) }
             }
@@ -205,7 +205,7 @@ class SettingsViewModel(
                             statusMessage = msg,
                         )
                     }
-                }.onFailure { err ->
+                }.onSuspendFailure { err ->
                     cloudBackupRepository.recordNonFatal(err)
                     _uiState.update {
                         it.copy(
@@ -239,7 +239,7 @@ class SettingsViewModel(
                             statusMessage = msg,
                         )
                     }
-                }.onFailure { err ->
+                }.onSuspendFailure { err ->
                     cloudBackupRepository.recordNonFatal(err)
                     _uiState.update {
                         it.copy(
@@ -274,7 +274,7 @@ class SettingsViewModel(
                             statusMessage = msg,
                         )
                     }
-                }.onFailure { err ->
+                }.onSuspendFailure { err ->
                     cloudBackupRepository.recordNonFatal(err)
                     _uiState.update {
                         it.copy(
@@ -293,7 +293,7 @@ class SettingsViewModel(
                 .sendPasswordReset(email)
                 .onSuccess { msg ->
                     _uiState.update { it.copy(isAuthBusy = false, authNotice = msg) }
-                }.onFailure { err ->
+                }.onSuspendFailure { err ->
                     _uiState.update {
                         it.copy(
                             isAuthBusy = false,
@@ -323,7 +323,7 @@ class SettingsViewModel(
                             statusMessage = msg,
                         )
                     }
-                }.onFailure { err ->
+                }.onSuspendFailure { err ->
                     cloudBackupRepository.recordNonFatal(err)
                     val msg =
                         appContext.localizedString(
@@ -407,7 +407,7 @@ class SettingsViewModel(
                             }
                         }
                     }
-                }.onFailure { err ->
+                }.onSuspendFailure { err ->
                     cloudBackupRepository.recordNonFatal(err)
                     _uiState.update {
                         it.copy(
@@ -463,7 +463,7 @@ class SettingsViewModel(
                         statusMessage = "${sync.summary} • ${sync.destinationLabel}",
                     )
                 }
-            }.onFailure { err ->
+            }.onSuspendFailure { err ->
                 cloudBackupRepository.recordNonFatal(err)
                 val fallback =
                     appContext.localizedString(R.string.status_backup_failed, "Backup could not be completed")
