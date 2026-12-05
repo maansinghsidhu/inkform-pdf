@@ -77,6 +77,7 @@ internal fun LanguageSectionCard(onOpenLanguagePicker: () -> Unit) {
                     )
                 }
             }
+            Spacer(modifier = Modifier.width(12.dp))
             Text(
                 text = stringResource(R.string.settings_language_change),
                 style = MaterialTheme.typography.labelLarge,

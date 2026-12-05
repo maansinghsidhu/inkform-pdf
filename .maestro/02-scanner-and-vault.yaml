@@ -7,32 +7,100 @@ appId: io.appfactory.inkform
     visible: "InkForm"
     timeout: 15000
 
-# Navigate to Scan Form tab
-- tapOn: "Scan Form"
+# Navigate to Scan Form via Desk Snap Paper CTA
+- tapOn: "Snap Paper"
 - extendedWaitUntil:
     visible: "Paper Form Scanner"
     timeout: 10000
-
-# Switch to Demo Form Bench (avoids blocking on camera permission dialog)
+- assertVisible: "Camera & Photo"
 - assertVisible: "Demo Form Bench"
+- assertVisible: "Offline Paper Scanner"
+- takeScreenshot: maestro-artifacts/buttons/17_scanner_camera_fallback
+
+# Exercise Cleanup Mode chips
+- tapOn: "High-Contrast B&W"
+- tapOn: "Original"
+- tapOn: "Vellum Clean"
+- takeScreenshot: maestro-artifacts/buttons/18_scanner_cleanup_modes
+
+# Switch to Demo Form Bench and launch a template
 - tapOn: "Demo Form Bench"
 - extendedWaitUntil:
-    visible: "Residential Lease Renewal & Addendum"
+    visible: "Youth Sports & Medical Release"
     timeout: 10000
-- assertVisible: "Youth Sports & Medical Release"
-- takeScreenshot: maestro-artifacts/03-scanner-demo-bench
+- assertVisible: "Residential Lease Renewal & Addendum"
+- assertVisible: "Contractor W-9 & Direct Deposit"
+- takeScreenshot: maestro-artifacts/buttons/19_scanner_demo_bench
 
-# Navigate to Vault tab and verify Profiles + Signatures & Stamps
-- tapOn: "Vault"
+- tapOn: "Youth Sports & Medical Release"
+- extendedWaitUntil:
+    visible: "Export PDF"
+    timeout: 15000
+- tapOn: "Back to Desk"
+- extendedWaitUntil:
+    visible: "InkForm"
+    timeout: 10000
+
+# Navigate to Vault tab -> Identity Profiles
+- tapOn:
+    id: "nav_tab_vault"
 - extendedWaitUntil:
     visible: "Identity & Signature Vault"
     timeout: 10000
 - assertVisible: "Identity Profiles"
 - assertVisible: "Signatures & Stamps"
+- assertVisible: "Elena Vance"
+- takeScreenshot: maestro-artifacts/buttons/20_vault_profiles
 
+# Create a new AES-256 encrypted identity profile
+- scrollUntilVisible:
+    element: "Add Identity Profile"
+    direction: DOWN
+- tapOn: "Add Identity Profile"
+- extendedWaitUntil:
+    visible: "New Encrypted Profile"
+    timeout: 10000
+- tapOn: "Profile Name"
+- inputText: "QA Studio"
+- hideKeyboard
+- tapOn: "Full Legal Name"
+- inputText: "Ada Lovelace"
+- hideKeyboard
+- tapOn: "Encrypt & Save"
+- extendedWaitUntil:
+    visible: "Ada Lovelace"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/21_vault_profile_created
+
+# Switch to Signatures & Stamps and draw/save a new signature
 - tapOn: "Signatures & Stamps"
 - extendedWaitUntil:
     visible: "New Signature"
     timeout: 10000
 - assertVisible: "New Initials"
-- takeScreenshot: maestro-artifacts/04-vault-signatures
+- assertVisible: "Company Stamps (Pro)"
+- takeScreenshot: maestro-artifacts/buttons/22_vault_signatures
+
+- tapOn: "New Signature"
+- extendedWaitUntil:
+    visible: "Fountain Pen Signature"
+    timeout: 10000
+- swipe:
+    start: "25%, 52%"
+    end: "75%, 50%"
+    duration: 400
+- tapOn: "Save"
+- extendedWaitUntil:
+    visible: "Primary Signature"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/23_vault_signature_saved
+
+# Tap Preview Pro on Stamps header and close
+- scrollUntilVisible:
+    element: "Preview Pro"
+    direction: DOWN
+- tapOn: "Preview Pro"
+- extendedWaitUntil:
+    visible: "InkForm Pro Vision"
+    timeout: 10000
+- tapOn: "Close"

@@ -486,4 +486,65 @@
     <string name="comp_vision_pro">Tout PDF ou scan</string>
     <string name="comp_batch">Remplissage par lot multi-fiches</string>
     <string name="comp_biometric">Coffre biométrique, tampons &amp; SHA-256</string>
+
+    <!-- Audit: Localized Capabilities & Status Messages -->
+    <string name="settings_foss_mode_title" formatted="false">Coffre 100 % hors ligne</string>
+    <string name="settings_foss_mode_desc">Tous vos PDF, signatures et profils AES-256 restent strictement sur votre appareil. Exportez des sauvegardes locales à tout moment sans réseau.</string>
+    <string name="settings_play_mode_title_live">Synchronisation InkForm Cloud</string>
+    <string name="settings_play_mode_title_preview">Aperçu de synchronisation hors ligne</string>
+    <string name="settings_play_mode_desc" formatted="false">Sauvegarde cloud chiffrée facultative pour vos profils et signatures. Le remplissage et la signature restent 100 % hors ligne.</string>
+    <string name="starter_signature_sample_label">Elena Vance (Exemple)</string>
+    <string name="status_unable_switch_plan">Impossible de changer d\'offre pour le moment</string>
+    <string name="status_pro_verified">Accès Pro Vision vérifié</string>
+    <string name="status_no_prior_purchase">Aucun achat Play trouvé. Essayez Pro gratuitement via l\'aperçu.</string>
+    <string name="status_unable_check_purchase">Impossible de vérifier l\'achat pour le moment</string>
+    <string name="status_unable_save_pref">Impossible d\'enregistrer la préférence</string>
+    <string name="status_signed_in_format">Connecté en tant que %1$s</string>
+    <string name="status_account_ready_format">Compte prêt — bienvenue, %1$s</string>
+    <string name="status_signed_out">Déconnecté. Vos formulaires et profils restent en sécurité sur cet appareil.</string>
+    <string name="status_unable_sign_out">Impossible de se déconnecter pour le moment</string>
+    <string name="status_account_deleted">Compte cloud supprimé. Les fichiers locaux restent sur cet appareil.</string>
+    <string name="status_backup_failed">La sauvegarde n\'a pas pu être effectuée</string>
+    <string name="status_cache_cleared_format">Cache temporaire vidé (%1$d élément(s))</string>
+    <string name="status_cache_already_clean">Le cache temporaire est déjà vide</string>
+    <string name="status_vault_init_error">Échec d\'initialisation du coffre</string>
+    <string name="status_vault_obs_error">Erreur d\'observation du coffre</string>
+    <string name="status_vault_switch_error">Échec du changement de profil par défaut</string>
+    <string name="status_vault_delete_profile_error">Échec de suppression du profil</string>
+    <string name="status_vault_delete_sig_error">Échec de suppression de la signature</string>
+    <string name="status_vault_delete_stamp_error">Échec de suppression du tampon</string>
+    <string name="status_vault_profile_saved_format">Profil chiffré « %1$s » enregistré</string>
+    <string name="status_vault_encrypt_error">Impossible de chiffrer le profil</string>
+    <string name="status_vault_sig_saved_format">« %1$s » enregistrée</string>
+    <string name="status_vault_sig_save_error">Impossible d\'enregistrer la signature</string>
+    <string name="status_vault_stamp_saved_format">Tampon « %1$s » enregistré</string>
+    <string name="status_vault_stamp_save_error">Impossible d\'enregistrer le tampon</string>
+    <string name="status_vault_unlocked">Coffre déverrouillé</string>
+    <string name="status_editor_load_form_error">Échec du chargement du formulaire</string>
+    <string name="status_editor_load_ann_error">Échec du chargement des annotations</string>
+    <string name="status_editor_save_mark_error">Impossible d\'enregistrer le repère</string>
+    <string name="status_editor_save_text_error">Impossible d\'enregistrer le champ texte</string>
+    <string name="status_editor_move_ann_error">Impossible de déplacer l\'annotation</string>
+    <string name="status_editor_delete_ann_error">Impossible de supprimer l\'annotation</string>
+    <string name="status_editor_restore_ann_error">Impossible de restaurer l\'annotation</string>
+    <string name="status_editor_no_fields">Aucun champ vide détecté sur cette page</string>
+    <string name="status_editor_detected_fields_format">%1$d champs détectés (%2$s)</string>
+    <string name="status_editor_field_scan_error">Échec de l\'analyse des champs</string>
+    <string name="status_editor_export_error">Échec de l\'exportation</string>
+    <string name="status_editor_render_error">Échec du rendu de la page PDF</string>
+    <string name="status_editor_autofilled_format">%1$d champ(s) prérempli(s) sur la page</string>
+    <string name="status_editor_autofill_error">Échec du remplissage auto</string>
+    <string name="status_scan_decode_error">Impossible de décoder l\'image sélectionnée</string>
+    <string name="status_scan_cleanup_error">Échec du nettoyage du scan</string>
+    <string name="status_scan_save_error">Impossible d\'enregistrer le scan</string>
+    <string name="status_desk_open_form_error">Impossible d\'ouvrir le modèle de formulaire</string>
+    <string name="status_desk_import_pdf_error">Échec d\'importation du PDF</string>
+    <string name="status_desk_delete_doc_error">Impossible de supprimer le document</string>
+    <string name="status_desk_open_recent_error">Impossible d\'ouvrir le formulaire</string>
+    <string name="status_desk_export_error">Échec d\'exportation du PDF</string>
+    <string name="status_desk_batch_packet_title">Dossier d\'accueil et de bail</string>
+    <string name="status_desk_batch_filled_format">Remplissage groupé de %1$d champs sur %2$d formulaires</string>
+    <string name="status_desk_batch_error">Échec du remplissage groupé</string>
+    <string name="status_backup_local_summary_format">%1$d profil(s) et %2$d formulaire(s) enregistrés localement</string>
+    <string name="status_backup_local_dest_format">Stockage de l\'appareil (%1$s)</string>
 </resources>

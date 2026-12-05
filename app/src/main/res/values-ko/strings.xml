@@ -486,4 +486,65 @@
     <string name="comp_vision_pro">모든 PDF 또는 스캔</string>
     <string name="comp_batch">다중 서식 일괄 채우기</string>
     <string name="comp_biometric">생체 보관함, 도장 &amp; SHA-256</string>
+
+    <!-- Audit: Localized Capabilities & Status Messages -->
+    <string name="settings_foss_mode_title" formatted="false">100% 오프라인 기기 금고</string>
+    <string name="settings_foss_mode_desc">모든 PDF, 서명 및 AES-256 프로필은 기기 내부에만 저장됩니다. 네트워크 없이 언제든 휴대용 백업을 내보낼 수 있습니다.</string>
+    <string name="settings_play_mode_title_live">InkForm 클라우드 동기화</string>
+    <string name="settings_play_mode_title_preview">오프라인 우선 동기화 미리보기</string>
+    <string name="settings_play_mode_desc" formatted="false">프로필과 서명을 위한 선택형 암호화 클라우드 백업입니다. PDF 작성 및 서명은 100% 오프라인으로 작동합니다.</string>
+    <string name="starter_signature_sample_label">Elena Vance (샘플)</string>
+    <string name="status_unable_switch_plan">지금 플랜을 전환할 수 없습니다</string>
+    <string name="status_pro_verified">Pro Vision 권한이 확인되었습니다</string>
+    <string name="status_no_prior_purchase">이전 Play 구매 내역이 없습니다. 플랜 미리보기에서 무료로 체험해 보세요.</string>
+    <string name="status_unable_check_purchase">구매 상태를 확인할 수 없습니다</string>
+    <string name="status_unable_save_pref">설정을 저장할 수 없습니다</string>
+    <string name="status_signed_in_format">%1$s(으)로 로그인됨</string>
+    <string name="status_account_ready_format">계정 준비 완료 — 환영합니다, %1$s님</string>
+    <string name="status_signed_out">로그아웃되었습니다. 문서와 프로필은 기기에 안전하게 보관됩니다.</string>
+    <string name="status_unable_sign_out">지금 로그아웃할 수 없습니다</string>
+    <string name="status_account_deleted">클라우드 계정이 삭제되었습니다. 로컬 파일은 기기에 안전하게 남습니다.</string>
+    <string name="status_backup_failed">백업을 완료할 수 없습니다</string>
+    <string name="status_cache_cleared_format">임시 스캔 캐시를 정리했습니다(%1$d개)</string>
+    <string name="status_cache_already_clean">임시 캐시가 이미 깨끗합니다</string>
+    <string name="status_vault_init_error">금고 초기화에 실패했습니다</string>
+    <string name="status_vault_obs_error">금고 관찰 오류</string>
+    <string name="status_vault_switch_error">기본 프로필 전환에 실패했습니다</string>
+    <string name="status_vault_delete_profile_error">프로필 삭제에 실패했습니다</string>
+    <string name="status_vault_delete_sig_error">서명 삭제에 실패했습니다</string>
+    <string name="status_vault_delete_stamp_error">도장 삭제에 실패했습니다</string>
+    <string name="status_vault_profile_saved_format">암호화된 프로필 \'%1$s\' 저장됨</string>
+    <string name="status_vault_encrypt_error">프로필을 암호화할 수 없습니다</string>
+    <string name="status_vault_sig_saved_format">\'%1$s\' 저장됨</string>
+    <string name="status_vault_sig_save_error">서명을 저장할 수 없습니다</string>
+    <string name="status_vault_stamp_saved_format">도장 \'%1$s\' 저장됨</string>
+    <string name="status_vault_stamp_save_error">도장을 저장할 수 없습니다</string>
+    <string name="status_vault_unlocked">금고 잠금 해제됨</string>
+    <string name="status_editor_load_form_error">양식을 불러오지 못했습니다</string>
+    <string name="status_editor_load_ann_error">주석을 불러오지 못했습니다</string>
+    <string name="status_editor_save_mark_error">표시를 저장할 수 없습니다</string>
+    <string name="status_editor_save_text_error">텍스트 필드를 저장할 수 없습니다</string>
+    <string name="status_editor_move_ann_error">주석을 이동할 수 없습니다</string>
+    <string name="status_editor_delete_ann_error">주석을 삭제할 수 없습니다</string>
+    <string name="status_editor_restore_ann_error">주석을 복원할 수 없습니다</string>
+    <string name="status_editor_no_fields">이 페이지에서 빈 필드를 찾지 못했습니다</string>
+    <string name="status_editor_detected_fields_format">%1$d개 필드 감지됨 (%2$s)</string>
+    <string name="status_editor_field_scan_error">필드 스캔에 실패했습니다</string>
+    <string name="status_editor_export_error">내보내기에 실패했습니다</string>
+    <string name="status_editor_render_error">PDF 페이지를 렌더링하지 못했습니다</string>
+    <string name="status_editor_autofilled_format">페이지의 %1$d개 필드를 자동 채웠습니다</string>
+    <string name="status_editor_autofill_error">자동 채우기에 실패했습니다</string>
+    <string name="status_scan_decode_error">선택한 이미지를 디코딩할 수 없습니다</string>
+    <string name="status_scan_cleanup_error">스캔 보정에 실패했습니다</string>
+    <string name="status_scan_save_error">스캔을 저장할 수 없습니다</string>
+    <string name="status_desk_open_form_error">양식 템플릿을 열 수 없습니다</string>
+    <string name="status_desk_import_pdf_error">PDF 가져오기에 실패했습니다</string>
+    <string name="status_desk_delete_doc_error">문서를 삭제할 수 없습니다</string>
+    <string name="status_desk_open_recent_error">양식을 열 수 없습니다</string>
+    <string name="status_desk_export_error">PDF 내보내기에 실패했습니다</string>
+    <string name="status_desk_batch_packet_title">온보딩 및 임대차 서류 묶음</string>
+    <string name="status_desk_batch_filled_format">%2$d개 양식의 %1$d개 필드를 일괄 채웠습니다</string>
+    <string name="status_desk_batch_error">일괄 채우기에 실패했습니다</string>
+    <string name="status_backup_local_summary_format">프로필 %1$d개 및 양식 %2$d개를 로컬에 저장했습니다</string>
+    <string name="status_backup_local_dest_format">기기 저장소 (%1$s)</string>
 </resources>

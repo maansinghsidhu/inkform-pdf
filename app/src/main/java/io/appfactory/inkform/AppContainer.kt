@@ -29,7 +29,7 @@ class AppContainer(
     context: Context,
     private val inMemoryDb: Boolean = false,
 ) {
-    private val appContext = context.applicationContext
+    internal val appContext: Context = context.applicationContext
     private val testPrefsDir: File? =
         if (inMemoryDb) File(appContext.cacheDir, "test_prefs_${UUID.randomUUID()}").apply { mkdirs() } else null
     private val appScope =

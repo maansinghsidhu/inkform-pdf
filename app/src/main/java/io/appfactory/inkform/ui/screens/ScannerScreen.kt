@@ -121,6 +121,11 @@ fun ScannerScreen(
     val (hasCameraPermission, requestCameraPermission) = rememberCameraPermissionState()
 
     val previewBmp = deskState.scannedPreviewBitmap
+    LaunchedEffect(previewBmp) {
+        if (previewBmp != null) {
+            showDemoBench = false
+        }
+    }
     val stage =
         when {
             showDemoBench -> ScannerStage.DEMO_BENCH

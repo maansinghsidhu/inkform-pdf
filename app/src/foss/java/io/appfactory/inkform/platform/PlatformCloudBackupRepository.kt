@@ -1,6 +1,7 @@
 package io.appfactory.inkform.platform
 
 import android.content.Context
+import io.appfactory.inkform.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -23,10 +24,20 @@ class PlatformCloudBackupRepository(
             val dir = File(context.filesDir, "backups").apply { mkdirs() }
             val target = File(dir, "inkform-local-backup.json")
             target.writeText(request.payloadJson, Charsets.UTF_8)
+            val localizedCtx = AppLocaleManager.wrapContext(context)
             SyncSnapshotResult(
                 syncedAtMs = now,
-                summary = "Saved ${request.profileCount} profile(s) & ${request.documentCount} form(s) locally",
-                destinationLabel = "Device storage (${target.name})",
+                summary =
+                localizedCtx.getString(
+                    R.string.status_backup_local_summary_format,
+                    request.profileCount,
+                    request.documentCount,
+                ),
+                destinationLabel =
+                localizedCtx.getString(
+                    R.string.status_backup_local_dest_format,
+                    target.name,
+                ),
             )
         }
     }

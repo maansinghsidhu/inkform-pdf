@@ -103,6 +103,7 @@ import io.appfactory.inkform.ui.EditorUiState
 import io.appfactory.inkform.ui.VaultUiState
 import io.appfactory.inkform.ui.components.OfficialStampBadge
 import io.appfactory.inkform.ui.components.VectorSignaturePreview
+import io.appfactory.inkform.ui.components.localizedDisplayTitle
 import io.appfactory.inkform.ui.theme.TabularSpecTextStyle
 import io.appfactory.inkform.ui.theme.highContrastBrassInk
 import kotlin.math.roundToInt
@@ -137,7 +138,7 @@ fun EditorScreen(
 
     Column(modifier = modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         EditorTopBar(
-            title = doc.title,
+            title = doc.localizedDisplayTitle(),
             pageIndex = editorState.currentPageIndex,
             pageCount = doc.pageCount,
             tier = tier,

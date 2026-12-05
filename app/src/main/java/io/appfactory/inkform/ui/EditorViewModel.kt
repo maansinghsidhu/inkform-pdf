@@ -1,14 +1,17 @@
 package io.appfactory.inkform.ui
 
+import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.appfactory.inkform.R
 import io.appfactory.inkform.data.FormPacketService
 import io.appfactory.inkform.data.InkFormRepository
 import io.appfactory.inkform.data.prefs.InkFormPreferences
 import io.appfactory.inkform.domain.model.DetectedFormField
 import io.appfactory.inkform.domain.model.FormAnnotation
 import io.appfactory.inkform.domain.model.FormDocument
+import io.appfactory.inkform.platform.localizedString
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -24,6 +27,7 @@ class EditorViewModel(
     private val packetService: FormPacketService,
     private val preferences: InkFormPreferences,
     private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+    private val appContext: Context? = null,
 ) : ViewModel() {
     private val _uiState =
         MutableStateFlow(
@@ -88,8 +92,10 @@ class EditorViewModel(
                         }
                     }
                 }.onFailure { err ->
+                    val fallback =
+                        appContext.localizedString(R.string.status_editor_load_form_error, "Failed to load form")
                     _uiState.update {
-                        it.copy(isRenderingPage = false, statusMessage = err.message ?: "Failed to load form")
+                        it.copy(isRenderingPage = false, statusMessage = err.message ?: fallback)
                     }
                 }
             }
@@ -100,7 +106,9 @@ class EditorViewModel(
                         _uiState.update { it.copy(activeAnnotations = list) }
                     }
                 }.onFailure { err ->
-                    _uiState.update { it.copy(statusMessage = err.message ?: "Failed to load annotations") }
+                    val fallback =
+                        appContext.localizedString(R.string.status_editor_load_ann_error, "Failed to load annotations")
+                    _uiState.update { it.copy(statusMessage = err.message ?: fallback) }
                 }
             }
     }
@@ -177,7 +185,8 @@ class EditorViewModel(
                 ),
             )
         if (ann != null) {
-            viewModelScope.launchEditorMutation(_uiState, "Unable to save mark") {
+            val fallback = appContext.localizedString(R.string.status_editor_save_mark_error, "Unable to save mark")
+            viewModelScope.launchEditorMutation(_uiState, fallback) {
                 repository.upsertAnnotation(ann)
             }
         }
@@ -201,7 +210,9 @@ class EditorViewModel(
                 )
             _uiState.update { it.copy(pendingTextPlacement = null) }
             if (built != null) {
-                viewModelScope.launchEditorMutation(_uiState, "Unable to save text field") {
+                val fallback =
+                    appContext.localizedString(R.string.status_editor_save_text_error, "Unable to save text field")
+                viewModelScope.launchEditorMutation(_uiState, fallback) {
                     repository.upsertAnnotation(built)
                 }
             }
@@ -209,7 +220,9 @@ class EditorViewModel(
         }
         is EditorAction.MoveAnnotation -> {
             val moved = action.annotation.movedBy(action.dxNorm, action.dyNorm)
-            viewModelScope.launchEditorMutation(_uiState, "Unable to move annotation") {
+            val fallback =
+                appContext.localizedString(R.string.status_editor_move_ann_error, "Unable to move annotation")
+            viewModelScope.launchEditorMutation(_uiState, fallback) {
                 repository.upsertAnnotation(moved)
             }
             true
@@ -218,7 +231,9 @@ class EditorViewModel(
             val docId = _uiState.value.activeDocument?.id
             val removed = _uiState.value.activeAnnotations.firstOrNull { it.id == action.annotationId }
             if (docId != null) {
-                viewModelScope.launchEditorMutation(_uiState, "Unable to delete annotation") {
+                val fallback =
+                    appContext.localizedString(R.string.status_editor_delete_ann_error, "Unable to delete annotation")
+                viewModelScope.launchEditorMutation(_uiState, fallback) {
                     repository.deleteAnnotation(docId, action.annotationId)
                     if (removed != null) {
                         _uiState.update { it.copy(lastDeletedAnnotation = removed) }
@@ -231,7 +246,9 @@ class EditorViewModel(
             val toRestore = _uiState.value.lastDeletedAnnotation
             _uiState.update { it.copy(lastDeletedAnnotation = null) }
             if (toRestore != null) {
-                viewModelScope.launchEditorMutation(_uiState, "Unable to restore annotation") {
+                val fallback =
+                    appContext.localizedString(R.string.status_editor_restore_ann_error, "Unable to restore annotation")
+                viewModelScope.launchEditorMutation(_uiState, fallback) {
                     repository.upsertAnnotation(toRestore)
                 }
             }
@@ -267,7 +284,7 @@ class EditorViewModel(
                 }
             is EditorAction.ApplyDetectedFields ->
                 _uiState.value.activeDocument?.let { doc ->
-                    viewModelScope.launchApplyDetectedFields(_uiState, repository, doc, action)
+                    viewModelScope.launchApplyDetectedFields(_uiState, repository, doc, action, appContext)
                 }
             is EditorAction.DismissDetectedSheet -> _uiState.update { it.copy(showDetectedFieldsSheet = false) }
             is EditorAction.ExportFlattenedPdf -> exportPdf(action.includeAuditFooter)
@@ -292,23 +309,34 @@ class EditorViewModel(
                     action.confidenceThreshold,
                 )
             }.onSuccess { (engineName, fields) ->
+                val statusMsg =
+                    if (fields.isEmpty()) {
+                        appContext.localizedString(
+                            R.string.status_editor_no_fields,
+                            "No blank fields inferred on this page",
+                        )
+                    } else {
+                        appContext.localizedString(
+                            R.string.status_editor_detected_fields_format,
+                            "Detected ${fields.size} fields ($engineName)",
+                            fields.size,
+                            engineName,
+                        )
+                    }
                 _uiState.update {
                     it.copy(
                         isDetectingFields = false,
                         lastOcrEngineName = engineName,
                         detectedFields = fields,
                         showDetectedFieldsSheet = true,
-                        statusMessage =
-                        if (fields.isEmpty()) {
-                            "No blank fields inferred on this page"
-                        } else {
-                            "Detected ${fields.size} fields ($engineName)"
-                        },
+                        statusMessage = statusMsg,
                     )
                 }
             }.onFailure { err ->
+                val fallback =
+                    appContext.localizedString(R.string.status_editor_field_scan_error, "Field scan failed")
                 _uiState.update {
-                    it.copy(isDetectingFields = false, statusMessage = err.message ?: "Field scan failed")
+                    it.copy(isDetectingFields = false, statusMessage = err.message ?: fallback)
                 }
             }
         }
@@ -336,7 +364,8 @@ class EditorViewModel(
                     )
                 }
             }.onFailure { err ->
-                _uiState.update { it.copy(isExporting = false, statusMessage = err.message ?: "Export failed") }
+                val fallback = appContext.localizedString(R.string.status_editor_export_error, "Export failed")
+                _uiState.update { it.copy(isExporting = false, statusMessage = err.message ?: fallback) }
             }
         }
     }
@@ -351,7 +380,9 @@ class EditorViewModel(
                 _uiState.update { it.copy(isRenderingPage = true) }
                 val bmp = runCatching { repository.renderPageBitmap(doc, pageIndex) }.getOrNull()
                 if (bmp == null) {
-                    _uiState.update { it.copy(isRenderingPage = false, statusMessage = "Failed to render PDF page") }
+                    val errMsg =
+                        appContext.localizedString(R.string.status_editor_render_error, "Failed to render PDF page")
+                    _uiState.update { it.copy(isRenderingPage = false, statusMessage = errMsg) }
                     return@launch
                 }
                 if (!isActive || _uiState.value.activeDocument?.id != doc.id) {
@@ -433,21 +464,29 @@ private fun CoroutineScope.launchApplyDetectedFields(
     repository: InkFormRepository,
     doc: FormDocument,
     action: EditorAction.ApplyDetectedFields,
+    appContext: Context?,
 ) {
     val fields = uiState.value.detectedFields
     launch {
         runCatching {
             repository.applyDetectedFields(doc, fields, action.defaultInkHex, action.activeSignatureId)
         }.onSuccess { count ->
+            val msg =
+                appContext.localizedString(
+                    R.string.status_editor_autofilled_format,
+                    "Auto-filled $count field(s) on page",
+                    count,
+                )
             uiState.update {
                 it.copy(
                     showDetectedFieldsSheet = false,
-                    statusMessage = "Auto-filled $count field(s) on page",
+                    statusMessage = msg,
                 )
             }
         }.onFailure { err ->
+            val fallback = appContext.localizedString(R.string.status_editor_autofill_error, "Auto-fill failed")
             uiState.update {
-                it.copy(showDetectedFieldsSheet = false, statusMessage = err.message ?: "Auto-fill failed")
+                it.copy(showDetectedFieldsSheet = false, statusMessage = err.message ?: fallback)
             }
         }
     }

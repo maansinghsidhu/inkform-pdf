@@ -1,6 +1,7 @@
 package io.appfactory.inkform.platform
 
 import android.app.Activity
+import androidx.annotation.StringRes
 import kotlinx.coroutines.flow.StateFlow
 
 sealed interface AccountState {
@@ -27,6 +28,8 @@ data class AccountAuthCapabilities(
     val isLiveGoogleFirebaseConfigured: Boolean,
     val modeTitle: String,
     val modeDescription: String,
+    @StringRes val modeTitleRes: Int = 0,
+    @StringRes val modeDescriptionRes: Int = 0,
 )
 
 enum class ReauthProvider {

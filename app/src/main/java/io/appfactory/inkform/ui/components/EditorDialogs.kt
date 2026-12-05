@@ -148,7 +148,7 @@ private fun TextQuickInsertChips(
 ) {
     val quickChips = buildQuickProfileChips(activeProfile, todayFormatted)
     if (quickChips.isEmpty()) return
-    val profileLabel = activeProfile?.label ?: stringResource(R.string.quick_chip_profile_fallback)
+    val profileLabel = activeProfile?.localizedDisplayLabel() ?: stringResource(R.string.quick_chip_profile_fallback)
     Text(
         text = stringResource(R.string.dialog_quick_insert_prefix_format, profileLabel),
         style = MaterialTheme.typography.labelMedium,

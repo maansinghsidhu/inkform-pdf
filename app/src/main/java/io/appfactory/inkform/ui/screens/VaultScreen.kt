@@ -63,6 +63,7 @@ import io.appfactory.inkform.platform.AppTier
 import io.appfactory.inkform.ui.VaultUiState
 import io.appfactory.inkform.ui.components.OfficialStampBadge
 import io.appfactory.inkform.ui.components.VectorSignaturePreview
+import io.appfactory.inkform.ui.components.localizedDisplayLabel
 import io.appfactory.inkform.ui.theme.highContrastBrassInk
 
 private enum class VaultViewMode {
@@ -291,13 +292,14 @@ private fun ProfileCardHeader(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
+            val localizedLabel = profile.localizedDisplayLabel()
             Text(
-                text = "${profile.label} • ${stringResource(profile.category.displayLabelRes)}",
+                text = "$localizedLabel • ${stringResource(profile.category.displayLabelRes)}",
                 style = MaterialTheme.typography.labelSmall,
                 color = highContrastBrassInk(),
             )
             Text(
-                text = profile.fullName.ifBlank { profile.label },
+                text = profile.fullName.ifBlank { localizedLabel },
                 style = MaterialTheme.typography.titleMedium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -573,12 +575,13 @@ private fun SignatureVaultCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                val sigLabel = signature.localizedDisplayLabel()
                 Text(
                     text =
                     if (signature.isInitials) {
-                        stringResource(R.string.vault_signature_initials_format, signature.label)
+                        stringResource(R.string.vault_signature_initials_format, sigLabel)
                     } else {
-                        signature.label
+                        sigLabel
                     },
                     style = MaterialTheme.typography.titleSmall,
                     maxLines = 1,

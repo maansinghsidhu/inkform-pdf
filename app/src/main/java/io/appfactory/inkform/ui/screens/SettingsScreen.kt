@@ -193,6 +193,9 @@ private fun AccountAndSyncSection(
 ) {
     val caps = settingsState.authCapabilities
     val account = settingsState.accountState
+    val modeTitle = caps.modeTitleRes.takeIf { it != 0 }?.let { stringResource(it) } ?: caps.modeTitle
+    val modeDescription =
+        caps.modeDescriptionRes.takeIf { it != 0 }?.let { stringResource(it) } ?: caps.modeDescription
 
     Surface(
         shape = RoundedCornerShape(16.dp),
@@ -219,7 +222,7 @@ private fun AccountAndSyncSection(
                         style = MaterialTheme.typography.titleMedium,
                     )
                     Text(
-                        text = caps.modeTitle,
+                        text = modeTitle,
                         style = MaterialTheme.typography.labelSmall,
                         color = highContrastBrassInk(),
                     )
@@ -228,7 +231,7 @@ private fun AccountAndSyncSection(
 
             if (!caps.supportsCloudAuth) {
                 Text(
-                    text = caps.modeDescription,
+                    text = modeDescription,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -248,7 +251,7 @@ private fun AccountAndSyncSection(
             } else {
                 CloudAccountCardContent(
                     account = account,
-                    description = caps.modeDescription,
+                    description = modeDescription,
                     isSyncing = settingsState.isSyncingBackup,
                     onOpenAuthScreen = onOpenAuthScreen,
                     onExportBackup = onExportBackup,

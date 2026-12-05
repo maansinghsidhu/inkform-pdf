@@ -486,4 +486,65 @@
     <string name="comp_vision_pro">Cualquier PDF o escaneo</string>
     <string name="comp_batch">Autorrelleno por lotes multificha</string>
     <string name="comp_biometric">Bóveda biométrica, sellos y SHA-256</string>
+
+    <!-- Audit: Localized Capabilities & Status Messages -->
+    <string name="settings_foss_mode_title" formatted="false">Bóveda 100% sin conexión</string>
+    <string name="settings_foss_mode_desc">Todos tus PDF, firmas y perfiles AES-256 permanecen estrictamente en tu dispositivo. Exporta copias locales en cualquier momento sin acceso a red.</string>
+    <string name="settings_play_mode_title_live">Sincronización InkForm Cloud</string>
+    <string name="settings_play_mode_title_preview">Vista previa de sincronización sin conexión</string>
+    <string name="settings_play_mode_desc" formatted="false">Copia en la nube cifrada opcional para tus perfiles y firmas. El relleno y firma de PDF siguen 100% sin conexión.</string>
+    <string name="starter_signature_sample_label">Elena Vance (Ejemplo)</string>
+    <string name="status_unable_switch_plan">No se puede cambiar de plan ahora</string>
+    <string name="status_pro_verified">Suscripción Pro Visión verificada</string>
+    <string name="status_no_prior_purchase">No se encontró compra previa en Play. Prueba Pro gratis en la vista previa.</string>
+    <string name="status_unable_check_purchase">No se pudo comprobar el estado de compra ahora</string>
+    <string name="status_unable_save_pref">No se pudo guardar la preferencia</string>
+    <string name="status_signed_in_format">Sesión iniciada como %1$s</string>
+    <string name="status_account_ready_format">Cuenta lista: bienvenida/o, %1$s</string>
+    <string name="status_signed_out">Sesión cerrada. Tus formularios y perfiles siguen seguros en el dispositivo.</string>
+    <string name="status_unable_sign_out">No se pudo cerrar sesión ahora</string>
+    <string name="status_account_deleted">Cuenta en la nube eliminada. Los archivos locales siguen seguros aquí.</string>
+    <string name="status_backup_failed">No se pudo completar la copia de seguridad</string>
+    <string name="status_cache_cleared_format">Caché temporal de escaneo borrada (%1$d elemento(s))</string>
+    <string name="status_cache_already_clean">La caché temporal ya está limpia</string>
+    <string name="status_vault_init_error">Error al inicializar la bóveda</string>
+    <string name="status_vault_obs_error">Error al observar la bóveda</string>
+    <string name="status_vault_switch_error">Error al cambiar el perfil predeterminado</string>
+    <string name="status_vault_delete_profile_error">Error al eliminar el perfil</string>
+    <string name="status_vault_delete_sig_error">Error al eliminar la firma</string>
+    <string name="status_vault_delete_stamp_error">Error al eliminar el sello</string>
+    <string name="status_vault_profile_saved_format">Perfil cifrado «%1$s» guardado</string>
+    <string name="status_vault_encrypt_error">No se pudo cifrar el perfil</string>
+    <string name="status_vault_sig_saved_format">«%1$s» guardado</string>
+    <string name="status_vault_sig_save_error">No se pudo guardar la firma</string>
+    <string name="status_vault_stamp_saved_format">Sello «%1$s» guardado</string>
+    <string name="status_vault_stamp_save_error">No se pudo guardar el sello</string>
+    <string name="status_vault_unlocked">Bóveda desbloqueada</string>
+    <string name="status_editor_load_form_error">Error al cargar el formulario</string>
+    <string name="status_editor_load_ann_error">Error al cargar las anotaciones</string>
+    <string name="status_editor_save_mark_error">No se pudo guardar la marca</string>
+    <string name="status_editor_save_text_error">No se pudo guardar el campo de texto</string>
+    <string name="status_editor_move_ann_error">No se pudo mover la anotación</string>
+    <string name="status_editor_delete_ann_error">No se pudo eliminar la anotación</string>
+    <string name="status_editor_restore_ann_error">No se pudo restaurar la anotación</string>
+    <string name="status_editor_no_fields">No se detectaron campos en blanco en esta página</string>
+    <string name="status_editor_detected_fields_format">Se detectaron %1$d campos (%2$s)</string>
+    <string name="status_editor_field_scan_error">Falló el escaneo de campos</string>
+    <string name="status_editor_export_error">Error al exportar</string>
+    <string name="status_editor_render_error">Error al renderizar la página PDF</string>
+    <string name="status_editor_autofilled_format">Se autorrellenaron %1$d campo(s) en la página</string>
+    <string name="status_editor_autofill_error">Falló el autorrelleno</string>
+    <string name="status_scan_decode_error">No se pudo decodificar la imagen seleccionada</string>
+    <string name="status_scan_cleanup_error">Falló la limpieza del escaneo</string>
+    <string name="status_scan_save_error">No se pudo guardar el escaneo</string>
+    <string name="status_desk_open_form_error">No se pudo abrir la plantilla del formulario</string>
+    <string name="status_desk_import_pdf_error">Error al importar el PDF</string>
+    <string name="status_desk_delete_doc_error">No se pudo eliminar el documento</string>
+    <string name="status_desk_open_recent_error">No se pudo abrir el formulario</string>
+    <string name="status_desk_export_error">Error al exportar el PDF</string>
+    <string name="status_desk_batch_packet_title">Paquete de Incorporación y Alquiler</string>
+    <string name="status_desk_batch_filled_format">Relleno por lotes de %1$d campos en %2$d formularios</string>
+    <string name="status_desk_batch_error">Falló el relleno por lotes</string>
+    <string name="status_backup_local_summary_format">%1$d perfil(es) y %2$d formulario(s) guardados localmente</string>
+    <string name="status_backup_local_dest_format">Almacenamiento del dispositivo (%1$s)</string>
 </resources>

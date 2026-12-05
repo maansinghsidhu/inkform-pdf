@@ -8,44 +8,187 @@ appId: io.appfactory.inkform
     visible: "InkForm"
     timeout: 15000
 
+- assertVisible: "FREE TIER"
 - assertVisible: "Open PDF"
 - assertVisible: "Snap Paper"
 - assertVisible: "Residential Lease Renewal & Addendum"
 - assertNotVisible: "Sign In / Create Account"
 - assertNotVisible: "InkForm Plans"
-- takeScreenshot: maestro-artifacts/01-desk-home
+- takeScreenshot: maestro-artifacts/buttons/01_desk_home
 
-# Open interactive offline demo form from Desk
+# Tap FREE TIER badge -> verify Pro Feature Preview sheet opens and closes
+- tapOn:
+    id: "desk_tier_badge"
+- extendedWaitUntil:
+    visible: "InkForm Pro Vision"
+    timeout: 10000
+- assertVisible: "Compare Plans"
+- takeScreenshot: maestro-artifacts/buttons/02_desk_pro_sheet
+- tapOn: "Close"
+- extendedWaitUntil:
+    visible: "Open PDF"
+    timeout: 10000
+
+# Switch active profile on Desk strip
+- tapOn: "Business (Elena Vance)"
+- takeScreenshot: maestro-artifacts/buttons/03_desk_profile_switch
+
+# Open interactive offline multi-page demo form from Desk
 - tapOn: "Residential Lease Renewal & Addendum"
-
-# Verify Editor opens cleanly with top bar and tool dock
 - extendedWaitUntil:
     visible: "Back to Desk"
     timeout: 15000
-
 - assertVisible: "Export PDF"
-- assertVisible: "Text"
-- assertVisible: "Check"
-- assertVisible: "Cross"
+- assertVisible: "Auto-Fill (Pro)"
+- assertVisible: "Page 1 / 2"
+- takeScreenshot: maestro-artifacts/buttons/04_editor_loaded
 
-# Select Check tool and place a checkmark on the rendered page
+# Navigate to Page 2 and back to Page 1
+- tapOn: "Next page"
 - extendedWaitUntil:
-    visible: "Form page 1"
+    visible: "Page 2 / 2"
     timeout: 10000
-- tapOn: "Check"
+- assertVisible: "Form page 2"
+- takeScreenshot: maestro-artifacts/buttons/05_editor_page2
+- tapOn: "Previous page"
+- extendedWaitUntil:
+    visible: "Page 1 / 2"
+    timeout: 10000
+
+# Cycle zoom 1.0x -> 1.5x -> 1.9x -> 1.0x (swipe dock right to reveal Zoom & Sign/Stamp)
+- swipe:
+    start: "85%, 91%"
+    end: "15%, 91%"
+    duration: 350
+- extendedWaitUntil:
+    visible: "1.0x"
+    timeout: 6000
+- tapOn: "1.0x"
+- extendedWaitUntil:
+    visible: "1.5x"
+    timeout: 6000
+- takeScreenshot: maestro-artifacts/buttons/06_editor_zoom
+- tapOn: "1.5x"
+- extendedWaitUntil:
+    visible: "1.9x"
+    timeout: 6000
+- tapOn: "1.9x"
+- extendedWaitUntil:
+    visible: "1.0x"
+    timeout: 6000
+
+# Scroll dock back left to Text tool and place text using 1-Tap Quick Insert chip
+- swipe:
+    start: "15%, 91%"
+    end: "85%, 91%"
+    duration: 350
+- extendedWaitUntil:
+    visible: "Text"
+    timeout: 6000
+- tapOn: "Text"
 - tapOn: "Form page 1"
+- extendedWaitUntil:
+    visible: "Place Form Text"
+    timeout: 10000
+- tapOn: "Name"
+- assertVisible: "Elena Vance"
+- takeScreenshot: maestro-artifacts/buttons/07_editor_text_dialog
+- tapOn: "Place"
+- extendedWaitUntil:
+    visible: "Text field: Elena Vance"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/08_editor_text_placed
+
+# Select placed text annotation -> Remove -> Undo restore
+- tapOn: "Text field: Elena Vance"
+- extendedWaitUntil:
+    visible: "Remove"
+    timeout: 6000
+- tapOn: "Remove"
+- extendedWaitUntil:
+    visible: "Undo"
+    timeout: 6000
+- assertVisible: "Annotation removed"
+- takeScreenshot: maestro-artifacts/buttons/09_editor_undo_bar
+- tapOn: "Undo"
+- extendedWaitUntil:
+    visible: "Text field: Elena Vance"
+    timeout: 6000
+
+# Place Checkmark, Date, and Signature annotations
+- tapOn: "Check"
+- tapOn:
+    point: "35%, 42%"
 - extendedWaitUntil:
     visible: "Checkmark"
     timeout: 10000
-- takeScreenshot: maestro-artifacts/02-pdf-editor
+- takeScreenshot: maestro-artifacts/buttons/10_editor_check_placed
 
-# Return to Desk and verify opened document appears on Recent Drafting Desk
+- tapOn: "Date"
+- tapOn:
+    point: "65%, 42%"
+- extendedWaitUntil:
+    visible: "Date field"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/11_editor_date_placed
+
+- swipe:
+    start: "85%, 91%"
+    end: "15%, 91%"
+    duration: 350
+- extendedWaitUntil:
+    visible: "Sign"
+    timeout: 6000
+- tapOn: "Sign"
+- tapOn:
+    point: "45%, 65%"
+- extendedWaitUntil:
+    visible: "Signature"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/12_editor_signature_placed
+
+# Verify Free-tier Pro gate on Stamp tool
+- extendedWaitUntil:
+    visible: "Stamp (Pro)"
+    timeout: 6000
+- tapOn: "Stamp (Pro)"
+- extendedWaitUntil:
+    visible: "InkForm Pro Vision"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/13_editor_stamp_pro_gate
+- tapOn: "Close"
+- extendedWaitUntil:
+    visible: "Export PDF"
+    timeout: 10000
+
+# Export flattened PDF and verify SHA-256 export dialog
+- tapOn: "Export PDF"
+- extendedWaitUntil:
+    visible: "Flattened PDF Ready"
+    timeout: 15000
+- assertVisible: "SHA-256"
+- assertVisible: "Share PDF"
+- takeScreenshot: maestro-artifacts/buttons/14_editor_export_dialog
+- tapOn: "Done"
+
+# Return to Desk and verify Recent Drafting Desk shows SIGNED document
 - tapOn: "Back to Desk"
 - extendedWaitUntil:
     visible: "InkForm"
     timeout: 10000
-- assertVisible: "Recent Drafting Desk"
 - scrollUntilVisible:
     element: "Fill & Sign"
     direction: DOWN
-- assertVisible: "Fill & Sign"
+- assertVisible: "SIGNED"
+- takeScreenshot: maestro-artifacts/buttons/15_desk_recent_signed
+
+# Delete document from Desk and verify empty state returns
+- tapOn: "Delete document"
+- extendedWaitUntil:
+    visible: "Delete Document?"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/16_desk_delete_dialog
+- tapOn: "Delete"
+- extendedWaitUntil:
+    visible: "Your Drafting Desk is Ready"
+    timeout: 10000

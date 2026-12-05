@@ -486,4 +486,65 @@
     <string name="comp_vision_pro">أي PDF أو مسح</string>
     <string name="comp_batch">تعبئة دفعية لحزم النماذج</string>
     <string name="comp_biometric">خزنة بيومترية وأختام وSHA-256</string>
+
+    <!-- Audit: Localized Capabilities & Status Messages -->
+    <string name="settings_foss_mode_title" formatted="false">خزنة جهاز دون اتصال 100%</string>
+    <string name="settings_foss_mode_desc">تبقى جميع ملفات PDF والتوقيعات وملفات التعريف المشفرة AES-256 على جهازك فقط. صدّر نسخًا احتياطية محمولة في أي وقت دون اتصال بالشبكة.</string>
+    <string name="settings_play_mode_title_live">مزامنة InkForm السحابية</string>
+    <string name="settings_play_mode_title_preview">معاينة المزامنة المحلية أولاً</string>
+    <string name="settings_play_mode_desc" formatted="false">نسخ احتياطي سحابي مشفر اختياري لملفاتك وتوقيعاتك. يظل تعبئة وتوقيع PDF دون اتصال 100%.</string>
+    <string name="starter_signature_sample_label">Elena Vance (نموذج)</string>
+    <string name="status_unable_switch_plan">تعذر تبديل الخطة الآن</string>
+    <string name="status_pro_verified">تم التحقق من صلاحية Pro Vision</string>
+    <string name="status_no_prior_purchase">لم يُعثر على شراء سابق في Play. جرّب Pro مجانًا عبر معاينة الخطط.</string>
+    <string name="status_unable_check_purchase">تعذر التحقق من حالة الشراء الآن</string>
+    <string name="status_unable_save_pref">تعذر حفظ التفضيل</string>
+    <string name="status_signed_in_format">تم تسجيل الدخول باسم %1$s</string>
+    <string name="status_account_ready_format">الحساب جاهز — مرحبًا، %1$s</string>
+    <string name="status_signed_out">تم تسجيل الخروج. تبقى نماذجك وملفاتك بأمان على هذا الجهاز.</string>
+    <string name="status_unable_sign_out">تعذر تسجيل الخروج الآن</string>
+    <string name="status_account_deleted">تم حذف الحساب السحابي. تبقى الملفات المحلية بأمان على هذا الجهاز.</string>
+    <string name="status_backup_failed">تعذر إكمال النسخ الاحتياطي</string>
+    <string name="status_cache_cleared_format">تم مسح ذاكرة المسح المؤقتة (%1$d عنصر)</string>
+    <string name="status_cache_already_clean">الذاكرة المؤقتة نظيفة بالفعل</string>
+    <string name="status_vault_init_error">فشل تهيئة الخزنة</string>
+    <string name="status_vault_obs_error">خطأ في مراقبة الخزنة</string>
+    <string name="status_vault_switch_error">فشل تبديل الملف الافتراضي</string>
+    <string name="status_vault_delete_profile_error">فشل حذف الملف الشخصي</string>
+    <string name="status_vault_delete_sig_error">فشل حذف التوقيع</string>
+    <string name="status_vault_delete_stamp_error">فشل حذف الختم</string>
+    <string name="status_vault_profile_saved_format">تم حفظ الملف المشفر \'%1$s\'</string>
+    <string name="status_vault_encrypt_error">تعذر تشفير الملف</string>
+    <string name="status_vault_sig_saved_format">تم حفظ \'%1$s\'</string>
+    <string name="status_vault_sig_save_error">تعذر حفظ التوقيع</string>
+    <string name="status_vault_stamp_saved_format">تم حفظ الختم \'%1$s\'</string>
+    <string name="status_vault_stamp_save_error">تعذر حفظ الختم</string>
+    <string name="status_vault_unlocked">تم فتح الخزنة</string>
+    <string name="status_editor_load_form_error">فشل تحميل النموذج</string>
+    <string name="status_editor_load_ann_error">فشل تحميل التعليقات التوضيحية</string>
+    <string name="status_editor_save_mark_error">تعذر حفظ العلامة</string>
+    <string name="status_editor_save_text_error">تعذر حفظ حقل النص</string>
+    <string name="status_editor_move_ann_error">تعذر نقل التعليق التوضيحي</string>
+    <string name="status_editor_delete_ann_error">تعذر حذف التعليق التوضيحي</string>
+    <string name="status_editor_restore_ann_error">تعذر استعادة التعليق التوضيحي</string>
+    <string name="status_editor_no_fields">لم يتم العثور على حقول فارغة في هذه الصفحة</string>
+    <string name="status_editor_detected_fields_format">تم اكتشاف %1$d حقول (%2$s)</string>
+    <string name="status_editor_field_scan_error">فشل مسح الحقول</string>
+    <string name="status_editor_export_error">فشل التصدير</string>
+    <string name="status_editor_render_error">فشل عرض صفحة PDF</string>
+    <string name="status_editor_autofilled_format">تمت التعبئة التلقائية لـ %1$d حقل في الصفحة</string>
+    <string name="status_editor_autofill_error">فشلت التعبئة التلقائية</string>
+    <string name="status_scan_decode_error">تعذر فك ترميز الصورة المحددة</string>
+    <string name="status_scan_cleanup_error">فشل تحسين المسح الضوئي</string>
+    <string name="status_scan_save_error">تعذر حفظ المسح الضوئي</string>
+    <string name="status_desk_open_form_error">تعذر فتح قالب النموذج</string>
+    <string name="status_desk_import_pdf_error">فشل استيراد PDF</string>
+    <string name="status_desk_delete_doc_error">تعذر حذف المستند</string>
+    <string name="status_desk_open_recent_error">تعذر فتح النموذج</string>
+    <string name="status_desk_export_error">فشل تصدير PDF</string>
+    <string name="status_desk_batch_packet_title">حزمة الإعداد وعقد الإيجار</string>
+    <string name="status_desk_batch_filled_format">تمت تعبئة %1$d حقلاً عبر %2$d نماذج</string>
+    <string name="status_desk_batch_error">فشلت التعبئة الدفعية</string>
+    <string name="status_backup_local_summary_format">تم حفظ %1$d ملف و%2$d نموذج محليًا</string>
+    <string name="status_backup_local_dest_format">تخزين الجهاز (%1$s)</string>
 </resources>

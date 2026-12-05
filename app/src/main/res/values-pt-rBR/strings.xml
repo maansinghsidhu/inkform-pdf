@@ -126,7 +126,7 @@
 
     <!-- Editor Tools -->
     <string name="tool_text">Texto</string>
-    <string name="tool_check">Check</string>
+    <string name="tool_check">Marca</string>
     <string name="tool_cross">Xis</string>
     <string name="tool_date">Data</string>
     <string name="tool_sign">Assinar</string>
@@ -486,4 +486,65 @@
     <string name="comp_vision_pro">Qualquer PDF ou scan</string>
     <string name="comp_batch">Preenchimento em lote de pacotes</string>
     <string name="comp_biometric">Cofre biométrico, carimbos e SHA-256</string>
+
+    <!-- Audit: Localized Capabilities & Status Messages -->
+    <string name="settings_foss_mode_title" formatted="false">Cofre 100% Offline no Dispositivo</string>
+    <string name="settings_foss_mode_desc">Todos os PDFs, assinaturas e perfis AES-256 ficam estritamente no seu aparelho. Exporte backups portáteis quando quiser sem rede.</string>
+    <string name="settings_play_mode_title_live">Sincronização InkForm Cloud</string>
+    <string name="settings_play_mode_title_preview">Prévia de Sincronização Offline</string>
+    <string name="settings_play_mode_desc" formatted="false">Backup criptografado opcional na nuvem para perfis e assinaturas. O preenchimento e assinatura continuam 100% offline.</string>
+    <string name="starter_signature_sample_label">Elena Vance (Exemplo)</string>
+    <string name="status_unable_switch_plan">Não foi possível trocar de plano agora</string>
+    <string name="status_pro_verified">Assinatura Pro Visão verificada</string>
+    <string name="status_no_prior_purchase">Nenhuma compra anterior no Play encontrada. Teste o Pro grátis na prévia.</string>
+    <string name="status_unable_check_purchase">Não foi possível verificar o status da compra agora</string>
+    <string name="status_unable_save_pref">Não foi possível salvar a preferência</string>
+    <string name="status_signed_in_format">Conectado como %1$s</string>
+    <string name="status_account_ready_format">Conta pronta — bem-vindo(a), %1$s</string>
+    <string name="status_signed_out">Desconectado. Seus formulários e perfis permanecem seguros no aparelho.</string>
+    <string name="status_unable_sign_out">Não foi possível sair agora</string>
+    <string name="status_account_deleted">Conta na nuvem excluída. Arquivos locais permanecem seguros aqui.</string>
+    <string name="status_backup_failed">Não foi possível concluir o backup</string>
+    <string name="status_cache_cleared_format">Cache temporário limpo (%1$d item(ns))</string>
+    <string name="status_cache_already_clean">O cache temporário já está limpo</string>
+    <string name="status_vault_init_error">Falha ao inicializar o cofre</string>
+    <string name="status_vault_obs_error">Erro ao observar o cofre</string>
+    <string name="status_vault_switch_error">Falha ao trocar perfil padrão</string>
+    <string name="status_vault_delete_profile_error">Falha ao excluir perfil</string>
+    <string name="status_vault_delete_sig_error">Falha ao excluir assinatura</string>
+    <string name="status_vault_delete_stamp_error">Falha ao excluir carimbo</string>
+    <string name="status_vault_profile_saved_format">Perfil criptografado \'%1$s\' salvo</string>
+    <string name="status_vault_encrypt_error">Não foi possível criptografar o perfil</string>
+    <string name="status_vault_sig_saved_format">\'%1$s\' salva</string>
+    <string name="status_vault_sig_save_error">Não foi possível salvar a assinatura</string>
+    <string name="status_vault_stamp_saved_format">Carimbo \'%1$s\' salvo</string>
+    <string name="status_vault_stamp_save_error">Não foi possível salvar o carimbo</string>
+    <string name="status_vault_unlocked">Cofre desbloqueado</string>
+    <string name="status_editor_load_form_error">Falha ao carregar formulário</string>
+    <string name="status_editor_load_ann_error">Falha ao carregar anotações</string>
+    <string name="status_editor_save_mark_error">Não foi possível salvar a marca</string>
+    <string name="status_editor_save_text_error">Não foi possível salvar o campo de texto</string>
+    <string name="status_editor_move_ann_error">Não foi possível mover a anotação</string>
+    <string name="status_editor_delete_ann_error">Não foi possível excluir a anotação</string>
+    <string name="status_editor_restore_ann_error">Não foi possível restaurar a anotação</string>
+    <string name="status_editor_no_fields">Nenhum campo em branco inferido nesta página</string>
+    <string name="status_editor_detected_fields_format">%1$d campos detectados (%2$s)</string>
+    <string name="status_editor_field_scan_error">Falha na leitura de campos</string>
+    <string name="status_editor_export_error">Falha na exportação</string>
+    <string name="status_editor_render_error">Falha ao renderizar página PDF</string>
+    <string name="status_editor_autofilled_format">%1$d campo(s) preenchido(s) automaticamente</string>
+    <string name="status_editor_autofill_error">Falha no autopreenchimento</string>
+    <string name="status_scan_decode_error">Não foi possível decodificar a imagem selecionada</string>
+    <string name="status_scan_cleanup_error">Falha ao limpar digitalização</string>
+    <string name="status_scan_save_error">Não foi possível salvar a digitalização</string>
+    <string name="status_desk_open_form_error">Não foi possível abrir o modelo</string>
+    <string name="status_desk_import_pdf_error">Falha ao importar PDF</string>
+    <string name="status_desk_delete_doc_error">Não foi possível excluir o documento</string>
+    <string name="status_desk_open_recent_error">Não foi possível abrir o formulário</string>
+    <string name="status_desk_export_error">Falha ao exportar PDF</string>
+    <string name="status_desk_batch_packet_title">Pacote de Integração e Locação</string>
+    <string name="status_desk_batch_filled_format">Preenchidos em lote %1$d campos em %2$d formulários</string>
+    <string name="status_desk_batch_error">Falha no preenchimento em lote</string>
+    <string name="status_backup_local_summary_format">%1$d perfil(is) e %2$d formulário(s) salvos localmente</string>
+    <string name="status_backup_local_dest_format">Armazenamento do aparelho (%1$s)</string>
 </resources>

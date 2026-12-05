@@ -7,6 +7,7 @@ import android.provider.OpenableColumns
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.appfactory.inkform.R
 import io.appfactory.inkform.data.BatchPacketRequest
 import io.appfactory.inkform.data.FormPacketService
 import io.appfactory.inkform.data.InkFormRepository
@@ -16,6 +17,7 @@ import io.appfactory.inkform.data.vision.PaperFormImageProcessor
 import io.appfactory.inkform.domain.demo.DemoFormCatalog
 import io.appfactory.inkform.domain.model.FormDocument
 import io.appfactory.inkform.domain.model.PaperCleanupMode
+import io.appfactory.inkform.platform.localizedString
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -29,6 +31,7 @@ class DeskAndScannerViewModel(
     private val packetService: FormPacketService,
     private val tempScanCache: TempScanCache? = null,
     private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+    private val appContext: Context? = null,
 ) : ViewModel() {
     private val initialTab =
         savedStateHandle
@@ -81,11 +84,12 @@ class DeskAndScannerViewModel(
 
     private fun handleScannerAction(action: DeskAction): Boolean = when (action) {
         is DeskAction.ProcessImageUri -> {
-            val appContext = action.context.applicationContext
-            launchGuarded("Could not decode selected image") {
+            val ctx = action.context.applicationContext
+            val msg = appContext.localizedString(R.string.status_scan_decode_error, "Could not decode selected image")
+            launchGuarded(msg) {
                 val bitmap =
-                    withContext(Dispatchers.IO) { PaperBitmapDecoder.decodeFromUri(appContext, action.uri) }
-                        ?: error("Could not decode selected image.")
+                    withContext(Dispatchers.IO) { PaperBitmapDecoder.decodeFromUri(ctx, action.uri) }
+                        ?: error(msg)
                 processBitmap(bitmap, switchToScanner = true)
             }
             true
@@ -127,8 +131,9 @@ class DeskAndScannerViewModel(
                 savedStateHandle[KEY_PENDING_SCAN_PATH] = tempPath
                 _uiState.update { it.copy(scannedPreviewBitmap = cleaned, isProcessingScan = false) }
             }.onFailure { err ->
+                val fallback = appContext.localizedString(R.string.status_scan_cleanup_error, "Scan cleanup failed")
                 _uiState.update {
-                    it.copy(isProcessingScan = false, statusMessage = err.message ?: "Scan cleanup failed")
+                    it.copy(isProcessingScan = false, statusMessage = err.message ?: fallback)
                 }
             }
         }
@@ -141,7 +146,9 @@ class DeskAndScannerViewModel(
                 _uiState.update { it.copy(currentTab = action.tab) }
             }
             is DeskAction.OpenDemoForm ->
-                launchGuarded("Unable to open form template") {
+                launchGuarded(
+                    appContext.localizedString(R.string.status_desk_open_form_error, "Unable to open form template"),
+                ) {
                     val doc = repository.openOrCreateDemoForm(action.template)
                     action.onOpened(doc.id)
                 }
@@ -151,9 +158,13 @@ class DeskAndScannerViewModel(
             is DeskAction.RunBatchPacket -> runBatchPacket(action)
             is DeskAction.DismissBatchResult -> _uiState.update { it.copy(lastBatchResult = null) }
             is DeskAction.DeleteDocument ->
-                launchGuarded("Unable to delete document") { packetService.deleteDocument(action.docId) }
+                launchGuarded(
+                    appContext.localizedString(R.string.status_desk_delete_doc_error, "Unable to delete document"),
+                ) { packetService.deleteDocument(action.docId) }
             is DeskAction.OpenMostRecentOrDefault ->
-                launchGuarded("Unable to open form") {
+                launchGuarded(
+                    appContext.localizedString(R.string.status_desk_open_recent_error, "Unable to open form"),
+                ) {
                     val recent = packetService.getMostRecentDocumentId()
                     val targetId = recent ?: repository.openOrCreateDemoForm(DemoFormCatalog.allTemplates.first()).id
                     action.onOpened(targetId)
@@ -165,12 +176,12 @@ class DeskAndScannerViewModel(
     }
 
     private fun importPdf(
-        appContext: Context,
+        ctx: Context,
         uri: Uri,
         onOpened: (String) -> Unit,
     ) {
-        launchGuarded("Failed to import PDF") {
-            val name = withContext(Dispatchers.IO) { resolvePdfDisplayName(appContext, uri) } ?: "Imported PDF"
+        launchGuarded(appContext.localizedString(R.string.status_desk_import_pdf_error, "Failed to import PDF")) {
+            val name = withContext(Dispatchers.IO) { resolvePdfDisplayName(ctx, uri) } ?: "Imported PDF"
             val doc = repository.importPdfDocument(uri, name)
             onOpened(doc.id)
         }
@@ -200,8 +211,9 @@ class DeskAndScannerViewModel(
                     )
                 }
             }.onFailure { err ->
+                val fallback = appContext.localizedString(R.string.status_scan_cleanup_error, "Scan cleanup failed")
                 _uiState.update {
-                    it.copy(isProcessingScan = false, statusMessage = err.message ?: "Scan cleanup failed")
+                    it.copy(isProcessingScan = false, statusMessage = err.message ?: fallback)
                 }
             }
         }
@@ -236,8 +248,9 @@ class DeskAndScannerViewModel(
                 }
                 onOpened(doc.id)
             }.onFailure { err ->
+                val fallback = appContext.localizedString(R.string.status_scan_save_error, "Unable to save scan")
                 _uiState.update {
-                    it.copy(isProcessingScan = false, statusMessage = err.message ?: "Unable to save scan")
+                    it.copy(isProcessingScan = false, statusMessage = err.message ?: fallback)
                 }
             }
         }
@@ -267,7 +280,8 @@ class DeskAndScannerViewModel(
                     )
                 }
             }.onFailure { err ->
-                _uiState.update { it.copy(isExporting = false, statusMessage = err.message ?: "PDF export failed") }
+                val fallback = appContext.localizedString(R.string.status_desk_export_error, "PDF export failed")
+                _uiState.update { it.copy(isExporting = false, statusMessage = err.message ?: fallback) }
             }
         }
     }
@@ -275,10 +289,12 @@ class DeskAndScannerViewModel(
     private fun runBatchPacket(action: DeskAction.RunBatchPacket) {
         viewModelScope.launch {
             _uiState.update { it.copy(isRunningBatch = true) }
+            val packetTitle =
+                appContext.localizedString(R.string.status_desk_batch_packet_title, "Onboarding & Lease Packet")
             runCatching {
                 packetService.runBatchPacketAutoFill(
                     BatchPacketRequest(
-                        packetTitle = "Onboarding & Lease Packet",
+                        packetTitle = packetTitle,
                         templates = DemoFormCatalog.allTemplates,
                         profile = action.profile,
                         todayFormatted = action.todayFormatted,
@@ -287,17 +303,24 @@ class DeskAndScannerViewModel(
                     ),
                 )
             }.onSuccess { result ->
+                val msg =
+                    appContext.localizedString(
+                        R.string.status_desk_batch_filled_format,
+                        "Batch filled ${result.totalFieldsApplied} fields across " +
+                            "${result.documentsUpdated} forms",
+                        result.totalFieldsApplied,
+                        result.documentsUpdated,
+                    )
                 _uiState.update {
                     it.copy(
                         isRunningBatch = false,
                         lastBatchResult = result,
-                        statusMessage =
-                        "Batch filled ${result.totalFieldsApplied} fields across " +
-                            "${result.documentsUpdated} forms",
+                        statusMessage = msg,
                     )
                 }
             }.onFailure { err ->
-                _uiState.update { it.copy(isRunningBatch = false, statusMessage = err.message ?: "Batch fill failed") }
+                val fallback = appContext.localizedString(R.string.status_desk_batch_error, "Batch fill failed")
+                _uiState.update { it.copy(isRunningBatch = false, statusMessage = err.message ?: fallback) }
             }
         }
     }

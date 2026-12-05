@@ -3,8 +3,10 @@
 package io.appfactory.inkform.ui
 
 import android.app.Activity
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.appfactory.inkform.R
 import io.appfactory.inkform.data.VaultRepository
 import io.appfactory.inkform.data.prefs.DateFormatPreset
 import io.appfactory.inkform.data.prefs.InkFormPreferences
@@ -18,6 +20,7 @@ import io.appfactory.inkform.platform.CloudBackupSnapshotRequest
 import io.appfactory.inkform.platform.DeleteAccountOutcome
 import io.appfactory.inkform.platform.EntitlementRepository
 import io.appfactory.inkform.platform.EntitlementSource
+import io.appfactory.inkform.platform.localizedString
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -64,6 +67,12 @@ class SettingsViewModel(
     private val cloudBackupRepository: CloudBackupRepository,
     private val onClearCache: () -> Int = { 0 },
 ) : ViewModel() {
+    private var appContext: Context? = null
+
+    internal fun attachStringContext(context: Context) {
+        appContext = context.applicationContext
+    }
+
     private val _uiState =
         MutableStateFlow(
             SettingsUiState(
@@ -106,7 +115,14 @@ class SettingsViewModel(
     fun setPreviewTier(tier: AppTier) {
         viewModelScope.launch {
             runCatching { entitlementRepository.setPreviewTier(tier) }
-                .onFailure { _uiState.update { it.copy(statusMessage = "Unable to switch plan right now") } }
+                .onFailure {
+                    val msg =
+                        appContext.localizedString(
+                            R.string.status_unable_switch_plan,
+                            "Unable to switch plan right now",
+                        )
+                    _uiState.update { it.copy(statusMessage = msg) }
+                }
         }
     }
 
@@ -126,14 +142,26 @@ class SettingsViewModel(
         viewModelScope.launch {
             runCatching { entitlementRepository.refreshEntitlements() }
                 .onSuccess {
-                    val label = if (_uiState.value.tier == AppTier.PRO) {
-                        "Pro Vision entitlement verified"
-                    } else {
-                        "No prior Play purchase found. Try Pro free using Plan Preview."
-                    }
+                    val label =
+                        if (_uiState.value.tier == AppTier.PRO) {
+                            appContext.localizedString(
+                                R.string.status_pro_verified,
+                                "Pro Vision entitlement verified",
+                            )
+                        } else {
+                            appContext.localizedString(
+                                R.string.status_no_prior_purchase,
+                                "No prior Play purchase found. Try Pro free using Plan Preview.",
+                            )
+                        }
                     _uiState.update { it.copy(statusMessage = label) }
                 }.onFailure {
-                    _uiState.update { it.copy(statusMessage = "Unable to check purchase status right now") }
+                    val msg =
+                        appContext.localizedString(
+                            R.string.status_unable_check_purchase,
+                            "Unable to check purchase status right now",
+                        )
+                    _uiState.update { it.copy(statusMessage = msg) }
                 }
         }
     }
@@ -152,7 +180,8 @@ class SettingsViewModel(
                     is SettingsPreferenceAction.SetHapticsEnabled -> preferences.setHapticsEnabled(action.enabled)
                 }
             }.onFailure {
-                _uiState.update { it.copy(statusMessage = "Unable to save preference") }
+                val msg = appContext.localizedString(R.string.status_unable_save_pref, "Unable to save preference")
+                _uiState.update { it.copy(statusMessage = msg) }
             }
         }
     }
@@ -163,11 +192,17 @@ class SettingsViewModel(
             accountAuthRepository
                 .signIn(activity)
                 .onSuccess { signed ->
+                    val msg =
+                        appContext.localizedString(
+                            R.string.status_signed_in_format,
+                            "Signed in as ${signed.displayName}",
+                            signed.displayName,
+                        )
                     _uiState.update {
                         it.copy(
                             isAuthBusy = false,
                             showAuthScreen = false,
-                            statusMessage = "Signed in as ${signed.displayName}",
+                            statusMessage = msg,
                         )
                     }
                 }.onFailure { err ->
@@ -191,11 +226,17 @@ class SettingsViewModel(
             accountAuthRepository
                 .signInWithEmail(email, password)
                 .onSuccess { signed ->
+                    val msg =
+                        appContext.localizedString(
+                            R.string.status_signed_in_format,
+                            "Signed in as ${signed.displayName}",
+                            signed.displayName,
+                        )
                     _uiState.update {
                         it.copy(
                             isAuthBusy = false,
                             showAuthScreen = false,
-                            statusMessage = "Signed in as ${signed.displayName}",
+                            statusMessage = msg,
                         )
                     }
                 }.onFailure { err ->
@@ -220,11 +261,17 @@ class SettingsViewModel(
             accountAuthRepository
                 .signUpWithEmail(displayName, email, password)
                 .onSuccess { signed ->
+                    val msg =
+                        appContext.localizedString(
+                            R.string.status_account_ready_format,
+                            "Account ready — welcome, ${signed.displayName}",
+                            signed.displayName,
+                        )
                     _uiState.update {
                         it.copy(
                             isAuthBusy = false,
                             showAuthScreen = false,
-                            statusMessage = "Account ready — welcome, ${signed.displayName}",
+                            statusMessage = msg,
                         )
                     }
                 }.onFailure { err ->
@@ -265,16 +312,26 @@ class SettingsViewModel(
         viewModelScope.launch {
             runCatching { accountAuthRepository.signOut() }
                 .onSuccess {
+                    val msg =
+                        appContext.localizedString(
+                            R.string.status_signed_out,
+                            "Signed out. Your forms and profiles remain safely on this device.",
+                        )
                     _uiState.update {
                         it.copy(
                             showLogoutConfirm = false,
-                            statusMessage = "Signed out. Your forms and profiles remain safely on this device.",
+                            statusMessage = msg,
                         )
                     }
                 }.onFailure { err ->
                     cloudBackupRepository.recordNonFatal(err)
+                    val msg =
+                        appContext.localizedString(
+                            R.string.status_unable_sign_out,
+                            "Unable to sign out right now",
+                        )
                     _uiState.update {
-                        it.copy(showLogoutConfirm = false, statusMessage = "Unable to sign out right now")
+                        it.copy(showLogoutConfirm = false, statusMessage = msg)
                     }
                 }
         }
@@ -322,12 +379,17 @@ class SettingsViewModel(
                 ).onSuccess { outcome ->
                     when (outcome) {
                         is DeleteAccountOutcome.Deleted -> {
+                            val msg =
+                                appContext.localizedString(
+                                    R.string.status_account_deleted,
+                                    "Cloud account deleted. Local files remain safely on this device.",
+                                )
                             _uiState.update {
                                 it.copy(
                                     deleteAccountStage = DeleteAccountStage.Idle,
                                     deleteAccountBusy = false,
                                     deleteAccountError = null,
-                                    statusMessage = "Cloud account deleted. Local files remain safely on this device.",
+                                    statusMessage = msg,
                                 )
                             }
                         }
@@ -403,10 +465,12 @@ class SettingsViewModel(
                 }
             }.onFailure { err ->
                 cloudBackupRepository.recordNonFatal(err)
+                val fallback =
+                    appContext.localizedString(R.string.status_backup_failed, "Backup could not be completed")
                 _uiState.update {
                     it.copy(
                         isSyncingBackup = false,
-                        statusMessage = err.message ?: "Backup could not be completed",
+                        statusMessage = err.message ?: fallback,
                     )
                 }
             }
@@ -426,9 +490,16 @@ class SettingsViewModel(
             val cleared = runCatching { onClearCache() }.getOrDefault(0)
             val msg =
                 if (cleared > 0) {
-                    "Cleared temporary scan cache ($cleared item(s))"
+                    appContext.localizedString(
+                        R.string.status_cache_cleared_format,
+                        "Cleared temporary scan cache ($cleared item(s))",
+                        cleared,
+                    )
                 } else {
-                    "Temporary cache is already clean"
+                    appContext.localizedString(
+                        R.string.status_cache_already_clean,
+                        "Temporary cache is already clean",
+                    )
                 }
             _uiState.update {
                 it.copy(showClearCacheConfirm = false, statusMessage = msg)
