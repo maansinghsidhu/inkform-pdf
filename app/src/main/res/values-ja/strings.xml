@@ -486,4 +486,65 @@
     <string name="comp_vision_pro">任意のPDF・スキャン</string>
     <string name="comp_batch">複数書類一括入力</string>
     <string name="comp_biometric">生体保管庫・社印・SHA-256</string>
+
+    <!-- Audit: Localized Capabilities & Status Messages -->
+    <string name="settings_foss_mode_title" formatted="false">100% オフライン端末保管庫</string>
+    <string name="settings_foss_mode_desc">すべてのPDF、署名、AES-256プロフィールは端末内にのみ保存されます。ネットワークなしでいつでもローカルバックアップを書き出せます。</string>
+    <string name="settings_play_mode_title_live">InkForm クラウド同期</string>
+    <string name="settings_play_mode_title_preview">オフライン優先同期プレビュー</string>
+    <string name="settings_play_mode_desc" formatted="false">プロフィールと署名の暗号化クラウドバックアップは任意です。PDFの記入と署名は常に100%オフラインで動作します。</string>
+    <string name="starter_signature_sample_label">Elena Vance（サンプル）</string>
+    <string name="status_unable_switch_plan">現在プランを切り替えられません</string>
+    <string name="status_pro_verified">Pro Vision 権限を確認しました</string>
+    <string name="status_no_prior_purchase">Play の購入履歴が見つかりません。プランプレビューで無料体験できます。</string>
+    <string name="status_unable_check_purchase">購入状況を確認できませんでした</string>
+    <string name="status_unable_save_pref">設定を保存できませんでした</string>
+    <string name="status_signed_in_format">%1$s としてログイン中</string>
+    <string name="status_account_ready_format">アカウント準備完了 — ようこそ、%1$s さん</string>
+    <string name="status_signed_out">ログアウトしました。フォームとプロフィールは端末に安全に保持されます。</string>
+    <string name="status_unable_sign_out">現在ログアウトできません</string>
+    <string name="status_account_deleted">クラウドアカウントを削除しました。端末内のファイルはそのまま残ります。</string>
+    <string name="status_backup_failed">バックアップを完了できませんでした</string>
+    <string name="status_cache_cleared_format">一時スキャンキャッシュを削除しました（%1$d件）</string>
+    <string name="status_cache_already_clean">一時キャッシュはすでに空です</string>
+    <string name="status_vault_init_error">保管庫の初期化に失敗しました</string>
+    <string name="status_vault_obs_error">保管庫の監視エラー</string>
+    <string name="status_vault_switch_error">既定プロフィールの切り替えに失敗しました</string>
+    <string name="status_vault_delete_profile_error">プロフィールの削除に失敗しました</string>
+    <string name="status_vault_delete_sig_error">署名の削除に失敗しました</string>
+    <string name="status_vault_delete_stamp_error">印鑑の削除に失敗しました</string>
+    <string name="status_vault_profile_saved_format">暗号化プロフィール「%1$s」を保存しました</string>
+    <string name="status_vault_encrypt_error">プロフィールを暗号化できませんでした</string>
+    <string name="status_vault_sig_saved_format">「%1$s」を保存しました</string>
+    <string name="status_vault_sig_save_error">署名を保存できませんでした</string>
+    <string name="status_vault_stamp_saved_format">印鑑「%1$s」を保存しました</string>
+    <string name="status_vault_stamp_save_error">印鑑を保存できませんでした</string>
+    <string name="status_vault_unlocked">保管庫をロック解除しました</string>
+    <string name="status_editor_load_form_error">フォームを読み込めませんでした</string>
+    <string name="status_editor_load_ann_error">注釈を読み込めませんでした</string>
+    <string name="status_editor_save_mark_error">マークを保存できませんでした</string>
+    <string name="status_editor_save_text_error">テキスト項目を保存できませんでした</string>
+    <string name="status_editor_move_ann_error">注釈を移動できませんでした</string>
+    <string name="status_editor_delete_ann_error">注釈を削除できませんでした</string>
+    <string name="status_editor_restore_ann_error">注釈を復元できませんでした</string>
+    <string name="status_editor_no_fields">このページで空白欄は検出されませんでした</string>
+    <string name="status_editor_detected_fields_format">%1$d件の項目を検出しました（%2$s）</string>
+    <string name="status_editor_field_scan_error">項目スキャンに失敗しました</string>
+    <string name="status_editor_export_error">書き出しに失敗しました</string>
+    <string name="status_editor_render_error">PDFページを描画できませんでした</string>
+    <string name="status_editor_autofilled_format">ページ上の%1$d件の項目を自動入力しました</string>
+    <string name="status_editor_autofill_error">自動入力に失敗しました</string>
+    <string name="status_scan_decode_error">選択した画像を読み込めませんでした</string>
+    <string name="status_scan_cleanup_error">スキャン補正に失敗しました</string>
+    <string name="status_scan_save_error">スキャンを保存できませんでした</string>
+    <string name="status_desk_open_form_error">テンプレートを開けませんでした</string>
+    <string name="status_desk_import_pdf_error">PDFの読み込みに失敗しました</string>
+    <string name="status_desk_delete_doc_error">ドキュメントを削除できませんでした</string>
+    <string name="status_desk_open_recent_error">フォームを開けませんでした</string>
+    <string name="status_desk_export_error">PDFの書き出しに失敗しました</string>
+    <string name="status_desk_batch_packet_title">入社・賃貸書類パック</string>
+    <string name="status_desk_batch_filled_format">%2$d件の書類に計%1$d項目を一括入力しました</string>
+    <string name="status_desk_batch_error">一括入力に失敗しました</string>
+    <string name="status_backup_local_summary_format">プロフィール%1$d件・書類%2$d件を端末に保存しました</string>
+    <string name="status_backup_local_dest_format">端末ストレージ（%1$s）</string>
 </resources>

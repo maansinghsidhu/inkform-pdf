@@ -486,4 +486,65 @@
     <string name="comp_vision_pro">कोई भी PDF या स्कैन</string>
     <string name="comp_batch">बैच मल्टी-फॉर्म पैकेट फ़िल</string>
     <string name="comp_biometric">बायोमेट्रिक वॉल्ट, मुहरें व SHA-256</string>
+
+    <!-- Audit: Localized Capabilities & Status Messages -->
+    <string name="settings_foss_mode_title" formatted="false">100% ऑफ़लाइन डिवाइस वॉल्ट</string>
+    <string name="settings_foss_mode_desc">सभी PDF, हस्ताक्षर और AES-256 पहचान प्रोफ़ाइल केवल आपके डिवाइस पर रहते हैं। बिना नेटवर्क के कभी भी पोर्टेबल बैकअप निर्यात करें।</string>
+    <string name="settings_play_mode_title_live">InkForm क्लाउड सिंक</string>
+    <string name="settings_play_mode_title_preview">ऑफ़लाइन-प्रथम सिंक पूर्वावलोकन</string>
+    <string name="settings_play_mode_desc" formatted="false">प्रोफ़ाइल और हस्ताक्षरों के लिए वैकल्पिक एन्क्रिप्टेड क्लाउड बैकअप। PDF भरना और हस्ताक्षर करना 100% ऑफ़लाइन रहता है।</string>
+    <string name="starter_signature_sample_label">Elena Vance (नमूना)</string>
+    <string name="status_unable_switch_plan">अभी प्लान बदलना संभव नहीं है</string>
+    <string name="status_pro_verified">Pro Vision पात्रता सत्यापित</string>
+    <string name="status_no_prior_purchase">कोई पिछली Play खरीदारी नहीं मिली। प्लान पूर्वावलोकन से Pro मुफ्त आज़माएँ।</string>
+    <string name="status_unable_check_purchase">अभी खरीदारी स्थिति की जाँच नहीं हो सकी</string>
+    <string name="status_unable_save_pref">वरीयता सहेजना संभव नहीं हुआ</string>
+    <string name="status_signed_in_format">%1$s के रूप में साइन इन</string>
+    <string name="status_account_ready_format">खाता तैयार है — स्वागत है, %1$s</string>
+    <string name="status_signed_out">साइन आउट हो गया। आपके फॉर्म और प्रोफ़ाइल डिवाइस पर सुरक्षित हैं।</string>
+    <string name="status_unable_sign_out">अभी साइन आउट करना संभव नहीं है</string>
+    <string name="status_account_deleted">क्लाउड खाता हटाया गया। स्थानीय फ़ाइलें डिवाइस पर सुरक्षित हैं।</string>
+    <string name="status_backup_failed">बैकअप पूरा नहीं किया जा सका</string>
+    <string name="status_cache_cleared_format">अस्थायी स्कैन कैश साफ़ किया गया (%1$d आइटम)</string>
+    <string name="status_cache_already_clean">अस्थायी कैश पहले से साफ़ है</string>
+    <string name="status_vault_init_error">वॉल्ट प्रारंभ करने में विफल</string>
+    <string name="status_vault_obs_error">वॉल्ट निगरानी त्रुटि</string>
+    <string name="status_vault_switch_error">डिफ़ॉल्ट प्रोफ़ाइल बदलने में विफल</string>
+    <string name="status_vault_delete_profile_error">प्रोफ़ाइल हटाने में विफल</string>
+    <string name="status_vault_delete_sig_error">हस्ताक्षर हटाने में विफल</string>
+    <string name="status_vault_delete_stamp_error">मुहर हटाने में विफल</string>
+    <string name="status_vault_profile_saved_format">एन्क्रिप्टेड प्रोफ़ाइल \'%1$s\' सहेजी गई</string>
+    <string name="status_vault_encrypt_error">प्रोफ़ाइल एन्क्रिप्ट करने में असमर्थ</string>
+    <string name="status_vault_sig_saved_format">\'%1$s\' सहेजा गया</string>
+    <string name="status_vault_sig_save_error">हस्ताक्षर सहेजने में असमर्थ</string>
+    <string name="status_vault_stamp_saved_format">मुहर \'%1$s\' सहेजी गई</string>
+    <string name="status_vault_stamp_save_error">मुहर सहेजने में असमर्थ</string>
+    <string name="status_vault_unlocked">वॉल्ट अनलॉक हुआ</string>
+    <string name="status_editor_load_form_error">फ़ॉर्म लोड करने में विफल</string>
+    <string name="status_editor_load_ann_error">एनोटेशन लोड करने में विफल</string>
+    <string name="status_editor_save_mark_error">निशान सहेजने में असमर्थ</string>
+    <string name="status_editor_save_text_error">टेक्स्ट फ़ील्ड सहेजने में असमर्थ</string>
+    <string name="status_editor_move_ann_error">एनोटेशन ले जाने में असमर्थ</string>
+    <string name="status_editor_delete_ann_error">एनोटेशन हटाने में असमर्थ</string>
+    <string name="status_editor_restore_ann_error">एनोटेशन पुनर्स्थापित करने में असमर्थ</string>
+    <string name="status_editor_no_fields">इस पृष्ठ पर कोई रिक्त फ़ील्ड नहीं मिला</string>
+    <string name="status_editor_detected_fields_format">%1$d फ़ील्ड पहचाने गए (%2$s)</string>
+    <string name="status_editor_field_scan_error">फ़ील्ड स्कैन विफल रहा</string>
+    <string name="status_editor_export_error">निर्यात विफल रहा</string>
+    <string name="status_editor_render_error">PDF पृष्ठ रेंडर करने में विफल</string>
+    <string name="status_editor_autofilled_format">पृष्ठ पर %1$d फ़ील्ड स्वतः भरे गए</string>
+    <string name="status_editor_autofill_error">स्वतः भरण विफल रहा</string>
+    <string name="status_scan_decode_error">चयनित छवि को डिकोड नहीं किया जा सका</string>
+    <string name="status_scan_cleanup_error">स्कैन सुधार विफल रहा</string>
+    <string name="status_scan_save_error">स्कैन सहेजने में असमर्थ</string>
+    <string name="status_desk_open_form_error">फ़ॉर्म टेम्पलेट खोलने में असमर्थ</string>
+    <string name="status_desk_import_pdf_error">PDF आयात करने में विफल</string>
+    <string name="status_desk_delete_doc_error">दस्तावेज़ हटाने में असमर्थ</string>
+    <string name="status_desk_open_recent_error">फ़ॉर्म खोलने में असमर्थ</string>
+    <string name="status_desk_export_error">PDF निर्यात विफल रहा</string>
+    <string name="status_desk_batch_packet_title">ऑनबोर्डिंग और लीज़ पैकेट</string>
+    <string name="status_desk_batch_filled_format">%2$d फ़ॉर्म में %1$d फ़ील्ड बैच में भरे गए</string>
+    <string name="status_desk_batch_error">बैच भरण विफल रहा</string>
+    <string name="status_backup_local_summary_format">%1$d प्रोफ़ाइल और %2$d फ़ॉर्म स्थानीय रूप से सहेजे गए</string>
+    <string name="status_backup_local_dest_format">डिवाइस संग्रहण (%1$s)</string>
 </resources>

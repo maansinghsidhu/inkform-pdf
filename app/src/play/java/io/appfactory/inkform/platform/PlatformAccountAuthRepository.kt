@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import io.appfactory.inkform.R
 import io.appfactory.inkform.data.prefs.createInkFormDataStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -61,6 +62,13 @@ class PlatformAccountAuthRepository internal constructor(
                 modeTitle = if (live) "InkForm Cloud Sync" else "Offline-First Sync Preview",
                 modeDescription = "Optional encrypted cloud backup for your profiles and signatures. " +
                     "Core PDF filling & signing stay 100% offline.",
+                modeTitleRes =
+                if (live) {
+                    R.string.settings_play_mode_title_live
+                } else {
+                    R.string.settings_play_mode_title_preview
+                },
+                modeDescriptionRes = R.string.settings_play_mode_desc,
             )
         }
 

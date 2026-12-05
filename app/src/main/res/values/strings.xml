@@ -486,4 +486,65 @@
     <string name="comp_vision_pro">Any PDF or Scan</string>
     <string name="comp_batch">Batch Multi-Form Packet Fill</string>
     <string name="comp_biometric">Biometric Vault, Stamps &amp; SHA-256</string>
+
+    <!-- Audit: Localized Capabilities & Status Messages -->
+    <string name="settings_foss_mode_title" formatted="false">100% Offline Device Vault</string>
+    <string name="settings_foss_mode_desc">All PDFs, signatures, and AES-256 identity profiles stay strictly on your device. Export portable device backups anytime with zero network access.</string>
+    <string name="settings_play_mode_title_live">InkForm Cloud Sync</string>
+    <string name="settings_play_mode_title_preview">Offline-First Sync Preview</string>
+    <string name="settings_play_mode_desc" formatted="false">Optional encrypted cloud backup for your profiles and signatures. Core PDF filling &amp; signing stay 100% offline.</string>
+    <string name="starter_signature_sample_label">Elena Vance (Sample)</string>
+    <string name="status_unable_switch_plan">Unable to switch plan right now</string>
+    <string name="status_pro_verified">Pro Vision entitlement verified</string>
+    <string name="status_no_prior_purchase">No prior Play purchase found. Try Pro free using Plan Preview.</string>
+    <string name="status_unable_check_purchase">Unable to check purchase status right now</string>
+    <string name="status_unable_save_pref">Unable to save preference</string>
+    <string name="status_signed_in_format">Signed in as %1$s</string>
+    <string name="status_account_ready_format">Account ready — welcome, %1$s</string>
+    <string name="status_signed_out">Signed out. Your forms and profiles remain safely on this device.</string>
+    <string name="status_unable_sign_out">Unable to sign out right now</string>
+    <string name="status_account_deleted">Cloud account deleted. Local files remain safely on this device.</string>
+    <string name="status_backup_failed">Backup could not be completed</string>
+    <string name="status_cache_cleared_format">Cleared temporary scan cache (%1$d item(s))</string>
+    <string name="status_cache_already_clean">Temporary cache is already clean</string>
+    <string name="status_vault_init_error">Failed to initialize vault</string>
+    <string name="status_vault_obs_error">Vault observation error</string>
+    <string name="status_vault_switch_error">Failed to switch default profile</string>
+    <string name="status_vault_delete_profile_error">Failed to delete profile</string>
+    <string name="status_vault_delete_sig_error">Failed to delete signature</string>
+    <string name="status_vault_delete_stamp_error">Failed to delete stamp</string>
+    <string name="status_vault_profile_saved_format">Encrypted profile \'%1$s\' saved</string>
+    <string name="status_vault_encrypt_error">Unable to encrypt profile</string>
+    <string name="status_vault_sig_saved_format">Saved \'%1$s\'</string>
+    <string name="status_vault_sig_save_error">Unable to save signature</string>
+    <string name="status_vault_stamp_saved_format">Saved stamp \'%1$s\'</string>
+    <string name="status_vault_stamp_save_error">Unable to save stamp</string>
+    <string name="status_vault_unlocked">Vault unlocked</string>
+    <string name="status_editor_load_form_error">Failed to load form</string>
+    <string name="status_editor_load_ann_error">Failed to load annotations</string>
+    <string name="status_editor_save_mark_error">Unable to save mark</string>
+    <string name="status_editor_save_text_error">Unable to save text field</string>
+    <string name="status_editor_move_ann_error">Unable to move annotation</string>
+    <string name="status_editor_delete_ann_error">Unable to delete annotation</string>
+    <string name="status_editor_restore_ann_error">Unable to restore annotation</string>
+    <string name="status_editor_no_fields">No blank fields inferred on this page</string>
+    <string name="status_editor_detected_fields_format">Detected %1$d fields (%2$s)</string>
+    <string name="status_editor_field_scan_error">Field scan failed</string>
+    <string name="status_editor_export_error">Export failed</string>
+    <string name="status_editor_render_error">Failed to render PDF page</string>
+    <string name="status_editor_autofilled_format">Auto-filled %1$d field(s) on page</string>
+    <string name="status_editor_autofill_error">Auto-fill failed</string>
+    <string name="status_scan_decode_error">Could not decode selected image</string>
+    <string name="status_scan_cleanup_error">Scan cleanup failed</string>
+    <string name="status_scan_save_error">Unable to save scan</string>
+    <string name="status_desk_open_form_error">Unable to open form template</string>
+    <string name="status_desk_import_pdf_error">Failed to import PDF</string>
+    <string name="status_desk_delete_doc_error">Unable to delete document</string>
+    <string name="status_desk_open_recent_error">Unable to open form</string>
+    <string name="status_desk_export_error">PDF export failed</string>
+    <string name="status_desk_batch_packet_title">Onboarding &amp; Lease Packet</string>
+    <string name="status_desk_batch_filled_format">Batch filled %1$d fields across %2$d forms</string>
+    <string name="status_desk_batch_error">Batch fill failed</string>
+    <string name="status_backup_local_summary_format">Saved %1$d profile(s) &amp; %2$d form(s) locally</string>
+    <string name="status_backup_local_dest_format">Device storage (%1$s)</string>
 </resources>

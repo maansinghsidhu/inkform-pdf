@@ -14,7 +14,7 @@
     <string name="nav_desk">Tisch</string>
     <string name="nav_scanner">Scannen</string>
     <string name="nav_vault">Tresor</string>
-    <string name="nav_settings">Einstellungen</string>
+    <string name="nav_settings">Optionen</string>
 
     <!-- Common Actions -->
     <string name="action_cancel">Abbrechen</string>
@@ -375,13 +375,13 @@
     <string name="settings_dev_preview_title">Pro-Stufe testen</string>
     <string name="settings_dev_preview_subtitle">Zum Testen zwischen Free- und Pro-Funktionen wechseln</string>
     <string name="settings_plan_mode_pro">Pro Vision</string>
-    <string name="settings_plan_mode_free">Standard Free</string>
+    <string name="settings_plan_mode_free">Standard Kostenlos</string>
     <string name="settings_plan_mode_format">Aktueller Modus: %1$s</string>
     <string name="status_thanks_support">Danke für die Unterstützung von InkForm PDF!</string>
     <string name="share_app_text_format">Teste InkForm PDF — Formulare 100 %% offline ausfüllen, signieren &amp; scannen ohne Wasserzeichen: %1$s</string>
     <string name="share_app_chooser">InkForm PDF teilen</string>
     <string name="error_no_share_target">Keine App zum Teilen auf diesem Gerät gefunden.</string>
-    <string name="feedback_subject_format">InkForm PDF Feedback (v%1$s)</string>
+    <string name="feedback_subject_format">InkForm PDF-Feedback (v%1$s)</string>
     <string name="feedback_fallback_format">Sende Feedback jederzeit an %1$s</string>
 
     <!-- Settings Action & Legal Dialogs -->
@@ -445,9 +445,9 @@
     <string name="sub_desc_pro">Alle lokalen Funktionen für KI-Felderkennung, Stapelpakete, biometrische Siegel und SHA-256 sind freigeschaltet.</string>
     <string name="sub_desc_free_live">PDF-Ausfüllen, Füllfeder-Signaturen und Scannen bleiben dauerhaft kostenlos. Upgrade für KI-Erkennung und Stapel.</string>
     <string name="sub_desc_free_preview">PDF-Ausfüllen &amp; Signieren bleiben dauerhaft kostenlos. Teste jede Pro-Vision-Funktion unverbindlich.</string>
-    <string name="sub_comparison_title">Free vs. Pro Vision</string>
+    <string name="sub_comparison_title">Kostenlos vs. Pro Vision</string>
     <string name="sub_col_capability">Funktion</string>
-    <string name="sub_col_free">Free</string>
+    <string name="sub_col_free">Kostenlos</string>
     <string name="sub_col_pro">Pro</string>
     <string name="sub_choose_plan">Tarif wählen</string>
     <string name="sub_cd_selected_plan">Gewählter Tarif</string>
@@ -486,4 +486,65 @@
     <string name="comp_vision_pro">Jedes PDF &amp; Scan</string>
     <string name="comp_batch">Stapel-Ausfüllen für Pakete</string>
     <string name="comp_biometric">Biometrie-Tresor, Stempel &amp; SHA-256</string>
+
+    <!-- Audit: Localized Capabilities & Status Messages -->
+    <string name="settings_foss_mode_title" formatted="false">100 % Offline-Geräte-Tresor</string>
+    <string name="settings_foss_mode_desc">Alle PDFs, Unterschriften und AES-256-Profile bleiben lokal auf Ihrem Gerät. Exportieren Sie jederzeit lokale Backups ohne Netzwerk.</string>
+    <string name="settings_play_mode_title_live">InkForm Cloud-Sync</string>
+    <string name="settings_play_mode_title_preview">Offline-First Sync-Vorschau</string>
+    <string name="settings_play_mode_desc" formatted="false">Optionales verschlüsseltes Cloud-Backup für Profile &amp; Signaturen. PDF-Ausfüllen und Signieren bleiben 100 % offline.</string>
+    <string name="starter_signature_sample_label">Elena Vance (Beispiel)</string>
+    <string name="status_unable_switch_plan">Tarifwechsel derzeit nicht möglich</string>
+    <string name="status_pro_verified">Pro Vision-Berechtigung bestätigt</string>
+    <string name="status_no_prior_purchase">Kein früherer Play-Kauf gefunden. Testen Sie Pro gratis in der Vorschau.</string>
+    <string name="status_unable_check_purchase">Kaufstatus konnte nicht geprüft werden</string>
+    <string name="status_unable_save_pref">Einstellung konnte nicht gespeichert werden</string>
+    <string name="status_signed_in_format">Angemeldet als %1$s</string>
+    <string name="status_account_ready_format">Konto bereit — willkommen, %1$s</string>
+    <string name="status_signed_out">Abgemeldet. Ihre Formulare und Profile bleiben sicher auf dem Gerät.</string>
+    <string name="status_unable_sign_out">Abmelden derzeit nicht möglich</string>
+    <string name="status_account_deleted">Cloud-Konto gelöscht. Lokale Dateien bleiben auf diesem Gerät erhalten.</string>
+    <string name="status_backup_failed">Backup konnte nicht abgeschlossen werden</string>
+    <string name="status_cache_cleared_format">Temporärer Scan-Cache geleert (%1$d Objekt(e))</string>
+    <string name="status_cache_already_clean">Temporärer Cache ist bereits leer</string>
+    <string name="status_vault_init_error">Tresor konnte nicht initialisiert werden</string>
+    <string name="status_vault_obs_error">Fehler bei Tresor-Synchronisation</string>
+    <string name="status_vault_switch_error">Standardprofil konnte nicht gewechselt werden</string>
+    <string name="status_vault_delete_profile_error">Profil konnte nicht gelöscht werden</string>
+    <string name="status_vault_delete_sig_error">Signatur konnte nicht gelöscht werden</string>
+    <string name="status_vault_delete_stamp_error">Stempel konnte nicht gelöscht werden</string>
+    <string name="status_vault_profile_saved_format">Verschlüsseltes Profil „%1$s“ gespeichert</string>
+    <string name="status_vault_encrypt_error">Profil konnte nicht verschlüsselt werden</string>
+    <string name="status_vault_sig_saved_format">„%1$s“ gespeichert</string>
+    <string name="status_vault_sig_save_error">Signatur konnte nicht gespeichert werden</string>
+    <string name="status_vault_stamp_saved_format">Stempel „%1$s“ gespeichert</string>
+    <string name="status_vault_stamp_save_error">Stempel konnte nicht gespeichert werden</string>
+    <string name="status_vault_unlocked">Tresor entsperrt</string>
+    <string name="status_editor_load_form_error">Formular konnte nicht geladen werden</string>
+    <string name="status_editor_load_ann_error">Anmerkungen konnten nicht geladen werden</string>
+    <string name="status_editor_save_mark_error">Markierung konnte nicht gespeichert werden</string>
+    <string name="status_editor_save_text_error">Textfeld konnte nicht gespeichert werden</string>
+    <string name="status_editor_move_ann_error">Anmerkung konnte nicht verschoben werden</string>
+    <string name="status_editor_delete_ann_error">Anmerkung konnte nicht gelöscht werden</string>
+    <string name="status_editor_restore_ann_error">Anmerkung konnte nicht wiederhergestellt werden</string>
+    <string name="status_editor_no_fields">Keine leeren Felder auf dieser Seite erkannt</string>
+    <string name="status_editor_detected_fields_format">%1$d Felder erkannt (%2$s)</string>
+    <string name="status_editor_field_scan_error">Feld-Scan fehlgeschlagen</string>
+    <string name="status_editor_export_error">Export fehlgeschlagen</string>
+    <string name="status_editor_render_error">PDF-Seite konnte nicht gerendert werden</string>
+    <string name="status_editor_autofilled_format">%1$d Feld(er) automatisch ausgefüllt</string>
+    <string name="status_editor_autofill_error">Auto-Füllen fehlgeschlagen</string>
+    <string name="status_scan_decode_error">Ausgewähltes Bild konnte nicht dekodiert werden</string>
+    <string name="status_scan_cleanup_error">Scan-Bereinigung fehlgeschlagen</string>
+    <string name="status_scan_save_error">Scan konnte nicht gespeichert werden</string>
+    <string name="status_desk_open_form_error">Formularvorlage konnte nicht geöffnet werden</string>
+    <string name="status_desk_import_pdf_error">PDF-Import fehlgeschlagen</string>
+    <string name="status_desk_delete_doc_error">Dokument konnte nicht gelöscht werden</string>
+    <string name="status_desk_open_recent_error">Formular konnte nicht geöffnet werden</string>
+    <string name="status_desk_export_error">PDF-Export fehlgeschlagen</string>
+    <string name="status_desk_batch_packet_title">Onboarding- &amp; Mietpaket</string>
+    <string name="status_desk_batch_filled_format">Stapelausfüllung: %1$d Felder in %2$d Formularen</string>
+    <string name="status_desk_batch_error">Stapelausfüllung fehlgeschlagen</string>
+    <string name="status_backup_local_summary_format">%1$d Profil(e) &amp; %2$d Formular(e) lokal gespeichert</string>
+    <string name="status_backup_local_dest_format">Gerätespeicher (%1$s)</string>
 </resources>

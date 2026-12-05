@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import io.appfactory.inkform.R
 import io.appfactory.inkform.data.prefs.createInkFormDataStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -47,6 +48,8 @@ class PlatformAccountAuthRepository(
             modeTitle = "100% Offline Device Vault",
             modeDescription = "All PDFs, signatures, and AES-256 identity profiles stay strictly on your device. " +
                 "Export portable device backups anytime with zero network access.",
+            modeTitleRes = R.string.settings_foss_mode_title,
+            modeDescriptionRes = R.string.settings_foss_mode_desc,
         )
 
     private val restoreJob =

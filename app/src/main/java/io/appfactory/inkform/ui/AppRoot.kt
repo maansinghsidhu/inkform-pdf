@@ -51,6 +51,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
@@ -367,6 +368,7 @@ private fun MainTabScaffold(
                         NavigationBarItem(
                             selected = deskState.currentTab == tab,
                             onClick = { vms.deskVm.onAction(DeskAction.SelectTab(tab)) },
+                            modifier = Modifier.testTag("nav_tab_${tab.name.lowercase()}"),
                             icon = { Icon(tabIcon(tab), contentDescription = tabLabel) },
                             label = {
                                 Text(
@@ -389,6 +391,7 @@ private fun MainTabScaffold(
                         NavigationRailItem(
                             selected = deskState.currentTab == tab,
                             onClick = { vms.deskVm.onAction(DeskAction.SelectTab(tab)) },
+                            modifier = Modifier.testTag("nav_tab_${tab.name.lowercase()}"),
                             icon = { Icon(tabIcon(tab), contentDescription = tabLabel) },
                             label = {
                                 Text(
@@ -798,9 +801,16 @@ private class InkFormViewModelFactory(
                     container.packetService,
                     container.tempScanCache,
                     savedState,
+                    container.appContext,
                 ) as T
             modelClass.isAssignableFrom(EditorViewModel::class.java) ->
-                EditorViewModel(container.repository, container.packetService, container.preferences, savedState) as T
+                EditorViewModel(
+                    container.repository,
+                    container.packetService,
+                    container.preferences,
+                    savedState,
+                    container.appContext,
+                ) as T
             modelClass.isAssignableFrom(VaultViewModel::class.java) ->
                 VaultViewModel(
                     container.vaultRepository,
@@ -808,6 +818,7 @@ private class InkFormViewModelFactory(
                     container.entitlementRepository,
                     container.biometricVaultManager,
                     savedState,
+                    container.appContext,
                 ) as T
             modelClass.isAssignableFrom(SettingsViewModel::class.java) ->
                 SettingsViewModel(
@@ -817,7 +828,7 @@ private class InkFormViewModelFactory(
                     container.accountAuthRepository,
                     container.cloudBackupRepository,
                     container::clearTemporaryCache,
-                ) as T
+                ).apply { attachStringContext(container.appContext) } as T
             else -> error("Unknown ViewModel class: ${modelClass.name}")
         }
     }

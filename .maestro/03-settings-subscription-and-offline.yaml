@@ -3,12 +3,17 @@ appId: io.appfactory.inkform
 - launchApp:
     clearState: true
 
+- tapOn:
+    text: "Close app"
+    optional: true
+
 - extendedWaitUntil:
     visible: "InkForm"
     timeout: 15000
 
 # Navigate to Settings tab
-- tapOn: "Settings"
+- tapOn:
+    id: "nav_tab_settings"
 - extendedWaitUntil:
     visible:
       id: "settings_list"
@@ -21,10 +26,34 @@ appId: io.appfactory.inkform
 - assertNotVisible:
     id: "settings_open_auth_btn"
 - assertNotVisible: "Sign In / Create Account"
-- assertNotVisible: "Account & Cloud Sync"
-- takeScreenshot: maestro-artifacts/05-settings-hub
+- takeScreenshot: maestro-artifacts/buttons/24_settings_hub
 
-# Open Subscription / Plans screen and return cleanly
+# Export local device backup and verify dialog
+- tapOn: "Export Device Backup"
+- extendedWaitUntil:
+    visible: "Backup Complete"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/25_settings_backup_dialog
+- tapOn: "Done"
+
+# Open Language Picker dialog and cancel cleanly
+- tapOn:
+    id: "settings_language_card"
+- extendedWaitUntil:
+    visible: "Choose Language"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/26_settings_language_dialog
+- tapOn: "Cancel"
+
+# Exercise Theme Mode chips (Drafting Slate dark theme -> System)
+- scrollUntilVisible:
+    element: "Drafting Slate"
+    direction: DOWN
+- tapOn: "Drafting Slate"
+- takeScreenshot: maestro-artifacts/buttons/27_settings_dark_theme
+- tapOn: "System"
+
+# Open Subscription / Plans screen, verify Free state, and toggle Pro Vision
 - scrollUntilVisible:
     element:
       id: "settings_open_subscription_btn"
@@ -37,7 +66,14 @@ appId: io.appfactory.inkform
     timeout: 10000
 - assertVisible: "InkForm Plans"
 - assertNotVisible: "BILLING_ENABLED"
-- takeScreenshot: maestro-artifacts/06-inkform-plans
+- takeScreenshot: maestro-artifacts/buttons/28_subscription_free
+
+- tapOn:
+    id: "subscription_upgrade_btn"
+- extendedWaitUntil:
+    visible: "InkForm Pro Vision Active"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/29_subscription_pro
 - tapOn:
     id: "subscription_back_btn"
 - extendedWaitUntil:
@@ -45,7 +81,7 @@ appId: io.appfactory.inkform
       id: "settings_list"
     timeout: 10000
 
-# Open Clear Temporary Cache dialog and cancel cleanly
+# Open Clear Temporary Cache dialog and confirm
 - scrollUntilVisible:
     element:
       id: "settings_clear_cache_row"
@@ -55,7 +91,8 @@ appId: io.appfactory.inkform
 - extendedWaitUntil:
     visible: "Clear Cache"
     timeout: 10000
-- tapOn: "Cancel"
+- tapOn:
+    id: "confirm_clear_cache_btn"
 - assertNotVisible: "Clear Cache"
 
 # Open Privacy Policy dialog and close cleanly
@@ -69,10 +106,24 @@ appId: io.appfactory.inkform
     visible: "Close"
     timeout: 10000
 - assertVisible: "Privacy Policy"
+- takeScreenshot: maestro-artifacts/buttons/30_settings_privacy_dialog
 - tapOn: "Close"
 - assertNotVisible: "Close"
 
-# Expand Developer & Preview Options and verify Pro Preview switch
+# Open Terms of Service dialog and close cleanly
+- scrollUntilVisible:
+    element:
+      id: "settings_terms_row"
+    direction: DOWN
+- tapOn:
+    id: "settings_terms_row"
+- extendedWaitUntil:
+    visible: "Close"
+    timeout: 10000
+- assertVisible: "Terms of Service"
+- tapOn: "Close"
+
+# Verify Developer & Preview Options switch reflects Pro state
 - scrollUntilVisible:
     element:
       id: "developer_preview_toggle"
@@ -80,8 +131,84 @@ appId: io.appfactory.inkform
 - tapOn:
     id: "developer_preview_toggle"
 - scrollUntilVisible:
-    element:
-      id: "pro_preview_switch"
+    element: "Current Plan Mode: Pro Vision"
     direction: DOWN
-- assertVisible:
-    id: "pro_preview_switch"
+- assertVisible: "Current Plan Mode: Pro Vision"
+
+# Switch to Desk in Pro mode -> Run Batch Auto-Fill 3-Form Packet
+- tapOn:
+    id: "nav_tab_desk"
+- extendedWaitUntil:
+    visible: "PRO VISION"
+    timeout: 10000
+- assertVisible: "Batch Auto-Fill 3-Form Packet"
+- tapOn:
+    id: "desk_batch_banner"
+- extendedWaitUntil:
+    visible: "Batch Packet Complete"
+    timeout: 20000
+- takeScreenshot: maestro-artifacts/buttons/31_desk_pro_batch_complete
+- tapOn: "Done"
+
+# Open W-9 form -> Run Auto-Fill Vision -> Apply fields -> Place Stamp
+- scrollUntilVisible:
+    element: "Contractor W-9 & Direct Deposit"
+    direction: DOWN
+- tapOn: "Contractor W-9 & Direct Deposit"
+- extendedWaitUntil:
+    visible: "Auto-Fill Vision"
+    timeout: 15000
+- tapOn: "Auto-Fill Vision"
+- extendedWaitUntil:
+    visible: "Auto-Field Vision Results"
+    timeout: 15000
+- takeScreenshot: maestro-artifacts/buttons/32_editor_pro_autofill_sheet
+- tapOn:
+    id: "apply_detected_fields_btn"
+- extendedWaitUntil:
+    visible: "Export PDF"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/33_editor_pro_autofilled
+
+- swipe:
+    start: "90%, 91%"
+    end: "15%, 91%"
+    duration: 350
+- extendedWaitUntil:
+    visible: "Stamp"
+    timeout: 6000
+- tapOn: "Stamp"
+- tapOn:
+    point: "65%, 58%"
+- extendedWaitUntil:
+    visible: "Company stamp.*"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/34_editor_pro_stamp_placed
+- tapOn: "Back to Desk"
+- extendedWaitUntil:
+    visible: "InkForm"
+    timeout: 10000
+
+# Navigate to Vault -> Signatures & Stamps -> Create New Official Stamp in Pro mode
+- tapOn:
+    id: "nav_tab_vault"
+- extendedWaitUntil:
+    visible: "Signatures & Stamps"
+    timeout: 10000
+- tapOn: "Signatures & Stamps"
+- extendedWaitUntil:
+    visible: "New Stamp"
+    timeout: 10000
+- scrollUntilVisible:
+    element: "New Stamp"
+    direction: DOWN
+- tapOn: "New Stamp"
+- extendedWaitUntil:
+    visible: "New Official Stamp"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/35_vault_pro_stamp_dialog
+- tapOn: "Create Stamp"
+- extendedWaitUntil:
+    visible: "CERTIFIED COPY"
+    timeout: 10000
+- takeScreenshot: maestro-artifacts/buttons/36_vault_pro_stamp_created

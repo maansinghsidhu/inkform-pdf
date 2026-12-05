@@ -213,6 +213,8 @@ data class SettingsUiState(
             isLiveGoogleFirebaseConfigured = false,
             modeTitle = "100% Offline Device Vault",
             modeDescription = "",
+            modeTitleRes = R.string.settings_foss_mode_title,
+            modeDescriptionRes = R.string.settings_foss_mode_desc,
         ),
     val settings: InkFormSettings = InkFormSettings(),
     val showProUpgradeSheet: Boolean = false,

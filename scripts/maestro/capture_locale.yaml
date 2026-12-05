@@ -1,0 +1,18 @@
+appId: io.appfactory.inkform
+---
+- launchApp
+- tapOn:
+    text: "Close app"
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: "desk_list"
+    timeout: 15000
+- takeScreenshot: i18n_01_home
+- tapOn:
+    id: "nav_tab_settings"
+- extendedWaitUntil:
+    visible:
+      id: "settings_list"
+    timeout: 10000
+- takeScreenshot: i18n_02_settings

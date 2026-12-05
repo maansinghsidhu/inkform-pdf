@@ -39,6 +39,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
@@ -46,12 +47,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.inkform.R
@@ -148,7 +152,7 @@ private fun TextQuickInsertChips(
 ) {
     val quickChips = buildQuickProfileChips(activeProfile, todayFormatted)
     if (quickChips.isEmpty()) return
-    val profileLabel = activeProfile?.label ?: stringResource(R.string.quick_chip_profile_fallback)
+    val profileLabel = activeProfile?.localizedDisplayLabel() ?: stringResource(R.string.quick_chip_profile_fallback)
     Text(
         text = stringResource(R.string.dialog_quick_insert_prefix_format, profileLabel),
         style = MaterialTheme.typography.labelMedium,
@@ -209,7 +213,7 @@ private fun InkChoiceRow(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun DetectedFieldsReviewSheet(
     engineName: String?,
@@ -221,7 +225,10 @@ fun DetectedFieldsReviewSheet(
     onDismiss: () -> Unit,
 ) {
     val haptics = LocalHapticFeedback.current
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ModalBottomSheet(
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
+        sheetState = sheetState,
         onDismissRequest = onDismiss,
         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
     ) {

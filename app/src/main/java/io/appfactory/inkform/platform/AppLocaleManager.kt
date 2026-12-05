@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
 import android.os.LocaleList
+import androidx.annotation.StringRes
 import java.util.Locale
 
 data class SupportedAppLocale(
@@ -132,4 +133,15 @@ object AppLocaleManager {
                         ?: SYSTEM_DEFAULT_TAG
             }
     }
+}
+
+internal fun Context?.localizedString(
+    @StringRes resId: Int,
+    fallback: String,
+    vararg args: Any,
+): String {
+    val ctx = this ?: return fallback
+    return runCatching {
+        AppLocaleManager.wrapContext(ctx).getString(resId, *args)
+    }.getOrDefault(fallback)
 }

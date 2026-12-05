@@ -486,4 +486,65 @@
     <string name="comp_vision_pro">Her PDF veya Tarama</string>
     <string name="comp_batch">Toplu Çoklu Form Paketi Doldurma</string>
     <string name="comp_biometric">Biyometrik Kasa, Damgalar &amp; SHA-256</string>
+
+    <!-- Audit: Localized Capabilities & Status Messages -->
+    <string name="settings_foss_mode_title" formatted="false">%100 Çevrimdışı Cihaz Kasası</string>
+    <string name="settings_foss_mode_desc">Tüm PDF\'ler, imzalar ve AES-256 kimlik profilleri yalnızca cihazınızda kalır. İnternet olmadan istediğiniz zaman taşınabilir yedek alın.</string>
+    <string name="settings_play_mode_title_live">InkForm Bulut Eşitleme</string>
+    <string name="settings_play_mode_title_preview">Çevrimdışı Öncelikli Eşitleme Önizlemesi</string>
+    <string name="settings_play_mode_desc" formatted="false">Profiller ve imzalar için isteğe bağlı şifreli bulut yedeği. Temel PDF doldurma ve imzalama %100 çevrimdışı çalışır.</string>
+    <string name="starter_signature_sample_label">Elena Vance (Örnek)</string>
+    <string name="status_unable_switch_plan">Şu anda plan değiştirilemiyor</string>
+    <string name="status_pro_verified">Pro Görüş yetkisi doğrulandı</string>
+    <string name="status_no_prior_purchase">Önceki Play satın alımı bulunamadı. Plan Önizlemesi ile Pro\'yu ücretsiz deneyin.</string>
+    <string name="status_unable_check_purchase">Satın alma durumu şu anda kontrol edilemiyor</string>
+    <string name="status_unable_save_pref">Tercih kaydedilemedi</string>
+    <string name="status_signed_in_format">%1$s olarak oturum açıldı</string>
+    <string name="status_account_ready_format">Hesap hazır — hoş geldiniz, %1$s</string>
+    <string name="status_signed_out">Oturum kapatıldı. Formlarınız ve profilleriniz cihazınızda güvende.</string>
+    <string name="status_unable_sign_out">Şu anda çıkış yapılamıyor</string>
+    <string name="status_account_deleted">Bulut hesabı silindi. Yerel dosyalar cihazınızda güvende kalır.</string>
+    <string name="status_backup_failed">Yedekleme tamamlanamadı</string>
+    <string name="status_cache_cleared_format">Geçici tarama önbelleği temizlendi (%1$d öğe)</string>
+    <string name="status_cache_already_clean">Geçici önbellek zaten temiz</string>
+    <string name="status_vault_init_error">Kasa başlatılamadı</string>
+    <string name="status_vault_obs_error">Kasa izleme hatası</string>
+    <string name="status_vault_switch_error">Varsayılan profil değiştirilemedi</string>
+    <string name="status_vault_delete_profile_error">Profil silinemedi</string>
+    <string name="status_vault_delete_sig_error">İmza silinemedi</string>
+    <string name="status_vault_delete_stamp_error">Mühür silinemedi</string>
+    <string name="status_vault_profile_saved_format">Şifreli profil \'%1$s\' kaydedildi</string>
+    <string name="status_vault_encrypt_error">Profil şifrelenemedi</string>
+    <string name="status_vault_sig_saved_format">\'%1$s\' kaydedildi</string>
+    <string name="status_vault_sig_save_error">İmza kaydedilemedi</string>
+    <string name="status_vault_stamp_saved_format">Mühür \'%1$s\' kaydedildi</string>
+    <string name="status_vault_stamp_save_error">Mühür kaydedilemedi</string>
+    <string name="status_vault_unlocked">Kasa kilidi açıldı</string>
+    <string name="status_editor_load_form_error">Form yüklenemedi</string>
+    <string name="status_editor_load_ann_error">Notlar yüklenemedi</string>
+    <string name="status_editor_save_mark_error">İşaret kaydedilemedi</string>
+    <string name="status_editor_save_text_error">Metin alanı kaydedilemedi</string>
+    <string name="status_editor_move_ann_error">Not taşınamadı</string>
+    <string name="status_editor_delete_ann_error">Not silinemedi</string>
+    <string name="status_editor_restore_ann_error">Not geri yüklenemedi</string>
+    <string name="status_editor_no_fields">Bu sayfada boş alan algılanmadı</string>
+    <string name="status_editor_detected_fields_format">%1$d alan algılandı (%2$s)</string>
+    <string name="status_editor_field_scan_error">Alan taraması başarısız</string>
+    <string name="status_editor_export_error">Dışa aktarma başarısız</string>
+    <string name="status_editor_render_error">PDF sayfası işlenemedi</string>
+    <string name="status_editor_autofilled_format">Sayfada %1$d alan otomatik dolduruldu</string>
+    <string name="status_editor_autofill_error">Otomatik doldurma başarısız</string>
+    <string name="status_scan_decode_error">Seçilen görsel çözülemedi</string>
+    <string name="status_scan_cleanup_error">Tarama temizleme başarısız</string>
+    <string name="status_scan_save_error">Tarama kaydedilemedi</string>
+    <string name="status_desk_open_form_error">Form şablonu açılamadı</string>
+    <string name="status_desk_import_pdf_error">PDF içe aktarılamadı</string>
+    <string name="status_desk_delete_doc_error">Belge silinemedi</string>
+    <string name="status_desk_open_recent_error">Form açılamadı</string>
+    <string name="status_desk_export_error">PDF dışa aktarılamadı</string>
+    <string name="status_desk_batch_packet_title">Başlangıç ve Kira Paketi</string>
+    <string name="status_desk_batch_filled_format">%2$d formda toplam %1$d alan toplu dolduruldu</string>
+    <string name="status_desk_batch_error">Toplu doldurma başarısız</string>
+    <string name="status_backup_local_summary_format">%1$d profil ve %2$d form yerel olarak kaydedildi</string>
+    <string name="status_backup_local_dest_format">Cihaz depolaması (%1$s)</string>
 </resources>

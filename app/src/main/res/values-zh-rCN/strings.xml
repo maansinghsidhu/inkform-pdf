@@ -486,4 +486,65 @@
     <string name="comp_vision_pro">任意 PDF 或扫描件</string>
     <string name="comp_batch">多表单套件批量填充</string>
     <string name="comp_biometric">生物识别库、印章与 SHA-256</string>
+
+    <!-- Audit: Localized Capabilities & Status Messages -->
+    <string name="settings_foss_mode_title" formatted="false">100% 离线本地保险库</string>
+    <string name="settings_foss_mode_desc">所有 PDF、签名和 AES-256 身份资料严格保存在本地设备中。无需网络即可随时导出便携本地备份。</string>
+    <string name="settings_play_mode_title_live">InkForm 云同步</string>
+    <string name="settings_play_mode_title_preview">离线优先同步预览</string>
+    <string name="settings_play_mode_desc" formatted="false">可选择为您的资料和签名开启加密云备份。核心 PDF 填写与签署始终 100% 离线运行。</string>
+    <string name="starter_signature_sample_label">Elena Vance（示例）</string>
+    <string name="status_unable_switch_plan">暂时无法切换方案</string>
+    <string name="status_pro_verified">已验证 Pro Vision 权益</string>
+    <string name="status_no_prior_purchase">未找到 Play 购买记录，可通过方案预览免费试用 Pro。</string>
+    <string name="status_unable_check_purchase">暂时无法检查购买状态</string>
+    <string name="status_unable_save_pref">无法保存偏好设置</string>
+    <string name="status_signed_in_format">已登录为 %1$s</string>
+    <string name="status_account_ready_format">账号就绪 — 欢迎，%1$s</string>
+    <string name="status_signed_out">已退出登录。您的表单和资料仍安全保存在本机。</string>
+    <string name="status_unable_sign_out">暂时无法退出登录</string>
+    <string name="status_account_deleted">云端账号已删除。本地文件仍安全保留在此设备上。</string>
+    <string name="status_backup_failed">无法完成备份</string>
+    <string name="status_cache_cleared_format">已清理临时扫描缓存（%1$d 项）</string>
+    <string name="status_cache_already_clean">临时缓存已是空的</string>
+    <string name="status_vault_init_error">初始化保险库失败</string>
+    <string name="status_vault_obs_error">保险库监听出错</string>
+    <string name="status_vault_switch_error">切换默认资料失败</string>
+    <string name="status_vault_delete_profile_error">删除资料失败</string>
+    <string name="status_vault_delete_sig_error">删除签名失败</string>
+    <string name="status_vault_delete_stamp_error">删除印章失败</string>
+    <string name="status_vault_profile_saved_format">已保存加密资料“%1$s”</string>
+    <string name="status_vault_encrypt_error">无法加密资料</string>
+    <string name="status_vault_sig_saved_format">已保存“%1$s”</string>
+    <string name="status_vault_sig_save_error">无法保存签名</string>
+    <string name="status_vault_stamp_saved_format">已保存印章“%1$s”</string>
+    <string name="status_vault_stamp_save_error">无法保存印章</string>
+    <string name="status_vault_unlocked">保险库已解锁</string>
+    <string name="status_editor_load_form_error">加载表单失败</string>
+    <string name="status_editor_load_ann_error">加载批注失败</string>
+    <string name="status_editor_save_mark_error">无法保存标记</string>
+    <string name="status_editor_save_text_error">无法保存文本字段</string>
+    <string name="status_editor_move_ann_error">无法移动批注</string>
+    <string name="status_editor_delete_ann_error">无法删除批注</string>
+    <string name="status_editor_restore_ann_error">无法恢复批注</string>
+    <string name="status_editor_no_fields">此页面未识别到空白栏位</string>
+    <string name="status_editor_detected_fields_format">已识别 %1$d 个栏位（%2$s）</string>
+    <string name="status_editor_field_scan_error">栏位识别失败</string>
+    <string name="status_editor_export_error">导出失败</string>
+    <string name="status_editor_render_error">渲染 PDF 页面失败</string>
+    <string name="status_editor_autofilled_format">已在页面上自动填充 %1$d 个栏位</string>
+    <string name="status_editor_autofill_error">自动填充失败</string>
+    <string name="status_scan_decode_error">无法解码所选图片</string>
+    <string name="status_scan_cleanup_error">扫描优化失败</string>
+    <string name="status_scan_save_error">无法保存扫描件</string>
+    <string name="status_desk_open_form_error">无法打开表单模板</string>
+    <string name="status_desk_import_pdf_error">导入 PDF 失败</string>
+    <string name="status_desk_delete_doc_error">无法删除文档</string>
+    <string name="status_desk_open_recent_error">无法打开表单</string>
+    <string name="status_desk_export_error">PDF 导出失败</string>
+    <string name="status_desk_batch_packet_title">入职与租约文件包</string>
+    <string name="status_desk_batch_filled_format">已在 %2$d 份表单中批量填充 %1$d 个栏位</string>
+    <string name="status_desk_batch_error">批量填充失败</string>
+    <string name="status_backup_local_summary_format">已在本地保存 %1$d 份资料和 %2$d 份表单</string>
+    <string name="status_backup_local_dest_format">设备存储（%1$s）</string>
 </resources>

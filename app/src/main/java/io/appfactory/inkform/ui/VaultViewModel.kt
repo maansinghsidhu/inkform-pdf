@@ -1,9 +1,11 @@
 package io.appfactory.inkform.ui
 
+import android.content.Context
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.appfactory.inkform.R
 import io.appfactory.inkform.data.VaultRepository
 import io.appfactory.inkform.data.prefs.InkFormPreferences
 import io.appfactory.inkform.domain.model.CompanyStamp
@@ -12,6 +14,7 @@ import io.appfactory.inkform.domain.model.SavedSignature
 import io.appfactory.inkform.platform.AppTier
 import io.appfactory.inkform.platform.BiometricVaultManager
 import io.appfactory.inkform.platform.EntitlementRepository
+import io.appfactory.inkform.platform.localizedString
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -26,6 +29,7 @@ class VaultViewModel(
     entitlementRepository: EntitlementRepository,
     private val biometricVaultManager: BiometricVaultManager,
     private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+    private val appContext: Context? = null,
 ) : ViewModel() {
     private val _uiState =
         MutableStateFlow(
@@ -45,8 +49,10 @@ class VaultViewModel(
     init {
         viewModelScope.launch {
             runCatching { vaultRepository.ensureStarterVaultSeeded() }
-                .onFailure { err ->
-                    _uiState.update { it.copy(statusMessage = err.message ?: "Failed to initialize vault") }
+                .onSuspendFailure { err ->
+                    val fallback =
+                        appContext.localizedString(R.string.status_vault_init_error, "Failed to initialize vault")
+                    _uiState.update { it.copy(statusMessage = err.message ?: fallback) }
                 }
         }
         viewModelScope.launch {
@@ -76,8 +82,10 @@ class VaultViewModel(
                         )
                     }
                 }
-            }.onFailure { err ->
-                _uiState.update { it.copy(statusMessage = err.message ?: "Vault observation error") }
+            }.onSuspendFailure { err ->
+                val fallback =
+                    appContext.localizedString(R.string.status_vault_obs_error, "Vault observation error")
+                _uiState.update { it.copy(statusMessage = err.message ?: fallback) }
             }
         }
         viewModelScope.launch {
@@ -107,7 +115,9 @@ class VaultViewModel(
         is VaultAction.SelectProfile -> {
             savedStateHandle[KEY_ACTIVE_PROFILE] = action.profileId
             _uiState.update { it.copy(activeProfileId = action.profileId) }
-            launchVaultMutation("Failed to switch default profile") {
+            launchVaultMutation(
+                appContext.localizedString(R.string.status_vault_switch_error, "Failed to switch default profile"),
+            ) {
                 vaultRepository.setDefaultProfile(action.profileId)
             }
             true
@@ -122,7 +132,9 @@ class VaultViewModel(
             true
         }
         is VaultAction.DeleteProfile -> {
-            launchVaultMutation("Failed to delete profile") { vaultRepository.deleteProfile(action.profileId) }
+            launchVaultMutation(
+                appContext.localizedString(R.string.status_vault_delete_profile_error, "Failed to delete profile"),
+            ) { vaultRepository.deleteProfile(action.profileId) }
             true
         }
         is VaultAction.UnlockVault -> {
@@ -154,7 +166,9 @@ class VaultViewModel(
                 _uiState.update { it.copy(activeSignatureId = action.signatureId) }
             }
             is VaultAction.DeleteSignature ->
-                launchVaultMutation("Failed to delete signature") {
+                launchVaultMutation(
+                    appContext.localizedString(R.string.status_vault_delete_sig_error, "Failed to delete signature"),
+                ) {
                     vaultRepository.deleteSignature(action.signatureId)
                 }
             is VaultAction.SetStampDialog -> {
@@ -167,7 +181,9 @@ class VaultViewModel(
                 _uiState.update { it.copy(activeStampId = action.stampId) }
             }
             is VaultAction.DeleteStamp ->
-                launchVaultMutation("Failed to delete stamp") { vaultRepository.deleteStamp(action.stampId) }
+                launchVaultMutation(
+                    appContext.localizedString(R.string.status_vault_delete_stamp_error, "Failed to delete stamp"),
+                ) { vaultRepository.deleteStamp(action.stampId) }
             else -> Unit
         }
     }
@@ -178,16 +194,24 @@ class VaultViewModel(
                 .onSuccess {
                     savedStateHandle[KEY_SHOW_PROFILE_DIALOG] = false
                     savedStateHandle[KEY_ACTIVE_PROFILE] = profile.id
+                    val msg =
+                        appContext.localizedString(
+                            R.string.status_vault_profile_saved_format,
+                            "Encrypted profile '${profile.label}' saved",
+                            profile.label,
+                        )
                     _uiState.update {
                         it.copy(
                             showProfileDialog = false,
                             editingProfile = null,
                             activeProfileId = profile.id,
-                            statusMessage = "Encrypted profile '${profile.label}' saved",
+                            statusMessage = msg,
                         )
                     }
-                }.onFailure { err ->
-                    _uiState.update { it.copy(statusMessage = err.message ?: "Unable to encrypt profile") }
+                }.onSuspendFailure { err ->
+                    val fallback =
+                        appContext.localizedString(R.string.status_vault_encrypt_error, "Unable to encrypt profile")
+                    _uiState.update { it.copy(statusMessage = err.message ?: fallback) }
                 }
         }
     }
@@ -198,15 +222,23 @@ class VaultViewModel(
                 .onSuccess {
                     savedStateHandle[KEY_SHOW_SIG_PAD] = false
                     savedStateHandle[KEY_ACTIVE_SIG] = signature.id
+                    val msg =
+                        appContext.localizedString(
+                            R.string.status_vault_sig_saved_format,
+                            "Saved '${signature.label}'",
+                            signature.label,
+                        )
                     _uiState.update {
                         it.copy(
                             showSignaturePad = false,
                             activeSignatureId = signature.id,
-                            statusMessage = "Saved '${signature.label}'",
+                            statusMessage = msg,
                         )
                     }
-                }.onFailure { err ->
-                    _uiState.update { it.copy(statusMessage = err.message ?: "Unable to save signature") }
+                }.onSuspendFailure { err ->
+                    val fallback =
+                        appContext.localizedString(R.string.status_vault_sig_save_error, "Unable to save signature")
+                    _uiState.update { it.copy(statusMessage = err.message ?: fallback) }
                 }
         }
     }
@@ -217,15 +249,23 @@ class VaultViewModel(
                 .onSuccess {
                     savedStateHandle[KEY_SHOW_STAMP_DIALOG] = false
                     savedStateHandle[KEY_ACTIVE_STAMP] = stamp.id
+                    val msg =
+                        appContext.localizedString(
+                            R.string.status_vault_stamp_saved_format,
+                            "Saved stamp '${stamp.title}'",
+                            stamp.title,
+                        )
                     _uiState.update {
                         it.copy(
                             showStampDialog = false,
                             activeStampId = stamp.id,
-                            statusMessage = "Saved stamp '${stamp.title}'",
+                            statusMessage = msg,
                         )
                     }
-                }.onFailure { err ->
-                    _uiState.update { it.copy(statusMessage = err.message ?: "Unable to save stamp") }
+                }.onSuspendFailure { err ->
+                    val fallback =
+                        appContext.localizedString(R.string.status_vault_stamp_save_error, "Unable to save stamp")
+                    _uiState.update { it.copy(statusMessage = err.message ?: fallback) }
                 }
         }
     }
@@ -233,7 +273,10 @@ class VaultViewModel(
     private fun unlockVault(activity: FragmentActivity?) {
         biometricVaultManager.authenticateVault(
             activity = activity,
-            onUnlocked = { _uiState.update { it.copy(isVaultUnlocked = true, statusMessage = "Vault unlocked") } },
+            onUnlocked = {
+                val msg = appContext.localizedString(R.string.status_vault_unlocked, "Vault unlocked")
+                _uiState.update { it.copy(isVaultUnlocked = true, statusMessage = msg) }
+            },
             onError = { err -> _uiState.update { it.copy(statusMessage = err) } },
         )
     }
@@ -244,7 +287,7 @@ class VaultViewModel(
     ) {
         viewModelScope.launch {
             runCatching { block() }
-                .onFailure { err ->
+                .onSuspendFailure { err ->
                     _uiState.update { it.copy(statusMessage = err.message ?: fallbackError) }
                 }
         }

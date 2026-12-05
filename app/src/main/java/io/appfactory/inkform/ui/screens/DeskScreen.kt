@@ -66,6 +66,8 @@ import io.appfactory.inkform.ui.DeskUiState
 import io.appfactory.inkform.ui.components.AuditHashBanner
 import io.appfactory.inkform.ui.components.FormStatusChip
 import io.appfactory.inkform.ui.components.TierStampBadge
+import io.appfactory.inkform.ui.components.localizedDisplayLabel
+import io.appfactory.inkform.ui.components.localizedDisplayTitle
 import io.appfactory.inkform.ui.theme.highContrastBrassInk
 
 @Composable
@@ -170,7 +172,7 @@ private fun DeleteDocumentDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.desk_delete_dialog_title)) },
-        text = { Text(stringResource(R.string.desk_delete_dialog_body, doc.title)) },
+        text = { Text(stringResource(R.string.desk_delete_dialog_body, doc.localizedDisplayTitle())) },
         confirmButton = {
             TextButton(onClick = onConfirm) {
                 Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error)
@@ -206,7 +208,8 @@ private fun DeskTopHeader(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        TierStampBadge(tier = tier, onClick = onOpenProSheet)
+        Spacer(modifier = Modifier.width(8.dp))
+        TierStampBadge(tier = tier, onClick = onOpenProSheet, modifier = Modifier.testTag("desk_tier_badge"))
     }
 }
 
@@ -278,7 +281,11 @@ private fun BatchPacketBanner(
     onRunBatchPacket: () -> Unit,
 ) {
     Surface(
-        modifier = Modifier.fillMaxWidth().clickable(enabled = !isRunningBatch, onClick = onRunBatchPacket),
+        modifier =
+        Modifier
+            .fillMaxWidth()
+            .testTag("desk_batch_banner")
+            .clickable(enabled = !isRunningBatch, onClick = onRunBatchPacket),
         shape = RoundedCornerShape(12.dp),
         color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.72f),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.35f)),
@@ -357,7 +364,15 @@ private fun ActiveProfileStrip(
                 FilterChip(
                     selected = profile.id == activeProfileId,
                     onClick = { onSelectProfile(profile.id) },
-                    label = { Text(stringResource(R.string.desk_profile_chip_format, profile.label, subtitle)) },
+                    label = {
+                        Text(
+                            stringResource(
+                                R.string.desk_profile_chip_format,
+                                profile.localizedDisplayLabel(),
+                                subtitle,
+                            ),
+                        )
+                    },
                 )
             }
         }
@@ -458,6 +473,7 @@ private fun DocumentFolioCard(
     onDelete: () -> Unit,
 ) {
     Surface(
+        onClick = onOpen,
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -474,7 +490,7 @@ private fun DocumentFolioCard(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = doc.title,
+                        text = doc.localizedDisplayTitle(),
                         style = MaterialTheme.typography.titleMedium,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,

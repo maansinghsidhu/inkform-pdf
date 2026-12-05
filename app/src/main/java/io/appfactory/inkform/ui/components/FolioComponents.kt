@@ -61,8 +61,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.appfactory.inkform.BuildConfig
 import io.appfactory.inkform.R
+import io.appfactory.inkform.domain.demo.DemoFormCatalog
 import io.appfactory.inkform.domain.model.CompanyStamp
+import io.appfactory.inkform.domain.model.FormDocument
 import io.appfactory.inkform.domain.model.FormStatus
+import io.appfactory.inkform.domain.model.IdentityProfile
 import io.appfactory.inkform.domain.model.InkColorPreset
 import io.appfactory.inkform.domain.model.OfficialStampStyle
 import io.appfactory.inkform.domain.model.SavedSignature
@@ -484,4 +487,28 @@ fun AuditHashBanner(
             )
         }
     }
+}
+
+@Composable
+fun FormDocument.localizedDisplayTitle(): String {
+    val template = demoFormId?.let { DemoFormCatalog.findById(it) }
+    return if (template != null && title == template.title) {
+        stringResource(template.titleRes)
+    } else {
+        title
+    }
+}
+
+@Composable
+fun IdentityProfile.localizedDisplayLabel(): String = if (label == category.displayLabel) {
+    stringResource(category.displayLabelRes)
+} else {
+    label
+}
+
+@Composable
+fun SavedSignature.localizedDisplayLabel(): String = if (id == "sig_starter_elena" && label == "Elena Vance (Sample)") {
+    stringResource(R.string.starter_signature_sample_label)
+} else {
+    label
 }

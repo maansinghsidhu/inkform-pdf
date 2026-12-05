@@ -258,7 +258,7 @@
 
     <!-- Folio Components & Pro Sheet -->
     <string name="tier_badge_pro">PRO VISION</string>
-    <string name="tier_badge_free">PIANO FREE</string>
+    <string name="tier_badge_free">PIANO GRATUITO</string>
     <string name="cd_signature_preview_format">Anteprima firma %1$s</string>
     <string name="cd_audit_verified">Verifica SHA-256 completata</string>
     <string name="pro_vision_title">InkForm Pro Vision</string>
@@ -375,7 +375,7 @@
     <string name="settings_dev_preview_title">Anteprima livello Pro</string>
     <string name="settings_dev_preview_subtitle">Alterna tra funzioni Free e Pro per la verifica</string>
     <string name="settings_plan_mode_pro">Pro Vision</string>
-    <string name="settings_plan_mode_free">Standard Free</string>
+    <string name="settings_plan_mode_free">Standard Gratuito</string>
     <string name="settings_plan_mode_format">Modalità attuale: %1$s</string>
     <string name="status_thanks_support">Grazie per supportare InkForm PDF!</string>
     <string name="share_app_text_format">Prova InkForm PDF — compila, firma e scansiona documenti 100%% offline senza filigrane: %1$s</string>
@@ -445,9 +445,9 @@
     <string name="sub_desc_pro">Tutte le funzioni locali di Visione IA, pacchetti in blocco, sigilli biometrici e audit SHA-256 sono sbloccate.</string>
     <string name="sub_desc_free_live">Compilazione PDF, firme e scansioni sono gratis per sempre. Passa a Pro per rilevamento automatico e pacchetti.</string>
     <string name="sub_desc_free_preview">Compilazione e firma PDF sono gratis per sempre. Prova ogni funzione Pro Vision qui sotto senza impegno.</string>
-    <string name="sub_comparison_title">Free vs. Pro Vision</string>
+    <string name="sub_comparison_title">Gratuito vs. Pro Vision</string>
     <string name="sub_col_capability">Funzionalità</string>
-    <string name="sub_col_free">Free</string>
+    <string name="sub_col_free">Gratuito</string>
     <string name="sub_col_pro">Pro</string>
     <string name="sub_choose_plan">Scegli un piano</string>
     <string name="sub_cd_selected_plan">Piano selezionato</string>
@@ -486,4 +486,65 @@
     <string name="comp_vision_pro">Ogni PDF o scan</string>
     <string name="comp_batch">Compilazione pacchetti in blocco</string>
     <string name="comp_biometric">Cassaforte biometrica, timbri &amp; SHA-256</string>
+
+    <!-- Audit: Localized Capabilities & Status Messages -->
+    <string name="settings_foss_mode_title" formatted="false">Cassaforte 100% Offline</string>
+    <string name="settings_foss_mode_desc">Tutti i PDF, le firme e i profili AES-256 restano esclusivamente sul dispositivo. Esporta backup portatili in qualsiasi momento senza rete.</string>
+    <string name="settings_play_mode_title_live">Sincronizzazione InkForm Cloud</string>
+    <string name="settings_play_mode_title_preview">Anteprima Sincronizzazione Offline</string>
+    <string name="settings_play_mode_desc" formatted="false">Backup cloud crittografato facoltativo per profili e firme. Compilazione e firma restano 100% offline.</string>
+    <string name="starter_signature_sample_label">Elena Vance (Esempio)</string>
+    <string name="status_unable_switch_plan">Impossibile cambiare piano ora</string>
+    <string name="status_pro_verified">Abbonamento Pro Vision verificato</string>
+    <string name="status_no_prior_purchase">Nessun acquisto Play precedente trovato. Prova Pro gratis in anteprima.</string>
+    <string name="status_unable_check_purchase">Impossibile verificare lo stato acquisti ora</string>
+    <string name="status_unable_save_pref">Impossibile salvare la preferenza</string>
+    <string name="status_signed_in_format">Accesso eseguito come %1$s</string>
+    <string name="status_account_ready_format">Account pronto — benvenuto/a, %1$s</string>
+    <string name="status_signed_out">Disconnesso. Moduli e profili restano al sicuro sul dispositivo.</string>
+    <string name="status_unable_sign_out">Impossibile uscire ora</string>
+    <string name="status_account_deleted">Account cloud eliminato. I file locali restano al sicuro qui.</string>
+    <string name="status_backup_failed">Impossibile completare il backup</string>
+    <string name="status_cache_cleared_format">Cache temporanea svuotata (%1$d elemento/i)</string>
+    <string name="status_cache_already_clean">La cache temporanea è già pulita</string>
+    <string name="status_vault_init_error">Inizializzazione cassaforte fallita</string>
+    <string name="status_vault_obs_error">Errore di lettura cassaforte</string>
+    <string name="status_vault_switch_error">Impossibile cambiare profilo predefinito</string>
+    <string name="status_vault_delete_profile_error">Impossibile eliminare il profilo</string>
+    <string name="status_vault_delete_sig_error">Impossibile eliminare la firma</string>
+    <string name="status_vault_delete_stamp_error">Impossibile eliminare il timbro</string>
+    <string name="status_vault_profile_saved_format">Profilo crittografato \'%1$s\' salvato</string>
+    <string name="status_vault_encrypt_error">Impossibile crittografare il profilo</string>
+    <string name="status_vault_sig_saved_format">\'%1$s\' salvata</string>
+    <string name="status_vault_sig_save_error">Impossibile salvare la firma</string>
+    <string name="status_vault_stamp_saved_format">Timbro \'%1$s\' salvato</string>
+    <string name="status_vault_stamp_save_error">Impossibile salvare il timbro</string>
+    <string name="status_vault_unlocked">Cassaforte sbloccata</string>
+    <string name="status_editor_load_form_error">Impossibile caricare il modulo</string>
+    <string name="status_editor_load_ann_error">Impossibile caricare le annotazioni</string>
+    <string name="status_editor_save_mark_error">Impossibile salvare il segno</string>
+    <string name="status_editor_save_text_error">Impossibile salvare il campo testo</string>
+    <string name="status_editor_move_ann_error">Impossibile spostare l\'annotazione</string>
+    <string name="status_editor_delete_ann_error">Impossibile eliminare l\'annotazione</string>
+    <string name="status_editor_restore_ann_error">Impossibile ripristinare l\'annotazione</string>
+    <string name="status_editor_no_fields">Nessun campo vuoto rilevato in questa pagina</string>
+    <string name="status_editor_detected_fields_format">Rilevati %1$d campi (%2$s)</string>
+    <string name="status_editor_field_scan_error">Scansione campi non riuscita</string>
+    <string name="status_editor_export_error">Esportazione non riuscita</string>
+    <string name="status_editor_render_error">Impossibile renderizzare la pagina PDF</string>
+    <string name="status_editor_autofilled_format">Compilati %1$d campo/i nella pagina</string>
+    <string name="status_editor_autofill_error">Autocompilazione non riuscita</string>
+    <string name="status_scan_decode_error">Impossibile decodificare l\'immagine selezionata</string>
+    <string name="status_scan_cleanup_error">Pulizia scansione non riuscita</string>
+    <string name="status_scan_save_error">Impossibile salvare la scansione</string>
+    <string name="status_desk_open_form_error">Impossibile aprire il modello</string>
+    <string name="status_desk_import_pdf_error">Importazione PDF non riuscita</string>
+    <string name="status_desk_delete_doc_error">Impossibile eliminare il documento</string>
+    <string name="status_desk_open_recent_error">Impossibile aprire il modulo</string>
+    <string name="status_desk_export_error">Esportazione PDF non riuscita</string>
+    <string name="status_desk_batch_packet_title">Pacchetto Onboarding e Locazione</string>
+    <string name="status_desk_batch_filled_format">Compilati in blocco %1$d campi su %2$d moduli</string>
+    <string name="status_desk_batch_error">Compilazione in blocco non riuscita</string>
+    <string name="status_backup_local_summary_format">Salvati %1$d profilo/i e %2$d modulo/i in locale</string>
+    <string name="status_backup_local_dest_format">Memoria dispositivo (%1$s)</string>
 </resources>

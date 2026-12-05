@@ -62,6 +62,9 @@ class LocalizationTest {
             val confidence = localized.getString(R.string.detected_confidence_format, 95)
             val shareText = localized.getString(R.string.share_app_text_format, "https://example.com")
             val proSubtitle = localized.getString(R.string.pro_sheet_subtitle)
+            val fossTitle = localized.getString(R.string.settings_foss_mode_title)
+            val fossDesc = localized.getString(R.string.settings_foss_mode_desc)
+            val cacheClean = localized.getString(R.string.status_cache_already_clean)
             assertFalse("Double percent in proSubtitle for ${locale.languageTag}", proSubtitle.contains("%%"))
             assertFalse("Blank app_name for ${locale.languageTag}", appName.isBlank())
             assertFalse("Blank nav_settings for ${locale.languageTag}", settingsTitle.isBlank())
@@ -70,6 +73,9 @@ class LocalizationTest {
             assertFalse("Blank confidence for ${locale.languageTag}", confidence.isBlank())
             assertFalse("Blank shareText for ${locale.languageTag}", shareText.isBlank())
             assertFalse("Blank proSubtitle for ${locale.languageTag}", proSubtitle.isBlank())
+            assertFalse("Blank fossTitle for ${locale.languageTag}", fossTitle.isBlank())
+            assertFalse("Blank fossDesc for ${locale.languageTag}", fossDesc.isBlank())
+            assertFalse("Blank cacheClean for ${locale.languageTag}", cacheClean.isBlank())
             assertNotEquals("Untranslated nav_settings for ${locale.languageTag}", enSettings, settingsTitle)
         }
     }

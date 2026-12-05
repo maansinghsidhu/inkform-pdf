@@ -486,4 +486,65 @@
     <string name="comp_vision_pro">PDF &amp; Scan Apa Saja</string>
     <string name="comp_batch">Isi Paket Banyak Formulir</string>
     <string name="comp_biometric">Brankas Biometrik, Stempel &amp; SHA-256</string>
+
+    <!-- Audit: Localized Capabilities & Status Messages -->
+    <string name="settings_foss_mode_title" formatted="false">Brankas Perangkat 100% Offline</string>
+    <string name="settings_foss_mode_desc">Semua PDF, tanda tangan, dan profil AES-256 tersimpan sepenuhnya di perangkat Anda. Ekspor cadangan portabel kapan saja tanpa internet.</string>
+    <string name="settings_play_mode_title_live">Sinkronisasi InkForm Cloud</string>
+    <string name="settings_play_mode_title_preview">Pratinjau Sinkronisasi Offline</string>
+    <string name="settings_play_mode_desc" formatted="false">Cadangan cloud terenkripsi opsional untuk profil &amp; tanda tangan. Pengisian dan penandatanganan PDF tetap 100% offline.</string>
+    <string name="starter_signature_sample_label">Elena Vance (Contoh)</string>
+    <string name="status_unable_switch_plan">Tidak dapat mengganti paket saat ini</string>
+    <string name="status_pro_verified">Akses Pro Vision terverifikasi</string>
+    <string name="status_no_prior_purchase">Tidak ditemukan pembelian Play sebelumnya. Coba Pro gratis lewat Pratinjau Paket.</string>
+    <string name="status_unable_check_purchase">Tidak dapat memeriksa status pembelian saat ini</string>
+    <string name="status_unable_save_pref">Tidak dapat menyimpan preferensi</string>
+    <string name="status_signed_in_format">Masuk sebagai %1$s</string>
+    <string name="status_account_ready_format">Akun siap — selamat datang, %1$s</string>
+    <string name="status_signed_out">Keluar. Formulir dan profil Anda tetap aman di perangkat ini.</string>
+    <string name="status_unable_sign_out">Tidak dapat keluar saat ini</string>
+    <string name="status_account_deleted">Akun cloud dihapus. File lokal tetap aman di perangkat ini.</string>
+    <string name="status_backup_failed">Cadangan tidak dapat diselesaikan</string>
+    <string name="status_cache_cleared_format">Cache pemindaian sementara dibersihkan (%1$d item)</string>
+    <string name="status_cache_already_clean">Cache sementara sudah bersih</string>
+    <string name="status_vault_init_error">Gagal menginisialisasi brankas</string>
+    <string name="status_vault_obs_error">Kesalahan pengamatan brankas</string>
+    <string name="status_vault_switch_error">Gagal mengganti profil bawaan</string>
+    <string name="status_vault_delete_profile_error">Gagal menghapus profil</string>
+    <string name="status_vault_delete_sig_error">Gagal menghapus tanda tangan</string>
+    <string name="status_vault_delete_stamp_error">Gagal menghapus stempel</string>
+    <string name="status_vault_profile_saved_format">Profil terenkripsi \'%1$s\' disimpan</string>
+    <string name="status_vault_encrypt_error">Tidak dapat mengenkripsi profil</string>
+    <string name="status_vault_sig_saved_format">\'%1$s\' disimpan</string>
+    <string name="status_vault_sig_save_error">Tidak dapat menyimpan tanda tangan</string>
+    <string name="status_vault_stamp_saved_format">Stempel \'%1$s\' disimpan</string>
+    <string name="status_vault_stamp_save_error">Tidak dapat menyimpan stempel</string>
+    <string name="status_vault_unlocked">Brankas terbuka</string>
+    <string name="status_editor_load_form_error">Gagal memuat formulir</string>
+    <string name="status_editor_load_ann_error">Gagal memuat anotasi</string>
+    <string name="status_editor_save_mark_error">Tidak dapat menyimpan tanda</string>
+    <string name="status_editor_save_text_error">Tidak dapat menyimpan kolom teks</string>
+    <string name="status_editor_move_ann_error">Tidak dapat memindahkan anotasi</string>
+    <string name="status_editor_delete_ann_error">Tidak dapat menghapus anotasi</string>
+    <string name="status_editor_restore_ann_error">Tidak dapat memulihkan anotasi</string>
+    <string name="status_editor_no_fields">Tidak ada kolom kosong terdeteksi di halaman ini</string>
+    <string name="status_editor_detected_fields_format">%1$d kolom terdeteksi (%2$s)</string>
+    <string name="status_editor_field_scan_error">Pemindaian kolom gagal</string>
+    <string name="status_editor_export_error">Ekspor gagal</string>
+    <string name="status_editor_render_error">Gagal merender halaman PDF</string>
+    <string name="status_editor_autofilled_format">%1$d kolom diisi otomatis di halaman</string>
+    <string name="status_editor_autofill_error">Isi otomatis gagal</string>
+    <string name="status_scan_decode_error">Tidak dapat mendekode gambar yang dipilih</string>
+    <string name="status_scan_cleanup_error">Pembersihan pindaian gagal</string>
+    <string name="status_scan_save_error">Tidak dapat menyimpan pindaian</string>
+    <string name="status_desk_open_form_error">Tidak dapat membuka templat formulir</string>
+    <string name="status_desk_import_pdf_error">Gagal mengimpor PDF</string>
+    <string name="status_desk_delete_doc_error">Tidak dapat menghapus dokumen</string>
+    <string name="status_desk_open_recent_error">Tidak dapat membuka formulir</string>
+    <string name="status_desk_export_error">Ekspor PDF gagal</string>
+    <string name="status_desk_batch_packet_title">Paket Orientasi &amp; Sewa</string>
+    <string name="status_desk_batch_filled_format">Mengisi massal %1$d kolom pada %2$d formulir</string>
+    <string name="status_desk_batch_error">Pengisian massal gagal</string>
+    <string name="status_backup_local_summary_format">%1$d profil &amp; %2$d formulir disimpan secara lokal</string>
+    <string name="status_backup_local_dest_format">Penyimpanan perangkat (%1$s)</string>
 </resources>
