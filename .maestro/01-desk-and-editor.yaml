@@ -40,19 +40,19 @@ appId: io.appfactory.inkform
     timeout: 15000
 - assertVisible: "Export PDF"
 - assertVisible: "Auto-Fill (Pro)"
-- assertVisible: "Page 1 / 2"
+- assertVisible: "Page 1 / 2.*"
 - takeScreenshot: maestro-artifacts/buttons/04_editor_loaded
 
 # Navigate to Page 2 and back to Page 1
 - tapOn: "Next page"
 - extendedWaitUntil:
-    visible: "Page 2 / 2"
+    visible: "Page 2 / 2.*"
     timeout: 10000
 - assertVisible: "Form page 2"
 - takeScreenshot: maestro-artifacts/buttons/05_editor_page2
 - tapOn: "Previous page"
 - extendedWaitUntil:
-    visible: "Page 1 / 2"
+    visible: "Page 1 / 2.*"
     timeout: 10000
 
 # Cycle zoom 1.0x -> 1.5x -> 1.9x -> 1.0x (swipe dock right to reveal Zoom & Sign/Stamp)

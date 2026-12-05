@@ -5,11 +5,11 @@ appId: io.appfactory.inkform
     visible:
       id: "desk_list"
     timeout: 15000
-- takeScreenshot: maestro-artifacts/i18n/${LOCALE}_01_home
+- takeScreenshot: i18n_01_home
 - tapOn:
     id: "nav_tab_settings"
 - extendedWaitUntil:
     visible:
       id: "settings_list"
     timeout: 10000
-- takeScreenshot: maestro-artifacts/i18n/${LOCALE}_02_settings
+- takeScreenshot: i18n_02_settings

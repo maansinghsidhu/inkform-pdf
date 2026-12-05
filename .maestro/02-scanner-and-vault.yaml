@@ -14,8 +14,9 @@ appId: io.appfactory.inkform
     timeout: 10000
 - assertVisible: "Camera & Photo"
 - assertVisible: "Demo Form Bench"
-- assertVisible: "Offline Paper Scanner"
-- takeScreenshot: maestro-artifacts/buttons/17_scanner_camera_fallback
+- assertVisible: "Gallery"
+- assertVisible: "Snap & Clean"
+- takeScreenshot: maestro-artifacts/buttons/17_scanner_camera_ready
 
 # Exercise Cleanup Mode chips
 - tapOn: "High-Contrast B&W"
