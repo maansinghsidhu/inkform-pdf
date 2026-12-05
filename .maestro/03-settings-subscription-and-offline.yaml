@@ -131,8 +131,7 @@ appId: io.appfactory.inkform
 - tapOn:
     id: "developer_preview_toggle"
 - scrollUntilVisible:
-    element:
-      id: "pro_preview_switch"
+    element: "Current Plan Mode: Pro Vision"
     direction: DOWN
 - assertVisible: "Current Plan Mode: Pro Vision"
 
@@ -152,6 +151,9 @@ appId: io.appfactory.inkform
 - tapOn: "Done"
 
 # Open W-9 form -> Run Auto-Fill Vision -> Apply fields -> Place Stamp
+- scrollUntilVisible:
+    element: "Contractor W-9 & Direct Deposit"
+    direction: DOWN
 - tapOn: "Contractor W-9 & Direct Deposit"
 - extendedWaitUntil:
     visible: "Auto-Fill Vision"

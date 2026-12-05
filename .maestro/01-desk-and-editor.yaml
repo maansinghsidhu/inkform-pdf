@@ -59,10 +59,14 @@ appId: io.appfactory.inkform
     visible: "Page 1 / 2.*"
     timeout: 10000
 
-# Cycle zoom 1.0x -> 1.5x -> 1.9x -> 1.0x (swipe dock right to reveal Zoom & Sign/Stamp)
+# Cycle zoom 1.0x -> 1.5x -> 1.9x -> 1.0x (swipe dock right twice to reach Zoom at end)
 - swipe:
-    start: "85%, 91%"
-    end: "15%, 91%"
+    start: "90%, 91%"
+    end: "10%, 91%"
+    duration: 350
+- swipe:
+    start: "90%, 91%"
+    end: "10%, 91%"
     duration: 350
 - extendedWaitUntil:
     visible: "1.0x"
@@ -81,10 +85,14 @@ appId: io.appfactory.inkform
     visible: "1.0x"
     timeout: 6000
 
-# Scroll dock back left to Text tool and place text using 1-Tap Quick Insert chip
+# Scroll dock back left twice to Text tool and place text using 1-Tap Quick Insert chip
 - swipe:
-    start: "15%, 91%"
-    end: "85%, 91%"
+    start: "10%, 91%"
+    end: "90%, 91%"
+    duration: 350
+- swipe:
+    start: "10%, 91%"
+    end: "90%, 91%"
     duration: 350
 - extendedWaitUntil:
     visible: "Text"

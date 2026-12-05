@@ -43,7 +43,7 @@ appId: io.appfactory.inkform
     timeout: 15000
 - tapOn: "Back to Desk"
 - extendedWaitUntil:
-    visible: "InkForm"
+    visible: "Paper Form Scanner"
     timeout: 10000
 
 # Navigate to Vault tab -> Identity Profiles
