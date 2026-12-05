@@ -158,7 +158,7 @@ class ViewModelAndLifecycleTest {
         assertEquals(EditorTool.SIGNATURE, vm2.uiState.value.selectedTool)
 
         vm2.closeDocument()
-        ShadowLooper.runUiThreadTasksIncludingDelayedServices()
+        ShadowLooper.idleMainLooper()
         assertNull(vm2.uiState.value.activeDocument)
         assertNull(vm2.uiState.value.statusMessage)
         assertEquals(0, vm2.uiState.value.currentPageIndex)
@@ -168,7 +168,7 @@ class ViewModelAndLifecycleTest {
         // Closing immediately while open observers/renderers are active must not surface cancellation as an error.
         vm2.openDocument(twoPageDoc.id)
         vm2.closeDocument()
-        ShadowLooper.runUiThreadTasksIncludingDelayedServices()
+        ShadowLooper.idleMainLooper()
         assertNull(vm2.uiState.value.statusMessage)
     }
 
