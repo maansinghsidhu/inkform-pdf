@@ -54,6 +54,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.inkform.BuildConfig
 import io.appfactory.inkform.R
 import io.appfactory.inkform.platform.AppTier
 import io.appfactory.inkform.platform.DistributionInfo
@@ -432,21 +433,23 @@ private fun SubscriptionActionsSection(
 ) {
     val planTitle = stringResource(selectedPlan.titleRes)
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Button(
-            onClick = { onToggleProPreview(!isPro) },
-            modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp).testTag("subscription_upgrade_btn"),
-        ) {
-            Text(
-                text =
-                when {
-                    isPro -> stringResource(R.string.sub_btn_switch_free)
-                    DistributionInfo.IS_FOSS -> stringResource(R.string.sub_btn_enable_foss)
-                    isBillingLive -> stringResource(R.string.sub_btn_continue_format, planTitle)
-                    else -> stringResource(R.string.sub_btn_unlock_preview_format, planTitle)
-                },
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+        if ((isBillingLive && !isPro) || BuildConfig.DEBUG) {
+            Button(
+                onClick = { onToggleProPreview(!isPro) },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp).testTag("subscription_upgrade_btn"),
+            ) {
+                Text(
+                    text =
+                    when {
+                        isPro -> stringResource(R.string.sub_btn_switch_free)
+                        DistributionInfo.IS_FOSS -> stringResource(R.string.sub_btn_enable_foss)
+                        isBillingLive -> stringResource(R.string.sub_btn_continue_format, planTitle)
+                        else -> stringResource(R.string.sub_btn_unlock_preview_format, planTitle)
+                    },
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
         if (!DistributionInfo.IS_FOSS) {
             Row(

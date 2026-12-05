@@ -59,6 +59,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import io.appfactory.inkform.BuildConfig
 import io.appfactory.inkform.R
 import io.appfactory.inkform.domain.model.CompanyStamp
 import io.appfactory.inkform.domain.model.FormStatus
@@ -310,7 +311,9 @@ fun ProFeaturePreviewSheet(
                 title = stringResource(R.string.pro_highlight_biometric_title),
                 subtitle = stringResource(R.string.pro_highlight_biometric_desc),
             )
-            ProPreviewToggleCard(isPro = isPro, isBillingLive = isBillingLive, onTogglePro = onTogglePro)
+            if (BuildConfig.DEBUG) {
+                ProPreviewToggleCard(isPro = isPro, isBillingLive = isBillingLive, onTogglePro = onTogglePro)
+            }
             Row(
                 modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
