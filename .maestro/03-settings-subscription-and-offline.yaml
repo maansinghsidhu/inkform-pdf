@@ -179,7 +179,7 @@ appId: io.appfactory.inkform
     timeout: 6000
 - tapOn: "Stamp"
 - tapOn:
-    point: "50%, 72%"
+    point: "65%, 58%"
 - extendedWaitUntil:
     visible: "Company stamp.*"
     timeout: 10000
