@@ -276,30 +276,6 @@ fun OfficialStampBadge(
     }
 }
 
-@Composable
-fun FormDocument.localizedDisplayTitle(): String {
-    val template = demoFormId?.let { DemoFormCatalog.findById(it) }
-    return if (template != null && title == template.title) {
-        stringResource(template.titleRes)
-    } else {
-        title
-    }
-}
-
-@Composable
-fun IdentityProfile.localizedDisplayLabel(): String = if (label == category.displayLabel) {
-    stringResource(category.displayLabelRes)
-} else {
-    label
-}
-
-@Composable
-fun SavedSignature.localizedDisplayLabel(): String = if (id == "sig_starter_elena" && label == "Elena Vance (Sample)") {
-    stringResource(R.string.starter_signature_sample_label)
-} else {
-    label
-}
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProFeaturePreviewSheet(
